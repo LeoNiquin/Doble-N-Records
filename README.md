@@ -13,7 +13,7 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Afinación automática vocal básica: intensidad ajustable de 0 a 100%, selección de tonalidad y escala mayor, menor natural o cromática; procesamiento local.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
-- Editor multipista: añadir pistas, visualizar ondas, ajustar volumen, silenciar, reproducir juntas y exportar mezcla WAV estéreo.
+- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, silencio, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Reproducción sincronizada y exportación WAV renderizada con efectos.
 - Detector de tonalidad para pistas instrumentales: análisis espectral local de hasta 2 minutos, estimación de tonalidad mayor/menor y notas predominantes; permite enviar la tonalidad estimada a los controles del Auto-Tune.
 
 ## Alcance y límites del audio
@@ -30,5 +30,6 @@ En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**.
 1. Probar y mejorar la afinación automática con voces reales, reduciendo artefactos y mejorando el seguimiento de tono.
 2. Reducción de ruido más avanzada para ruido constante y ambientes.
 3. Coros, armonías y ad-libs generados con IA, manteniendo la voz original como protagonista.
-4. Mejoras multipista: edición por regiones, paneo, efectos por pista y proyectos guardados.
-5. Instrumentales y herramientas de mezcla/masterización.
+4. Mejoras multipista: edición por regiones, paneo, automatización y proyectos guardados.
+5. Integrar un motor IA para segundas voces, armonías, coros y ad-libs sincronizados.
+6. Instrumentales y herramientas avanzadas de mezcla/masterización.
