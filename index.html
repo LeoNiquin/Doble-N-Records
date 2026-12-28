@@ -471,7 +471,7 @@ document.getElementById('tuneAmount').addEventListener('input',e=>document.getEl
 procIds.forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Val').textContent=e.target.value+' dB'));
 function applyAutoTune(input,amount,key,scale,speed=55,humanize=25){
  if(amount<=0)return input;
- const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,root=Number(key);
+ const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,root=Number(key),decimation=4;
  const sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]},allowed=sets[scale]||sets.major;
  const mono=new Float32Array(frames);
  for(let c=0;c<channels;c++){const d=input.getChannelData(c);for(let i=0;i<frames;i++)mono[i]+=d[i]/channels}
@@ -479,7 +479,7 @@ function applyAutoTune(input,amount,key,scale,speed=55,humanize=25){
  for(let start=0;start<frames;start+=hop){
   const segment=new Float32Array(frameSize);
   for(let i=0;i<frameSize;i++)segment[i]=mono[Math.min(frames-1,start+i)]||0;
-  const pitch=detectPitch(segment,sr);let cents=0,voiced=false;
+  const pitchFrame=new Float32Array(frameSize/decimation);for(let k=0;k<pitchFrame.length;k++)pitchFrame[k]=(segment[k*4]+segment[k*4+1]+segment[k*4+2]+segment[k*4+3])*.25;const pitch=detectPitch(pitchFrame,sr/decimation);let cents=0,voiced=false;
   if(pitch&&pitch.confidence>.48&&pitch.frequency>=75&&pitch.frequency<=850){
    const midi=69+12*Math.log2(pitch.frequency/440),nearest=Math.round(midi),pc=((nearest%12)+12)%12;
    let target=nearest;
@@ -492,12 +492,13 @@ function applyAutoTune(input,amount,key,scale,speed=55,humanize=25){
   framesInfo.push({start,cents,voiced});
  }
  // Suaviza el movimiento de corrección entre ventanas para evitar saltos audibles.
+ const smoothingRadius=Math.round((100-Math.max(1,Math.min(100,speed)))/16);
  const smoothed=framesInfo.map((f,i)=>{
   if(!f.voiced)return 0;
   let total=0,weight=0;
-  for(let j=Math.max(0,i-2);j<=Math.min(framesInfo.length-1,i+2);j++){
+  for(let j=Math.max(0,i-smoothingRadius);j<=Math.min(framesInfo.length-1,i+smoothingRadius);j++){
    if(!framesInfo[j].voiced)continue;
-   const w=(3-Math.abs(i-j))*(speed/100);total+=framesInfo[j].cents*w;weight+=w;
+   const w=smoothingRadius+1-Math.abs(i-j);total+=framesInfo[j].cents*w;weight+=w;
   }
   return weight?total/weight:0;
  });
