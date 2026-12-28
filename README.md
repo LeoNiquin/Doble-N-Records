@@ -41,3 +41,22 @@ No es una copia de FL Studio ni un DAW profesional completo. Aún faltan automat
 3. Incorporar creación y edición de segundas voces, armonías y coros; distinguir claramente las funciones locales de las que requieran IA externa.
 4. Ampliar el multipista con automatización y herramientas de edición vocal por pista.
 5. Explorar instrumentales y herramientas avanzadas de mezcla/masterización sin activar servicios de pago.
+
+## Dirección del producto: DAW vocal con IA
+
+NIQ STUDIO AI será un único DAW integrado, inspirado en estudios profesionales y especializado exclusivamente en producción vocal. No incluirá Piano Roll, Channel Rack, secuenciador de baterías ni instrumentos virtuales como funciones centrales.
+
+### Funciones objetivo
+- Grabación, edición y arreglos multipista: voz principal, dobles L/R, armonías, coros y ad-libs.
+- Afinación vocal, edición de tono por pista y mezclador con EQ, compresión, de-esser, reverb, delay, paneo, automatización y master.
+- NIQ AI Vocal Producer: mejorar la voz conservando su identidad; limpiar ruido y reverberación; sugerir cadenas de mezcla; separar voz e instrumental; crear dobles y armonías en pistas independientes desde una toma de referencia.
+
+### Integración responsable de IA
+Las funciones de generación y restauración con IA son objetivos, no deben aparecer como operativas hasta integrar y probar motores reales. GitHub Pages por sí solo no ejecuta de forma fiable modelos de audio pesados. Antes de integrar cada modelo se comprobarán licencia, hardware, privacidad y coste. No se conectarán servicios de pago ni se enviará audio a terceros sin autorización explícita.
+
+### Etapas
+1. Estabilizar el DAW vocal integrado: clips, reproducción, mezcla y sesiones.
+2. Mejorar procesamiento local y afinación con comparación A/B.
+3. Integrar restauración vocal con un modelo compatible.
+4. Integrar dobles y armonías generadas en pistas separadas.
+5. Añadir separación de stems y asistente de mezcla tras validar sus motores.
