@@ -39,19 +39,63 @@
 .daw-divider{height:1px;background:#302c39;margin:0 14px}
 @media(max-width:700px){.daw-shell{margin-left:-2px;margin-right:-2px}.daw-topbar{align-items:flex-start;flex-direction:column}.daw-section{overflow-x:auto}.step-grid{min-width:610px}.daw-transport{gap:7px}.daw-transport .btn{padding:8px 10px}}
 
+  
+/* Navegación y jerarquía visual */
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+.shell{max-width:1360px;padding-top:22px}
+.top{margin-bottom:24px}
+.studio-nav{position:sticky;top:8px;z-index:20;display:flex;gap:7px;align-items:center;overflow-x:auto;padding:8px;margin:0 0 28px;border:1px solid #37313f;border-radius:14px;background:#111018eF;backdrop-filter:blur(16px);box-shadow:0 10px 30px #0005;scrollbar-width:thin}
+.studio-nav a{flex:0 0 auto;padding:9px 14px;border-radius:9px;color:#c9c4d2;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.025em;transition:background .18s,color .18s}
+.studio-nav a:hover,.studio-nav a:focus-visible{background:#352b1d;color:var(--gold2);outline:none}
+.hero{padding:clamp(20px,3vw,34px);margin-bottom:22px;border:1px solid #39313f;border-radius:22px;background:linear-gradient(115deg,#211b2bd9,#111018e8 68%),radial-gradient(circle at 90% 10%,#b88b4630,transparent 36%);box-shadow:0 18px 55px #0003}
+.hero h1{max-width:780px}
+.grid{align-items:start;gap:20px}
+.panel{padding:clamp(16px,2vw,24px);border-radius:18px;box-shadow:0 12px 38px #0003}
+.panel-head{padding-bottom:12px;border-bottom:1px solid #302d38;margin-bottom:16px}
+.panel h2{letter-spacing:-.02em}
+.voice-lab,.tuner-lab,.editor,.bottom{scroll-margin-top:78px;margin-top:22px}
+.daw-shell{scroll-margin-top:78px;margin-top:22px;border-radius:18px}
+.daw-topbar{padding:15px 18px}
+.daw-transport{padding:13px 18px}
+.daw-section{padding:18px}
+.step-cell{height:34px}
+.track{padding:14px;gap:16px}
+.track-info{padding:2px}
+.editor-toolbar,.editor-actions,.processor-actions{gap:10px}
+.btn{transition:transform .16s ease,border-color .16s ease,filter .16s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.upload{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.style{min-height:66px;transition:.18s ease}
+.style:hover{transform:translateY(-1px);border-color:#8c7145}
+.notice,.proc-note{line-height:1.7}
+.footer{padding:22px 0 8px;border-top:1px solid #292632}
+@media(max-width:800px){
+ .shell{padding:14px 12px 34px}
+ .top{margin-bottom:18px}
+ .studio-nav{top:4px;margin-bottom:18px}
+ .studio-nav a{padding:9px 12px}
+ .hero{padding:22px 18px;border-radius:17px}
+ .panel{padding:16px}
+ .voice-lab,.tuner-lab,.editor,.bottom,.daw-shell{margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.style{transition:none}}
+
   </style>
 </head>
 <body>
-<main class="shell">
+<main class="shell" id="inicio">
   <header class="top">
     <div class="brand"><div class="logo">NN</div><div><strong>NIQ STUDIO AI</strong><small>UN ESTUDIO EN TUS MANOS · DOBLE N RECORDS</small></div></div>
     <div class="topright"><span>PRODUCCIÓN MUSICAL INTELIGENTE</span><span class="status">● ESTUDIO LISTO</span></div>
   </header>
+  <nav class="studio-nav" aria-label="Navegación del estudio">
+    <a href="#inicio">Inicio</a><a href="#voz">Voz</a><a href="#afinador">Afinador</a><a href="#daw">DAW</a><a href="#mezcla">Mezcla</a><a href="#proyectos">Proyectos</a>
+  </nav>
   <section class="hero">
     <div><div class="eyebrow">Tu música comienza aquí</div><h1>Tu voz. Tu esencia.<br><span>Tu propio estudio.</span></h1><p>Prepara tus grabaciones, trabaja tu sonido y organiza tus proyectos musicales desde un solo lugar.</p></div>
     <div class="hero-tag">✦ POWERED BY DOBLE N RECORDS</div>
   </section>
-  <section class="grid">
+  <section class="grid" id="voz">
     <div class="panel">
       <div class="panel-head"><h2>01 / Importar o grabar voz</h2><span class="hint">MP3 · WAV · M4A · OGG</span></div>
       <label class="upload" for="audioFile"><div class="upload-icon">↑</div><b>Selecciona una grabación de tu dispositivo</b><p>También puedes grabar directamente con tu micrófono.</p></label>
@@ -87,7 +131,7 @@
     </aside>
   </section>
 
-<section class="panel voice-lab">
+<section class="panel voice-lab" id="procesador">
 <div class="panel-head"><h2>04 / Procesador de voz</h2><span class="hint">EFECTOS REALES · PROCESAMIENTO LOCAL</span></div>
 <p class="hint" style="line-height:1.6;margin:0 0 14px">Procesa la grabación del módulo 01. Ajusta ecualización, compresión y ganancia; luego compara el resultado con el original.</p>
 <div class="proc-control" style="margin:12px 0"><label for="voicePreset">Perfil inicial de voz</label><select id="voicePreset" style="width:100%;padding:12px;border-radius:10px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="neutral">Natural / neutro</option><option value="warm">Cálido y cercano</option><option value="bright">Claro y brillante</option><option value="cumbia">Cumbia peruana</option><option value="huayno">Huayno</option><option value="christian">Voz suave / cristiana</option></select><small class="hint">El perfil ajusta EQ, presencia y compresión; puedes modificar cada control después.</small></div>
@@ -106,7 +150,7 @@
 <div class="proc-note">Incluye perfiles de partida, puerta de ruido, EQ, compresión y limitador final de picos. El limitador ayuda a controlar picos, pero no sustituye una masterización completa. La puerta no elimina ruido constante debajo de la voz. La afinación automática básica está disponible: ajusta intensidad, tonalidad y escala. Su calidad debe validarse con grabaciones reales.</div>
 </section>
 
-  <section class="panel tuner-lab">
+  <section class="panel tuner-lab" id="afinador">
     <div class="panel-head"><h2>05 / Afinador y detector de notas</h2><span class="hint">ANÁLISIS DE TONO · LOCAL</span></div>
     <p class="hint" style="line-height:1.6;margin:0 0 14px">Analiza tu grabación por fragmentos, estima la nota musical y muestra su desviación y la confianza media del detector. No modifica el audio.</p>
     <div class="tuner-display">
@@ -137,7 +181,7 @@
   </div>
 </section>
 
-<section class="panel editor">
+<section class="panel editor" id="mezcla">
     <div class="panel-head"><h2>06 / Estudio multipista e instrumental</h2><span class="hint">MEZCLA LOCAL EN TU DISPOSITIVO</span></div>
     <div class="editor-toolbar">
       <label class="btn primary" for="multiFiles">＋ Añadir pistas</label>
@@ -179,7 +223,7 @@
         <div class="editor-status" id="editorStatus">Los archivos se procesan localmente en tu navegador. No se envían a un servidor.</div>
     <div class="notice">Consola multipista: canales independientes con volumen, compresión y envíos compartidos de reverb y delay. La edición por regiones y los arreglos vocales generados por IA todavía requieren desarrollo e integración de un motor externo.</div>
   </section>
-\n  <section class="panel bottom">
+\n  <section class="panel bottom" id="proyectos">
     <div class="panel-head"><h2>Tu espacio de producción</h2><span class="hint">PRÓXIMOS MÓDULOS</span></div>
     <div class="bottom-grid">
       <div class="mini"><b>Voz principal</b><p>Conservar tu interpretación y mejorar claridad, afinación y presencia.</p></div>
