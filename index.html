@@ -124,6 +124,14 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 .ai-footnote{margin-top:12px;padding:10px 12px;border-left:2px solid #80643b;background:#1b1918;color:#aaa18e;font-size:9px;line-height:1.6}
 @media(max-width:800px){.ai-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.work-modules{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.control-room-head{padding:19px 16px;align-items:flex-start;flex-direction:column}.control-transport{align-items:flex-start;flex-direction:column}.transport-readout{text-align:left}.ai-console{padding:14px}.ai-console-title{flex-direction:column}.ai-engine-state{white-space:normal}}
+
+/* NIQ STUDIO — unified vocal workstation visual system */
+body{background:radial-gradient(ellipse at 78% -8%,#3a2b18 0,transparent 34%),radial-gradient(ellipse at 4% 34%,#201a2c 0,transparent 30%),#09090c}.shell{max-width:1480px;padding:18px clamp(12px,2.5vw,34px) 48px}.top{margin-bottom:15px}.studio-nav{margin-bottom:16px}.control-room{margin:0 0 18px;border-color:#5a482d;background:linear-gradient(130deg,#211b14,#121116 58%,#17131b);box-shadow:0 22px 70px #0008}.control-room-head{padding:20px 24px 15px}.control-room-head h1{font-size:clamp(25px,3vw,36px)}.control-transport{padding:11px 16px;background:#0e0d11}
+.studio-unified{margin:0;padding:0;border:1px solid #4a4030;border-radius:16px;background:linear-gradient(145deg,#17161b,#101015);overflow:hidden;box-shadow:0 24px 75px #0008}.studio-unified>.panel-head{margin:0;padding:17px 20px;background:linear-gradient(100deg,#282116,#19171d 65%);border-bottom:1px solid #51432e}.studio-unified>.panel-head h2{font-size:15px;letter-spacing:.06em;color:#f0d9ac}.studio-unified>.panel-head .hint{font-size:9px;letter-spacing:.1em}
+.studio-unified>.grid{display:block;margin:0;padding:18px 20px 4px;background:#141319}.studio-unified>.grid>.panel{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}.studio-unified>.grid .panel-head{border:0;padding:0;margin-bottom:13px}.studio-unified>.voice-lab,.studio-unified>.tuner-lab{margin:0;padding:18px 20px;border:0;border-top:1px solid #302b33;border-radius:0;background:#17161c;box-shadow:none}.studio-unified>.voice-lab .panel-head,.studio-unified>.tuner-lab .panel-head{margin-bottom:13px}
+.studio-unified>.vocal-workstation{margin:0;border:0;border-top:1px solid #39313c;border-radius:0;box-shadow:none;background:#15141a}.studio-unified>.vocal-workstation .vocal-head{padding:18px 20px;background:radial-gradient(ellipse at 82% 0,#8d672a2b,transparent 45%),#201d25}.studio-unified>.vocal-workstation .vocal-head h2{font-size:22px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.studio-unified>.vocal-workstation .vocal-step{padding:12px 15px}.studio-unified>.vocal-workstation .vocal-track-intro{padding:14px 20px 6px}.studio-unified>.vocal-workstation .vocal-role-pills{padding:7px 20px 13px}.studio-unified>.vocal-workstation .vocal-disclaimer{background:#1b1815}.studio-mixer-head{margin-top:0!important;border-top:1px solid #51432e!important}
+.studio-unified>.editor-toolbar,.studio-unified>.project-manager,.studio-unified>.arrangement,.studio-unified>.track-list,.studio-unified>.master-strip,.studio-unified>.send-panel,.studio-unified>.proc-control,.studio-unified>.editor-status,.studio-unified>.notice{margin-left:20px;margin-right:20px}.studio-unified>.editor-toolbar{margin-top:16px}.studio-unified>.project-manager{margin-top:16px}.studio-unified>.arrangement{border-color:#51432e}.studio-unified>.track-list{margin-top:14px}.studio-unified>.master-strip{margin-top:18px}.studio-unified>.send-panel{margin-top:16px}.studio-unified>.editor-status{margin-top:14px;margin-bottom:12px}.studio-unified>.notice{margin-bottom:20px}.studio-unified .track{background:linear-gradient(110deg,#17161d,#111117);border-color:#38323d}.studio-unified .wave-wrap{background:#09090e;border-color:#39333f}.studio-unified .arrangement-head{background:#252018}.studio-unified .master-strip{background:linear-gradient(110deg,#292116,#15141a)}.studio-unified .btn{border-radius:8px}.studio-unified .btn.primary{box-shadow:0 5px 18px #c99b4c24}.studio-unified .editor-status{padding:10px 12px;border-left:2px solid #b58a45;background:#17151a}.studio-unified .notice{background:#211b13;border-color:#5b482d}.footer{margin-top:20px}
+@media(max-width:800px){.studio-unified>.grid{padding:14px 14px 2px}.studio-unified>.voice-lab,.studio-unified>.tuner-lab{padding:15px 14px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-unified>.panel-head{padding:14px}.studio-unified>.editor-toolbar,.studio-unified>.project-manager,.studio-unified>.arrangement,.studio-unified>.track-list,.studio-unified>.master-strip,.studio-unified>.send-panel,.studio-unified>.proc-control,.studio-unified>.editor-status,.studio-unified>.notice{margin-left:12px;margin-right:12px}}@media(max-width:520px){.control-room-head{padding:17px 15px}.studio-unified>.panel-head{align-items:flex-start;flex-direction:column;gap:5px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:1fr 1fr}.studio-unified>.vocal-workstation .vocal-transport{padding:12px}.studio-unified>.vocal-workstation .vocal-transport>span{width:100%;margin-left:0}}
 </style></head>
 <body>
 <main class="shell" id="inicio">
@@ -148,30 +156,12 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
       </div>
       <div class="transport-readout"><span>PROYECTO</span><strong id="workProjectName">Nueva sesión vocal</strong><small id="workTrackCount">0 pistas cargadas</small></div>
     </div>
-    <div class="work-modules">
-      <a href="#mezcla"><b>01</b><strong>ARRANGEMENT</strong><small>Clips y tomas</small></a>
-      <a href="#afinador"><b>02</b><strong>VOCAL TUNE</strong><small>Notas y afinación</small></a>
-      <a href="#mezcla"><b>03</b><strong>VOCAL MIXER</strong><small>Canales y efectos</small></a>
-      <a href="#ai-vocal"><b>04</b><strong>NIQ AI PRODUCER</strong><small>Mejora y arreglos IA</small></a>
-    </div>
-    <section class="ai-console" id="ai-vocal">
-      <div class="ai-console-title"><div><span class="control-eyebrow">INTELLIGENT VOCAL WORKFLOW</span><h2>NIQ AI VOCAL PRODUCER</h2><p>Mejora tu interpretación y crea arreglos vocales a partir de una toma de referencia.</p></div><span class="ai-engine-state">MOTOR IA · EN INTEGRACIÓN</span></div>
-      <div class="ai-tools">
-        <article><span class="ai-icon">✦</span><b>VOCAL ENHANCE</b><small>Claridad, cuerpo y presencia conservando tu voz.</small><span class="ai-tag">POR INTEGRAR</span></article>
-        <article><span class="ai-icon">◌</span><b>NOISE & REVERB CLEANER</b><small>Reducción avanzada de ruido y reverberación.</small><span class="ai-tag">POR INTEGRAR</span></article>
-        <article><span class="ai-icon">♫</span><b>AI DOUBLES</b><small>Dobles adicionales basados en tu interpretación.</small><span class="ai-tag">POR INTEGRAR</span></article>
-        <article><span class="ai-icon">♬</span><b>AI HARMONIES</b><small>Armonías altas, bajas y coros en pistas separadas.</small><span class="ai-tag">POR INTEGRAR</span></article>
-        <article><span class="ai-icon">⇄</span><b>STEM SEPARATION</b><small>Separar voz e instrumental desde una mezcla.</small><span class="ai-tag">POR INTEGRAR</span></article>
-      </div>
-      <div class="ai-footnote">Estas herramientas son el diseño del flujo de trabajo. No se activan hasta conectar y probar un modelo real; tus archivos no se envían a ningún servicio externo desde este panel.</div>
-    </section>
+    
   </section>
 
-  <section class="hero">
-    <div><div class="eyebrow">Tu música comienza aquí</div><h1>Tu voz. Tu esencia.<br><span>Tu propio estudio.</span></h1><p></p></div>
-    <div class="hero-tag">✦ POWERED BY DOBLE N RECORDS</div>
-  </section>
-  <section class="grid" id="voz">
+  <section class="panel editor studio-unified" id="mezcla">
+    <div class="panel-head"><h2>NIQ STUDIO · SESIÓN VOCAL</h2><span class="hint">GRABACIÓN · EDICIÓN · AFINACIÓN · MEZCLA</span></div>
+<section class="grid" id="voz">
     <div class="panel">
       <div class="panel-head"><h2>MEDIA BROWSER / GRABACIÓN</h2><span class="hint">MP3 · WAV · M4A · OGG</span></div>
       <label class="upload" for="audioFile"><div class="upload-icon">↑</div><b>Selecciona una grabación de tu dispositivo</b><p>También puedes grabar directamente con tu micrófono.</p></label>
@@ -181,30 +171,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
       <div class="recordrow"><button class="btn primary" id="recordBtn">● Grabar mi voz</button><button class="btn" id="stopBtn" disabled>■ Detener grabación</button></div>
       <div class="control"><label><span>Nivel de referencia</span><span id="levelValue">75%</span></label><input id="level" type="range" min="0" max="100" value="75"></div>
     </div>
-    <aside class="side">
-      <div class="panel">
-        <div class="panel-head"><h2>02 / Estilo musical</h2><span class="hint">Elige una referencia</span></div>
-        <div class="style-grid" id="styles">
-          <button class="style active" data-style="Cumbia peruana">Cumbia peruana<small>Ritmo y sentimiento</small></button>
-          <button class="style" data-style="Huayno">Huayno<small>Sonido andino</small></button>
-          <button class="style" data-style="Salsa">Salsa<small>Ritmo y sabor</small></button>
-          <button class="style" data-style="Balada">Balada<small>Voz al frente</small></button>
-          <button class="style" data-style="Música cristiana">Música cristiana<small>Adoración y alabanza</small></button>
-          <button class="style" data-style="Otro estilo">Otro estilo<small>Explorar sonidos</small></button>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>03 / Cadena de estudio</h2><span class="hint">Módulos previstos</span></div>
-        <div class="feature-list">
-          <div class="feature"><span class="check">✓</span> Puerta de ruido básica <span>ACTIVA</span></div>
-          <div class="feature"><span class="check">✓</span> Afinación automática <span>ACTIVA</span></div>
-          <div class="feature"><span class="check">✓</span> Ecualización y compresión <span>PREPARADO</span></div>
-          <div class="feature"><span class="check">✓</span> Coros y armonías IA <span>PREPARADO</span></div>
-          <div class="feature"><span class="check">✓</span> Mezcla y masterización <span>PREPARADO</span></div>
-        </div>
-        <div class="notice">Esta primera versión permite importar, escuchar y grabar audio en el navegador. Los procesos profesionales de IA se integrarán por etapas; todavía no se simulan como si ya estuvieran funcionando.</div>
-      </div>
-    </aside>
+    
   </section>
 
 <section class="panel voice-lab" id="procesador">
@@ -255,8 +222,8 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
  <div class="vocal-disclaimer">Las tomas vocales se organizan en pistas independientes. La generación de dobles y armonías IA se habilitará cuando el motor correspondiente esté integrado y validado.</div>
 </section>
 
-<section class="panel editor" id="mezcla">
-    <div class="panel-head"><h2>ARRANGEMENT & VOCAL MIXER</h2><span class="hint">CAPAS VOCALES · MEZCLA ESTÉREO</span></div>
+
+    <div class="panel-head studio-mixer-head"><h2>MEZCLADOR MULTIPISTA</h2><span class="hint">PISTAS Y AUTOMATIZACIÓN</span></div>
     <div class="editor-toolbar">
       <label class="btn primary" for="multiFiles">＋ Importar tomas vocales / instrumental</label>
       <input id="multiFiles" type="file" accept="audio/*" hidden>
@@ -298,16 +265,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
         <div class="editor-status" id="editorStatus">Los archivos se procesan localmente en tu navegador. No se envían a un servidor.</div>
     <div class="notice">Consola multipista: canales independientes con volumen, compresión y envíos compartidos de reverb y delay. El editor de regiones permite mover, recortar y dividir clips vocales. Las herramientas de generación vocal IA se habilitarán tras integrar y validar sus modelos.</div>
   </section>
-\n  <section class="panel bottom" id="proyectos">
-    <div class="panel-head"><h2>Tu espacio de producción</h2><span class="hint">PRÓXIMOS MÓDULOS</span></div>
-    <div class="bottom-grid">
-      <div class="mini"><b>Voz principal</b><p>Conservar tu interpretación y mejorar claridad, afinación y presencia.</p></div>
-      <div class="mini"><b>Coros inteligentes</b><p>Crear armonías, segundas voces y ad-libs sincronizados.</p></div>
-      <div class="mini"><b>Producción multipista</b><p>Organizar voz, instrumentos y efectos para una mezcla completa.</p></div>
-    </div>
-  </section>
-  
-  <footer class="footer">NIQ STUDIO AI · DOBLE N RECORDS · PRODUCCIÓN MUSICAL LOCAL</footer>
+\n  <footer class="footer">NIQ STUDIO AI · DOBLE N RECORDS · PRODUCCIÓN MUSICAL LOCAL</footer>
 </main>
 <script>
 const fileInput=document.getElementById('audioFile'),preview=document.getElementById('audioPreview'),meta=document.getElementById('fileMeta'),nameEl=document.getElementById('fileName');
