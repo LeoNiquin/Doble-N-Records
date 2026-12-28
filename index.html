@@ -105,6 +105,28 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 @media(max-width:650px){.vocal-head{padding:20px;align-items:flex-start;flex-direction:column}.vocal-flow{grid-template-columns:1fr 1fr}.vocal-step{padding:13px}.vocal-transport>span{width:100%;margin-left:0}.vocal-track-intro{align-items:flex-start;flex-direction:column}}
 
 .vocal-import-label{font-size:8px;color:#aaa3af;letter-spacing:.1em}.vocal-import-role{padding:10px 11px;background:#1b1920;color:#ead8b4;border:1px solid #5a4a31;border-radius:6px;font-size:10px;max-width:190px}.track-role{appearance:auto}
+
+/* NIQ STUDIO AI — single integrated vocal workspace */
+.studio-nav{display:none!important}
+.control-room{margin:12px 0 18px!important;padding:22px!important;border:1px solid #51432d!important;border-radius:16px!important;background:linear-gradient(120deg,#211b13,#111117)!important}
+.control-room-head{margin-bottom:16px!important}.control-room-head h1{font-size:clamp(27px,4vw,42px)!important;margin:8px 0!important}.control-room-head p{font-size:12px!important;margin:0!important}
+.control-transport{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0!important;background:transparent!important;border:0!important}
+.transport-group{display:flex;gap:8px;flex-wrap:wrap}.transport-btn{border:1px solid #514a3e!important;border-radius:8px!important;background:#26232a!important;color:#eee!important;padding:12px 15px!important;font-size:11px!important;font-weight:700!important}.transport-btn.transport-main{background:linear-gradient(120deg,#f0cf8b,#c99b4e)!important;color:#17120a!important;border:0!important}
+.transport-readout{display:flex!important;flex-direction:column!important;gap:4px!important;text-align:right}.transport-readout span,.transport-readout small{font-size:9px!important;color:#999!important;letter-spacing:.1em}.transport-readout strong{font-size:12px!important;color:#f1d28f!important}
+.studio-workspace{display:grid;gap:14px;margin:0 0 24px}.studio-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#202025;border:1px solid #3b3940;border-radius:10px}
+.studio-actions-main,.studio-actions-transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.studio-action,.studio-tool{border:1px solid #4a4850;background:#303037;color:#eee;border-radius:6px;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}.studio-action-primary{background:linear-gradient(120deg,#f0cf8b,#c99b4e);color:#17120a;border:0}.studio-action:disabled,.studio-tool:disabled{opacity:.4;cursor:not-allowed}
+.studio-session-readout{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:125px}.studio-session-readout strong{font-size:11px;color:#f1d28f}.studio-session-readout span{font-size:9px;color:#999}
+.studio-module{background:#17171c;border:1px solid #393840;border-radius:10px;overflow:hidden}.studio-module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#24242a;border-bottom:1px solid #3b3a42}.studio-module-heading>div{display:flex;align-items:center;gap:10px}.studio-module-heading>div>span{color:#d4a64f;font:700 10px monospace}.studio-module-heading h2{font:700 12px "Space Grotesk";letter-spacing:.12em;margin:0;color:#f1d28f}.studio-module-heading small{font-size:9px;color:#96939d;letter-spacing:.08em}
+.timeline-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px;background:#1e1e24;border-bottom:1px solid #393840}.timeline-tools label{display:flex;align-items:center;gap:8px;margin-right:auto;color:#aaa;font-size:9px}.timeline-tools input{width:110px;accent-color:#d4a64f}.studio-tool{padding:7px 10px;font-size:9px}
+.timeline-module .arrangement{margin:0;border:0;border-radius:0;background:#17171c}.timeline-module .arrangement-scroll{padding:10px 12px;overflow:auto}.timeline-module .arrangement-ruler{height:24px;background:#292930}.timeline-module .arrangement-lanes{background:#17171c}.timeline-module .arrangement-lane{min-height:64px}.timeline-module .arrangement-label{background:#24242a}.timeline-module .arrangement-track{background-color:#1b1b22}
+.studio-hint{padding:9px 14px;color:#8f8d97;font-size:9px;border-top:1px solid #303038}.master-strip{margin:12px 14px!important;border:1px solid #49413a!important;border-radius:7px!important;padding:10px 13px!important;background:#202026!important}.master-heading{font-size:10px!important}
+.track-list{display:grid;gap:7px;margin:0 12px 12px!important}.mixer-channel{display:grid;grid-template-columns:minmax(170px,1fr) minmax(220px,1.2fr) minmax(210px,1.2fr);align-items:center;gap:12px;padding:11px 12px;background:#222228;border:1px solid #414047;border-radius:7px}.mixer-channel-head{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}.mixer-channel-identity{display:flex;flex-direction:column;gap:4px;min-width:0}.mixer-channel-identity .track-name{font-size:11px;color:#f0d28e}.mixer-channel-identity .track-meta{font-size:9px;color:#999}.mixer-channel-actions{display:flex;gap:5px;flex-wrap:wrap}
+.mixer-channel-main{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mixer-volume,.mixer-pan{display:grid;gap:5px;color:#aaa;font-size:8px;letter-spacing:.08em}.mixer-volume input,.mixer-pan input{width:100%;accent-color:#d4a64f}.channel-fx{min-width:0;border-left:1px solid #3e3c43;padding-left:12px}.channel-fx summary{cursor:pointer;color:#d7b66f;font-size:9px;font-weight:700;letter-spacing:.04em;list-style-position:inside}.channel-fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px}
+.channel-section{margin:0;padding:9px;background:#19191f;border:1px solid #393840;border-radius:6px}.channel-section-title{font-size:8px;color:#d7b66f;margin-bottom:5px}.channel-section .channel-knob{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:5px 0;color:#bcb7c5;font-size:8px}.channel-section .channel-knob input{width:90px;max-width:52%;accent-color:#d4a64f}.channel-section select{max-width:100%;margin:4px 3px 0 0;padding:6px;background:#101015;color:#eee;border:1px solid #49434a;border-radius:5px;font-size:9px}.channel-section .studio-tool{margin:5px 3px 0 0}
+.mixer-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 13px;border-top:1px solid #37363d;background:#202026}.mixer-footer span{margin-left:auto;color:#8f8d97;font-size:9px}.empty-tracks{padding:24px 12px!important;text-align:center;color:#92909a}.engine-compat{display:none!important}.footer{margin-top:18px}
+@media(max-width:850px){.mixer-channel{grid-template-columns:1fr 1fr}.mixer-channel-head{grid-column:1/-1}.channel-fx{border-left:0;padding-left:0;grid-column:1/-1;border-top:1px solid #3e3c43;padding-top:9px}}
+@media(max-width:600px){.control-room-head{display:block!important}.control-transport{display:block!important}.transport-readout{align-items:flex-start;text-align:left;margin-top:12px}.studio-actions{align-items:stretch;flex-direction:column}.studio-session-readout{align-items:flex-start}.studio-actions-transport{justify-content:flex-start}.mixer-channel{grid-template-columns:1fr}.mixer-channel-head{grid-column:auto}.mixer-channel-main{grid-template-columns:1fr 1fr}.channel-fx{grid-column:auto}.channel-fx-grid{grid-template-columns:1fr}.mixer-footer span{margin-left:0;width:100%}}
+
 </style>
 <style>.arrangement{margin:18px 0;border:1px solid #49413a;border-radius:13px;background:#111117;overflow:hidden}.arrangement-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#211e24}.arrangement-head strong{font:700 12px 'Space Grotesk';color:#f0d39a}.arrangement-head label{font-size:10px;color:#aaa}.arrangement-head input{width:90px;accent-color:#e8bd68}.arrangement-scroll{overflow-x:auto}.arrangement-ruler{height:34px;position:relative;min-width:900px;background:#1a1920}.ruler-mark{position:absolute;padding:9px 0 0 6px;color:#aaa;font:10px monospace;border-left:1px solid #514b57;height:100%}.arrangement-lanes{min-width:900px}.arrangement-lane{display:grid;grid-template-columns:138px minmax(0,1fr);min-height:84px;border-bottom:1px solid #302c35}.arrangement-label{padding:12px;background:#1c1b22}.arrangement-label b{display:block;font-size:10px;color:#e8d6ad}.arrangement-label small{display:block;color:#918b9b;font-size:9px}.arrangement-track{position:relative;min-height:84px;background:repeating-linear-gradient(90deg,#222129 0,#222129 calc(var(--bar) - 1px),#39343f calc(var(--bar) - 1px),#39343f var(--bar))}.audio-clip{position:absolute;top:13px;height:56px;min-width:12px;border:1px solid #b88e4c;border-radius:6px;overflow:hidden;cursor:grab;touch-action:pan-y}.audio-clip.selected{outline:2px solid #f2d18d}.audio-clip canvas{width:100%;height:100%;display:block;pointer-events:none}.clip-name{position:absolute;left:8px;right:8px;top:4px;font-size:9px;color:#fff1d4;white-space:nowrap;overflow:hidden}.clip-handle{position:absolute;top:0;bottom:0;width:9px;background:#f3d38f88;cursor:ew-resize}.clip-handle.left{left:0}.clip-handle.right{right:0}.arrangement-playhead{position:absolute;top:0;bottom:0;width:2px;background:#f06c66;pointer-events:none}.arrangement-empty{padding:22px;text-align:center;color:#888;font-size:11px}.automation-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #38313f;border-radius:12px;background:#111019}.automation-tools strong{font-size:10px;letter-spacing:.12em;color:var(--gold)}.automation-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}.automation-tools input{width:110px;accent-color:var(--gold)}.automation-tools output{color:var(--gold2);min-width:38px}.automation-curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.arrangement-track{position:relative}.arrangement-help{padding:10px 14px;color:#a9a2af;font-size:10px;line-height:1.6}.clip-fade-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;width:100%;padding-top:7px;border-top:1px solid #39323b}.clip-fade-controls label{display:flex;align-items:center;gap:7px;color:#c9b994;font-size:9px;letter-spacing:.07em}.clip-fade-controls input{width:100px;accent-color:#e8bd68}.clip-fade-controls output{min-width:42px;color:#f1d28f;font:10px monospace}.audio-clip:focus-visible{outline:2px solid #fff;outline-offset:3px}.audio-clip:focus-visible{outline:2px solid #fff;outline-offset:3px}.arrangement-lane:focus-within .arrangement-label{background:#26232c}@media(max-width:650px){.arrangement-lane{grid-template-columns:105px minmax(0,1fr)}}</style>
 <style>
@@ -139,9 +161,7 @@ body{background:radial-gradient(ellipse at 78% -8%,#3a2b18 0,transparent 34%),ra
     <div class="brand"><div class="logo">NN</div><div><strong>NIQ STUDIO AI</strong><small>UN ESTUDIO EN TUS MANOS · DOBLE N RECORDS</small></div></div>
     <div class="topright"><span>PRODUCCIÓN MUSICAL INTELIGENTE</span><span class="status">● ESTUDIO LISTO</span></div>
   </header>
-  <nav class="studio-nav" aria-label="Navegación del estudio">
-    <a href="#inicio">Inicio</a><a href="#voz">Voz</a><a href="#afinador">Afinador</a><a href="#daw">DAW</a><a href="#mezcla">Mezcla</a><a href="#proyectos">Proyectos</a>
-  </nav>
+
   <section class="control-room" aria-label="Consola principal NIQ STUDIO AI">
     <div class="control-room-head">
       <div><span class="control-eyebrow">DOBLE N RECORDS · VOCAL PRODUCTION SUITE</span><h1>NIQ STUDIO <em>AI</em></h1><p>Un solo estudio para grabar, afinar, arreglar y mezclar voces.</p></div>
@@ -159,113 +179,54 @@ body{background:radial-gradient(ellipse at 78% -8%,#3a2b18 0,transparent 34%),ra
     
   </section>
 
-  <section class="panel editor studio-unified" id="mezcla">
-    <div class="panel-head"><h2>NIQ STUDIO · SESIÓN VOCAL</h2><span class="hint">GRABACIÓN · EDICIÓN · AFINACIÓN · MEZCLA</span></div>
-<section class="grid" id="voz">
-    <div class="panel">
-      <div class="panel-head"><h2>MEDIA BROWSER / GRABACIÓN</h2><span class="hint">MP3 · WAV · M4A · OGG</span></div>
-      <label class="upload" for="audioFile"><div class="upload-icon">↑</div><b>Selecciona una grabación de tu dispositivo</b><p>También puedes grabar directamente con tu micrófono.</p></label>
-      <input id="audioFile" type="file" accept="audio/*" hidden>
-      <div class="filemeta" id="fileMeta"><span id="fileName">Audio seleccionado</span><button class="btn" id="clearFile">Quitar</button></div>
-      <audio class="audio" id="audioPreview" controls></audio>
-      <div class="recordrow"><button class="btn primary" id="recordBtn">● Grabar mi voz</button><button class="btn" id="stopBtn" disabled>■ Detener grabación</button></div>
-      <div class="control"><label><span>Nivel de referencia</span><span id="levelValue">75%</span></label><input id="level" type="range" min="0" max="100" value="75"></div>
-    </div>
-    
-  </section>
-
-<section class="panel voice-lab" id="procesador">
-<div class="panel-head"><h2>04 / Procesador de voz</h2><span class="hint">EFECTOS REALES · PROCESAMIENTO LOCAL</span></div>
-<p class="hint" style="line-height:1.6;margin:0 0 14px">Procesa la grabación del módulo 01. Ajusta ecualización, compresión y ganancia; luego compara el resultado con el original.</p>
-<div class="proc-control" style="margin:12px 0"><label for="voicePreset">Perfil inicial de voz</label><select id="voicePreset" style="width:100%;padding:12px;border-radius:10px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="neutral">Natural / neutro</option><option value="warm">Cálido y cercano</option><option value="bright">Claro y brillante</option><option value="cumbia">Cumbia peruana</option><option value="huayno">Huayno</option><option value="christian">Voz suave / cristiana</option></select><small class="hint">El perfil ajusta EQ, presencia y compresión; puedes modificar cada control después.</small></div>
-<div class="proc-control" style="margin:12px 0;border-color:#80683f"><label for="tuneAmount">Afinación automática · intensidad <output id="tuneAmountVal">35%</output></label><input id="tuneAmount" type="range" min="0" max="100" value="35"><div class="hint">Baja a 0 para dejar tu voz original; sube poco a poco hasta encontrar el punto que te guste.</div><div class="processor-grid" style="margin-top:12px"><div class="proc-control"><label for="tuneKey">Tonalidad</label><select id="tuneKey" style="width:100%;padding:10px;border-radius:9px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="0">Do</option><option value="1">Do♯ / Re♭</option><option value="2">Re</option><option value="3">Re♯ / Mi♭</option><option value="4">Mi</option><option value="5">Fa</option><option value="6">Fa♯ / Sol♭</option><option value="7">Sol</option><option value="8">Sol♯ / La♭</option><option value="9">La</option><option value="10">La♯ / Si♭</option><option value="11">Si</option></select></div><div class="proc-control"><label for="tuneScale">Escala</label><select id="tuneScale" style="width:100%;padding:10px;border-radius:9px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="major">Mayor</option><option value="minor">Menor natural</option><option value="chromatic">Cromática</option></select></div></div></div>
-<div class="processor-grid">
-<div class="proc-control"><label for="eqLow">Graves <output id="eqLowVal">0 dB</output></label><input id="eqLow" type="range" min="-12" max="12" value="0"></div>
-<div class="proc-control"><label for="eqMid">Medios <output id="eqMidVal">0 dB</output></label><input id="eqMid" type="range" min="-12" max="12" value="0"></div>
-<div class="proc-control"><label for="eqHigh">Agudos <output id="eqHighVal">0 dB</output></label><input id="eqHigh" type="range" min="-12" max="12" value="0"></div>
-<div class="proc-control"><label for="comp">Umbral del compresor <output id="compVal">-18 dB</output></label><input id="comp" type="range" min="-36" max="-6" value="-18"></div>
-<div class="proc-control"><label for="outGain">Ganancia de salida <output id="outGainVal">0 dB</output></label><input id="outGain" type="range" min="-12" max="12" value="0"></div>
-<div class="proc-control"><label for="presence">Presencia vocal <output id="presenceVal">0 dB</output></label><input id="presence" type="range" min="-6" max="6" value="0"></div><div class="proc-control"><label for="gateThreshold">Umbral de puerta <output id="gateThresholdVal">-42 dB</output></label><input id="gateThreshold" type="range" min="-60" max="-20" value="-42"></div>
-<div class="proc-control"><label for="gateReduction">Reducción en silencios <output id="gateReductionVal">-35 dB</output></label><input id="gateReduction" type="range" min="-60" max="-12" value="-35"></div>
-</div>
-<div class="processor-actions"><button class="btn primary" id="processVoice">✦ Procesar voz</button><button class="btn" id="abVoice" disabled>▶ Escuchar procesada</button><button class="btn" id="exportVoice" disabled>↓ Exportar voz WAV</button><button class="btn" id="resetVoice">Restablecer</button></div>
-<div class="proc-status" id="processorStatus">Importa o graba tu voz en el módulo 01 y pulsa «Procesar voz».</div>
-<div class="proc-note">Incluye perfiles de partida, puerta de ruido, EQ, compresión y limitador final de picos. El limitador ayuda a controlar picos, pero no sustituye una masterización completa. La puerta no elimina ruido constante debajo de la voz. La afinación automática básica está disponible: ajusta intensidad, tonalidad y escala. Su calidad debe validarse con grabaciones reales.</div>
-</section>
-
-  <section class="panel tuner-lab" id="afinador">
-    <div class="panel-head"><h2>VOCAL TUNE / DETECTOR DE NOTAS</h2><span class="hint">ANÁLISIS DE TONO · LOCAL</span></div>
-    <p class="hint" style="line-height:1.6;margin:0 0 14px">Analiza tu grabación por fragmentos, estima la nota musical y muestra su desviación y la confianza media del detector. No modifica el audio.</p>
-    <div class="tuner-display">
-      <div class="tuner-note" id="tunerNote">—</div>
-      <div class="tuner-frequency" id="tunerFrequency">Esperando análisis</div>
-      <div class="tuner-meter"><div class="tuner-center"></div><div class="tuner-needle" id="tunerNeedle"></div></div>
-      <div class="tuner-cents" id="tunerCents">0 cents</div>
-      <div class="tuner-status" id="tunerStatus">Importa o graba una voz en el módulo 01.</div>
-    </div>
-    <div class="processor-actions"><button class="btn primary" id="analyzePitch">♫ Analizar mi voz</button><button class="btn" id="clearPitch">Limpiar análisis</button></div>
-    <div class="pitch-summary" id="pitchSummary">El análisis detecta tono monofónico aproximado. Para mejores resultados usa una voz clara, sin música de fondo y sin varias voces simultáneas.</div>
-    <div class="proc-note">Detector vocal mejorado con algoritmo YIN simplificado y ajuste fino de frecuencia. Esta etapa todavía no corrige el tono ni genera un efecto Auto-Tune; primero debemos comprobar su precisión con grabaciones reales.</div>
-  </section>
-  
-<section class="vocal-workstation" id="daw" aria-label="Estudio de grabación y mezcla vocal">
- <div class="vocal-head"><div><span class="vocal-kicker">DOBLE N RECORDS · VOCAL PRODUCTION</span><h2>VOCAL STUDIO</h2><p>Graba, organiza, arregla y mezcla cada voz de tu canción.</p></div><div class="vocal-status"><i></i> SESIÓN LOCAL</div></div>
- <div class="vocal-transport"><label class="vocal-import-label" for="vocalImportRole">TIPO DE TOMA</label><select id="vocalImportRole" class="vocal-import-role"><option>Voz principal</option><option>Doble izquierda</option><option>Doble derecha</option><option>Armonía alta</option><option>Armonía baja</option><option>Coro</option><option>Ad-lib</option><option>Instrumental</option><option>Referencia</option></select><button class="btn primary" id="vocalOpenTracks">＋ Importar toma</button><button class="btn" id="vocalGoMixer">▤ Abrir mezclador</button><span>GRABACIÓN · DOBLES · ARMONÍAS · COROS · AD-LIBS · MASTER</span></div>
- <div class="vocal-flow">
-  <div class="vocal-step"><b>01</b><strong>VOZ PRINCIPAL</strong><span>Tu interpretación protagonista</span></div>
-  <div class="vocal-step"><b>02</b><strong>DOBLES</strong><span>Segundas tomas para dar cuerpo</span></div>
-  <div class="vocal-step"><b>03</b><strong>ARMONÍAS</strong><span>Voces altas, bajas y respuestas</span></div>
-  <div class="vocal-step"><b>04</b><strong>MEZCLA</strong><span>Balance, panorama y efectos</span></div>
- </div>
- <div class="vocal-track-intro"><div><strong>ORGANIZA TUS CAPAS VOCALES</strong><small>Importa cada toma por separado y asigna su función antes de mezclar.</small></div><a href="#mezcla">Ir a las pistas ↓</a></div>
- <div class="vocal-role-pills"><span>LEAD</span><span>DOUBLE L / R</span><span>HARMONY HIGH</span><span>HARMONY LOW</span><span>CHOIR</span><span>AD-LIB</span><span>INSTRUMENTAL</span></div>
- <div class="vocal-disclaimer">Las tomas vocales se organizan en pistas independientes. La generación de dobles y armonías IA se habilitará cuando el motor correspondiente esté integrado y validado.</div>
-</section>
-
-
-    <div class="panel-head studio-mixer-head"><h2>MEZCLADOR MULTIPISTA</h2><span class="hint">PISTAS Y AUTOMATIZACIÓN</span></div>
-    <div class="editor-toolbar">
-      <label class="btn primary" for="multiFiles">＋ Importar tomas vocales / instrumental</label>
+  <section class="studio-workspace" id="mezcla" aria-label="Estudio vocal integrado">
+  <div class="studio-actions">
+    <div class="studio-actions-main">
+      <button class="studio-action studio-action-primary" type="button" id="workImport">＋ IMPORTAR AUDIO</button>
+      <button class="studio-action" type="button" id="workRecord">● GRABAR VOZ</button>
       <input id="multiFiles" type="file" accept="audio/*" multiple hidden>
-      <button class="btn" id="playMix" disabled>▶ Reproducir mezcla</button>
-      <button class="btn" id="stopMix" disabled>■ Detener</button>
-      <button class="btn" id="exportMix" disabled>↓ Exportar WAV</button>
-      <span class="playhead-note" id="mixTime">00:00</span>
     </div>
-    <div class="master-strip"><div class="master-heading"><strong>MASTER · SALIDA GENERAL</strong><output id="masterVolumeVal">90%</output></div><input id="masterVolume" type="range" min="0" max="120" value="90" aria-label="Volumen maestro"><span class="hint">Controla el nivel final de toda la mezcla antes de exportar.</span></div>
-    <div class="project-manager">
-      <div class="project-title"><strong>Guardar sesión de estudio</strong><span>PROYECTOS LOCALES · ESTE DISPOSITIVO</span></div>
-      <div class="project-controls">
-        <input id="projectName" type="text" maxlength="60" placeholder="Nombre de tu proyecto" aria-label="Nombre del proyecto">
-        <button class="btn primary" id="saveProject" type="button">Guardar proyecto</button>
-        <select id="savedProjects" aria-label="Proyectos guardados"><option value="">Proyectos guardados en este dispositivo</option></select>
-        <button class="btn" id="loadProject" type="button">Abrir</button>
-        <button class="btn track-remove" id="deleteProject" type="button">Eliminar</button>
-      </div>
-      <div class="hint" id="projectStatus">Tus sesiones se guardan en el almacenamiento de este navegador; no se suben a internet.</div>
+    <div class="studio-actions-transport">
+      <button class="studio-action" type="button" id="workPlay">▶</button>
+      <button class="studio-action" type="button" id="workStop">■</button>
+      <button class="studio-action" type="button" id="exportMix" disabled>↓ EXPORTAR WAV</button>
     </div>
-    <div class="arrangement" id="vocalArrangement"><div class="arrangement-head"><strong>▤ LÍNEA DE TIEMPO VOCAL</strong><label>ZOOM <input id="timelineZoom" type="range" min="40" max="180" value="90"></label><button class="btn" id="splitClip" type="button" disabled>✂ Dividir al cursor</button><button class="btn" id="duplicateClip" type="button" disabled>⧉ Duplicar a continuación</button><button class="btn" id="nudgeClipLeft" type="button" disabled>−10 ms</button><button class="btn" id="nudgeClipRight" type="button" disabled>+10 ms</button><button class="btn" id="deleteClip" type="button" disabled>Quitar clip</button><div class="clip-fade-controls"><label>FUNDIDO ENTRADA <input id="clipFadeIn" type="range" min="0" max="3000" step="10" value="0" disabled><output id="clipFadeInVal">0 ms</output></label><label>FUNDIDO SALIDA <input id="clipFadeOut" type="range" min="0" max="3000" step="10" value="0" disabled><output id="clipFadeOutVal">0 ms</output></label><label>GANANCIA DEL CLIP <input id="clipGain" type="range" min="0" max="200" step="1" value="100" disabled><output id="clipGainVal">100%</output></label></div><div class="automation-tools"><strong>AUTOMATIZACIÓN DE VOLUMEN</strong><label>NIVEL DEL PUNTO <input id="automationValue" type="range" min="0" max="150" value="100"><output id="automationValueVal">100%</output></label><button class="btn" id="addAutomationPoint" type="button" disabled>＋ Punto en el cursor</button><button class="btn" id="clearAutomation" type="button" disabled>Limpiar automatización</button><span class="hint" id="automationStatus">Selecciona un clip para editar la automatización de su pista.</span></div></div><div class="arrangement-scroll"><div class="arrangement-ruler" id="arrangementRuler"></div><div class="arrangement-lanes" id="arrangementLanes"><div class="arrangement-empty">Importa una toma para crear su clip.</div></div></div><div class="arrangement-help">Arrastra clips para moverlos. Usa sus bordes para recortar sin destruir el audio. Selecciona y divide en la posición del cursor.</div></div>
-    <div class="track-list" id="trackList"><div class="empty-tracks">Añade tus pistas de voz o instrumentales. Puedes analizar la tonalidad de cualquier pista desde el detector.</div></div>
-<div class="send-panel">
-      <div class="panel-head"><h2>Consola de envíos y dinámica</h2><span class="hint">BUSES COMPARTIDOS · SEND</span></div>
-      <p class="hint" style="line-height:1.6;margin:0 0 12px">Ajusta cuánto de cada canal entra a los buses compartidos de reverb y delay. La compresión se controla individualmente en cada canal.</p>
-      <div class="send-grid">
-        <div class="send-control"><label for="reverbTime">Reverb · duración <output id="reverbTimeVal">2.2 s</output></label><input id="reverbTime" type="range" min="5" max="45" value="22"></div>
-        <div class="send-control"><label for="delayTime">Delay · tiempo <output id="delayTimeVal">320 ms</output></label><input id="delayTime" type="range" min="80" max="900" value="320"></div>
-        <div class="send-control"><label for="delayFeedback">Delay · repeticiones <output id="delayFeedbackVal">28%</output></label><input id="delayFeedback" type="range" min="0" max="70" value="28"></div>
-      </div>
+    <div class="studio-session-readout"><strong id="workProjectName">Nueva sesión vocal</strong><span id="workTrackCount">0 pistas cargadas</span><span id="mixTime">00:00</span></div>
+  </div>
+  <section class="studio-module timeline-module" aria-label="Multipista vocal">
+    <div class="studio-module-heading"><div><span>01</span><h2>MULTIPISTA</h2></div><small>ARRASTRA Y ACOMODA TUS VOCES</small></div>
+    <div class="timeline-tools">
+      <label>ZOOM <input id="timelineZoom" type="range" min="40" max="180" value="90"></label>
+      <button class="studio-tool" id="splitClip" type="button" disabled>✂ Cortar</button>
+      <button class="studio-tool" id="duplicateClip" type="button" disabled>Duplicar</button>
+      <button class="studio-tool" id="deleteClip" type="button" disabled>Quitar clip</button>
     </div>
-    <div class="proc-control" style="margin-top:16px;border-color:#80683f">
-      <label for="instrumentalTrackSelect">Detector de tonalidad de instrumental</label>
-      <select id="instrumentalTrackSelect" style="width:100%;padding:11px;border-radius:10px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="">Añade una pista instrumental primero</option></select>
-      <div class="processor-actions"><button class="btn primary" id="analyzeInstrumental" disabled>♫ Detectar tono y escala</button><button class="btn" id="useDetectedKey" disabled>Usar en Auto-Tune</button></div>
-      <div class="proc-status" id="instrumentalKeyResult">Selecciona una pista instrumental para detectar su tonalidad.</div>
-      <div class="hint" id="instrumentalNotes" style="line-height:1.7;margin-top:8px">Aquí aparecerán las notas predominantes encontradas en la pista.</div>
-    </div>
-        <div class="editor-status" id="editorStatus">Los archivos se procesan localmente en tu navegador. No se envían a un servidor.</div>
-    <div class="notice">Consola multipista: canales independientes con volumen, compresión y envíos compartidos de reverb y delay. El editor de regiones permite mover, recortar y dividir clips vocales. Las herramientas de generación vocal IA se habilitarán tras integrar y validar sus modelos.</div>
+    <div class="arrangement" id="vocalArrangement"><div class="arrangement-scroll"><div class="arrangement-ruler" id="arrangementRuler"></div><div class="arrangement-lanes" id="arrangementLanes"><div class="arrangement-empty">Graba o importa una voz para comenzar.</div></div></div></div>
+    <div class="studio-hint">Cada grabación o archivo importado aparece como una pista independiente. Puedes mover los clips y recortar sus bordes.</div>
   </section>
-\n  <footer class="footer">NIQ STUDIO AI · DOBLE N RECORDS · PRODUCCIÓN MUSICAL LOCAL</footer>
+  <section class="studio-module mixer-module" aria-label="Mixer vocal">
+    <div class="studio-module-heading"><div><span>02</span><h2>MIXER</h2></div><small>UN CANAL INDEPENDIENTE POR VOZ</small></div>
+    <div class="master-strip"><div class="master-heading"><strong>MASTER · SALIDA GENERAL</strong><output id="masterVolumeVal">90%</output></div><input id="masterVolume" type="range" min="0" max="120" value="90" aria-label="Volumen maestro"></div>
+    <div class="track-list" id="trackList"><div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div></div>
+    <div class="mixer-footer"><button class="studio-action studio-action-primary" type="button" id="playMix" disabled>▶ REPRODUCIR MEZCLA</button><button class="studio-action" type="button" id="stopMix" disabled>■ DETENER</button><span id="editorStatus">El audio se procesa localmente en este dispositivo.</span></div>
+  </section>
+  <div class="engine-compat" hidden aria-hidden="true">
+    <input id="audioFile" type="file" accept="audio/*"><audio id="audioPreview"></audio>
+    <div id="fileMeta"><span id="fileName"></span><button id="clearFile" type="button"></button></div>
+    <button id="recordBtn" type="button"></button><button id="stopBtn" type="button"></button><input id="level" type="range" value="75"><span id="levelValue"></span>
+    <select id="voicePreset"><option value="neutral">Natural</option></select><input id="tuneAmount" type="range" value="0"><span id="tuneAmountVal"></span><select id="tuneKey"><option value="0">Do</option></select><select id="tuneScale"><option value="major">Mayor</option></select>
+    <input id="eqLow" type="range" value="0"><span id="eqLowVal"></span><input id="eqMid" type="range" value="0"><span id="eqMidVal"></span><input id="eqHigh" type="range" value="0"><span id="eqHighVal"></span><input id="comp" type="range" value="-18"><span id="compVal"></span><input id="outGain" type="range" value="0"><span id="outGainVal"></span><input id="presence" type="range" value="0"><span id="presenceVal"></span><input id="gateThreshold" type="range" value="-42"><span id="gateThresholdVal"></span><input id="gateReduction" type="range" value="-35"><span id="gateReductionVal"></span>
+    <button id="processVoice" type="button"></button><button id="abVoice" type="button"></button><button id="exportVoice" type="button"></button><button id="resetVoice" type="button"></button><span id="processorStatus"></span>
+    <button id="analyzePitch" type="button"></button><button id="clearPitch" type="button"></button><span id="tunerNote"></span><span id="tunerFrequency"></span><span id="tunerNeedle"></span><span id="tunerCents"></span><span id="tunerStatus"></span><span id="pitchSummary"></span>
+    <select id="vocalImportRole"><option>Voz principal</option></select><button id="vocalOpenTracks" type="button"></button><button id="vocalGoMixer" type="button"></button>
+    <button id="saveProject" type="button"></button><input id="projectName" type="text" value="Nueva sesión vocal"><select id="savedProjects"><option value=""></option></select><button id="loadProject" type="button"></button><button id="deleteProject" type="button"></button><span id="projectStatus"></span>
+    <button id="nudgeClipLeft" type="button"></button><button id="nudgeClipRight" type="button"></button><input id="clipFadeIn" type="range" value="0"><span id="clipFadeInVal"></span><input id="clipFadeOut" type="range" value="0"><span id="clipFadeOutVal"></span><input id="clipGain" type="range" value="100"><span id="clipGainVal"></span><input id="automationValue" type="range" value="100"><span id="automationValueVal"></span><button id="addAutomationPoint" type="button"></button><button id="clearAutomation" type="button"></button><span id="automationStatus"></span>
+    <input id="reverbTime" type="range" value="22"><span id="reverbTimeVal"></span><input id="delayTime" type="range" value="320"><span id="delayTimeVal"></span><input id="delayFeedback" type="range" value="28"><span id="delayFeedbackVal"></span>
+    <select id="instrumentalTrackSelect"><option value=""></option></select><button id="analyzeInstrumental" type="button"></button><button id="useDetectedKey" type="button"></button><span id="instrumentalKeyResult"></span><span id="instrumentalNotes"></span>
+  </div>
+</section>
+
+  <footer class="footer">NIQ STUDIO AI · DOBLE N RECORDS · PRODUCCIÓN MUSICAL LOCAL</footer>
 </main>
 <script>
 const fileInput=document.getElementById('audioFile'),preview=document.getElementById('audioPreview'),meta=document.getElementById('fileMeta'),nameEl=document.getElementById('fileName');
@@ -305,40 +266,38 @@ async function addAudioFile(file){if(!file||!file.type.startsWith('audio/'))retu
 multiFiles.addEventListener('change',async e=>{const files=Array.from(e.target.files||[]);for(const file of files)await addAudioFile(file);multiFiles.value=''});
 function renderTracks(){
  trackList.innerHTML='';
- if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Añade una toma vocal para comenzar.</div>';
+ if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
  tracks.forEach(t=>{
   t.eqLow??=0;t.eqMid??=0;t.eqHigh??=0;t.deEsser??=0;t.saturation??=0;t.gateThreshold??=-42;t.gateReduction??=-35;
-  const row=document.createElement('div');row.className='track'+(t.muted?' muted':'');
-  const info=document.createElement('div');info.className='track-info';
-  const nm=document.createElement('div');nm.className='track-name';nm.textContent=t.name;
-  const mt=document.createElement('div');mt.className='track-meta';mt.textContent=fmt(t.buffer.duration)+' · '+t.buffer.sampleRate+' Hz · '+(t.role||'Voz principal');
-  const roleLabel=document.createElement('div');roleLabel.className='track-role-label';roleLabel.textContent='TIPO DE TOMA';
-  const role=document.createElement('select');role.className='track-role';role.setAttribute('aria-label','Tipo de toma vocal');
-  vocalRoleOptions.forEach(value=>{const opt=document.createElement('option');opt.value=value;opt.textContent=value;role.append(opt)});
-  role.value=t.role||'Voz principal';role.addEventListener('change',()=>{t.role=role.value;mt.textContent=fmt(t.buffer.duration)+' · '+t.buffer.sampleRate+' Hz · '+t.role;renderTimeline()});
-  const controls=document.createElement('div');controls.className='track-controls';
-  const vol=document.createElement('input');vol.type='range';vol.min=0;vol.max=1;vol.step=.01;vol.value=t.volume;vol.title='Volumen del canal';vol.addEventListener('input',()=>t.volume=Number(vol.value));
-  const mute=document.createElement('button');mute.className='btn';mute.textContent=t.muted?'Activar':'Silenciar';mute.addEventListener('click',()=>{t.muted=!t.muted;renderTracks()});
-  const solo=document.createElement('button');solo.className='btn';solo.textContent=soloTrackId===t.id?'Solo ✓':'Solo';solo.addEventListener('click',()=>{soloTrackId=soloTrackId===t.id?null:t.id;renderTracks()});
-  const duplicate=document.createElement('button');duplicate.className='btn';duplicate.textContent='Duplicar toma';duplicate.title='Crea una capa guía; una doble natural requiere otra grabación';duplicate.addEventListener('click',()=>{const copy={...t,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:t.name+' · copia guía',role:'Doble izquierda',buffer:t.buffer,volume:Math.min(1,t.volume*.72),pan:-.35,muted:false};copy.clips=[{id:'clip-'+copy.id+'-1',start:0,sourceStart:0,sourceEnd:copy.buffer.duration}];tracks.push(copy);renderTracks();editorStatus.textContent='Capa guía creada. Para una doble natural, graba otra interpretación.'});
-  const remove=document.createElement('button');remove.className='btn track-remove';remove.textContent='Quitar';remove.addEventListener('click',()=>{stopMix();tracks=tracks.filter(x=>x.id!==t.id);if(selectedClip&&selectedClip.trackId===t.id)selectedClip=null;renderTracks()});
-  controls.append(vol,mute,solo,duplicate,remove);
+  const row=document.createElement('div');row.className='mixer-channel'+(t.muted?' muted':'');
+  const head=document.createElement('div');head.className='mixer-channel-head';
+  const identity=document.createElement('div');identity.className='mixer-channel-identity';
+  const nm=document.createElement('strong');nm.className='track-name';nm.textContent=t.name;
+  const mt=document.createElement('small');mt.className='track-meta';mt.textContent=(t.role||'Voz principal')+' · '+fmt(t.buffer.duration);
+  identity.append(nm,mt);
+  const actions=document.createElement('div');actions.className='mixer-channel-actions';
+  const mute=document.createElement('button');mute.className='studio-tool';mute.textContent=t.muted?'Activar':'Silenciar';mute.addEventListener('click',()=>{t.muted=!t.muted;renderTracks()});
+  const solo=document.createElement('button');solo.className='studio-tool';solo.textContent=soloTrackId===t.id?'Solo ✓':'Solo';solo.addEventListener('click',()=>{soloTrackId=soloTrackId===t.id?null:t.id;renderTracks()});
+  const remove=document.createElement('button');remove.className='studio-tool track-remove';remove.textContent='Quitar';remove.addEventListener('click',()=>{stopMix();tracks=tracks.filter(x=>x.id!==t.id);if(selectedClip&&selectedClip.trackId===t.id)selectedClip=null;renderTracks()});
+  actions.append(mute,solo,remove);head.append(identity,actions);
+  const main=document.createElement('div');main.className='mixer-channel-main';
+  const volumeBox=document.createElement('label');volumeBox.className='mixer-volume';volumeBox.innerHTML='<span>VOLUMEN</span>';
+  const vol=document.createElement('input');vol.type='range';vol.min=0;vol.max=1;vol.step=.01;vol.value=t.volume;vol.title='Volumen del canal';vol.addEventListener('input',()=>t.volume=Number(vol.value));volumeBox.append(vol);
+  const panBox=document.createElement('label');panBox.className='mixer-pan';panBox.innerHTML='<span>PANORAMA</span>';
+  const pan=document.createElement('input');pan.type='range';pan.min=-1;pan.max=1;pan.step=.01;pan.value=t.pan??0;pan.title='Panorama izquierda/derecha';pan.addEventListener('input',()=>t.pan=Number(pan.value));panBox.append(pan);main.append(volumeBox,panBox);
+  const details=document.createElement('details');details.className='channel-fx';
+  const summary=document.createElement('summary');summary.textContent='EFECTOS DEL CANAL · EQ · COMPRESIÓN · AFINACIÓN · REVERB · DELAY';details.append(summary);
+  const fx=document.createElement('div');fx.className='channel-fx-grid';
   const section=(name)=>{const box=document.createElement('div');box.className='channel-section';const label=document.createElement('div');label.className='channel-section-title';label.textContent=name;box.append(label);return box};
-  const insert=section('INSERT FX · CADENA DEL CANAL');
   const makeSlider=(title,key,min,max,step,value)=>{const wrap=document.createElement('label');wrap.className='channel-knob';const caption=document.createElement('span');caption.textContent=title;const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.title=title;input.addEventListener('input',()=>t[key]=Number(input.value));wrap.append(caption,input);return wrap};
+  const insert=section('PROCESAMIENTO VOCAL');
   insert.append(makeSlider('EQ graves','eqLow',-12,12,.5,t.eqLow),makeSlider('EQ medios','eqMid',-12,12,.5,t.eqMid),makeSlider('EQ agudos','eqHigh',-12,12,.5,t.eqHigh),makeSlider('De-esser','deEsser',0,100,1,t.deEsser),makeSlider('Saturación','saturation',0,100,1,t.saturation),makeSlider('Puerta · umbral','gateThreshold',-60,-20,1,t.gateThreshold),makeSlider('Puerta · reducción','gateReduction',-60,-12,1,t.gateReduction),makeSlider('Compresión','compression',0,100,1,t.compression));
-  const sends=section('SEND FX · RETORNOS COMPARTIDOS');
-  sends.append(makeSlider('Reverb send','reverbSend',0,1,.01,t.reverbSend??0),makeSlider('Delay send','delaySend',0,1,.01,t.delaySend??0));
-  const stereo=section('CANAL · NIVEL Y PANORAMA');
-  stereo.append(makeSlider('Volumen','volume',0,1,.01,t.volume),makeSlider('Pan L / R','pan',-1,1,.01,t.pan??0));
-  const tuneBox=section('AFINACIÓN · AUTOTUNE');
-  const tuneAmount=document.createElement('input');tuneAmount.type='range';tuneAmount.min=0;tuneAmount.max=100;tuneAmount.value=t.tuneAmount??0;tuneAmount.title='Intensidad Auto-Tune';
-  const tuneKey=document.createElement('select');tuneKey.className='track-role';['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'].forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;tuneKey.append(o)});tuneKey.value=String(t.tuneKey??0);
-  const tuneScale=document.createElement('select');tuneScale.className='track-role';[['major','Mayor'],['minor','Menor'],['chromatic','Cromática']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;tuneScale.append(o)});tuneScale.value=t.tuneScale||'major';
-  const tuneApply=document.createElement('button');tuneApply.className='btn';tuneApply.textContent='♫ Aplicar afinación';tuneApply.addEventListener('click',()=>{const amount=Number(tuneAmount.value);t.tuneAmount=amount;t.tuneKey=Number(tuneKey.value);t.tuneScale=tuneScale.value;if(!t.originalBuffer)t.originalBuffer=t.buffer;if(amount<=0){t.buffer=t.originalBuffer;t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();editorStatus.textContent='Afinación desactivada en '+t.name;return}tuneApply.disabled=true;editorStatus.textContent='Afinando '+t.name+'…';setTimeout(()=>{try{t.buffer=applyAutoTune(t.originalBuffer,amount,t.tuneKey,t.tuneScale);t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));editorStatus.textContent='Afinación aplicada a '+t.name;renderTracks()}catch(err){editorStatus.textContent='No se pudo afinar: '+err.message;tuneApply.disabled=false}},20)});
-  tuneBox.append(tuneAmount,tuneKey,tuneScale,tuneApply);
-  info.append(nm,mt,roleLabel,role,controls,insert,sends,stereo,tuneBox);
-  const wrap=document.createElement('div');wrap.className='wave-wrap';const canvas=document.createElement('canvas');canvas.className='wave';wrap.append(canvas);row.append(info,wrap);trackList.append(row);requestAnimationFrame(()=>drawWave(canvas,t.buffer));
+  const sends=section('EFECTOS DE TIEMPO');sends.append(makeSlider('Reverb','reverbSend',0,1,.01,t.reverbSend??0),makeSlider('Delay','delaySend',0,1,.01,t.delaySend??0));
+  const tuning=section('AFINACIÓN');tuning.append(makeSlider('Intensidad Auto-Tune','tuneAmount',0,100,1,t.tuneAmount??0));
+  const key=document.createElement('select');key.className='track-role';key.setAttribute('aria-label','Tonalidad de afinación');['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'].forEach((name,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=name;key.append(opt)});key.value=String(t.tuneKey??0);key.addEventListener('change',()=>t.tuneKey=Number(key.value));
+  const scale=document.createElement('select');scale.className='track-role';[['major','Mayor'],['minor','Menor'],['chromatic','Cromática']].forEach(([value,label])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;scale.append(opt)});scale.value=t.tuneScale||'major';scale.addEventListener('change',()=>t.tuneScale=scale.value);
+  const apply=document.createElement('button');apply.className='studio-tool';apply.textContent='Aplicar afinación';apply.addEventListener('click',()=>{const amount=Number(t.tuneAmount)||0;if(!t.originalBuffer)t.originalBuffer=t.buffer;if(amount<=0){t.buffer=t.originalBuffer;renderTracks();renderTimeline();return}apply.disabled=true;editorStatus.textContent='Afinando '+t.name+'…';setTimeout(()=>{try{t.buffer=applyAutoTune(t.originalBuffer,amount,t.tuneKey??0,t.tuneScale||'major');t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();renderTimeline();editorStatus.textContent='Afinación aplicada a '+t.name}catch(err){editorStatus.textContent='No se pudo afinar: '+err.message;apply.disabled=false}},20)});
+  tuning.append(key,scale,apply);fx.append(insert,sends,tuning);details.append(fx);row.append(head,main,details);trackList.append(row);
  });
  const ready=tracks.length>0;document.getElementById('masterVolumeVal').textContent=document.getElementById('masterVolume').value+'%';playBtn.disabled=!ready;exportBtn.disabled=!ready;stopBtnMix.disabled=!isPlaying;
  const sel=document.getElementById('instrumentalTrackSelect'),previous=sel.value;sel.innerHTML='';
