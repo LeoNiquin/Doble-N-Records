@@ -1,25 +1,29 @@
 # NIQ STUDIO AI — Doble N Records
 
-Primera base del estudio musical web.
+Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 
-## Qué incluye esta entrega
-- Interfaz adaptable a celular y computadora.
-- Importación de archivos de audio desde el dispositivo.
-- Reproducción previa del audio importado.
-- Grabación de voz con el micrófono del dispositivo (requiere permiso del navegador y contexto seguro HTTPS).
-- Selector de estilo musical de referencia.
-- Identidad visual oscura con detalles dorados.
+## Funciones disponibles
+- Interfaz adaptable a celular y computadora, con identidad visual oscura y dorada.
+- Importar audio compatible y escuchar una vista previa.
+- Grabar voz desde el micrófono (requiere permiso y HTTPS).
+- Seleccionar un estilo musical de referencia.
+- **Procesador vocal local:** ecualización de graves, medios y agudos; control de presencia; compresión dinámica y ganancia de salida.
+- Comparación A/B entre audio original y procesado.
+- Exportación de la voz procesada en WAV.
+- Editor multipista: añadir varias pistas, visualizar ondas, ajustar volumen, silenciar, reproducir juntas y exportar mezcla WAV estéreo.
+
+## Procesamiento vocal: alcance actual
+Los efectos se ejecutan localmente con Web Audio API. La ecualización utiliza filtros, la compresión utiliza DynamicsCompressorNode y la salida se renderiza con OfflineAudioContext. El módulo **no** realiza todavía corrección automática de afinación, eliminación inteligente de ruido, separación de stems, generación de coros IA ni mastering automático. No se anuncian como funciones terminadas.
+
+## Privacidad y compatibilidad
+Los archivos seleccionados para estos procesos permanecen en el navegador y no se cargan a un servidor. La grabación necesita un navegador compatible con MediaRecorder y acceso al micrófono. El procesamiento depende del soporte de Web Audio API y OfflineAudioContext del navegador y de la memoria disponible en el dispositivo.
 
 ## Publicación
-El proyecto está preparado como sitio estático. En GitHub, entra a **Settings → Pages**, selecciona **Deploy from a branch**, elige **main** y la carpeta **/(root)**. Guarda y espera a que GitHub Pages publique el sitio.
-
-## Estado real
-Esta es la primera interfaz funcional para importar, escuchar y grabar audio. La limpieza de ruido, afinación, generación de coros, separación de pistas, instrumentos IA, mezcla y masterización todavía no están implementados. Se desarrollarán como módulos reales en siguientes etapas, sin presentar controles simulados como funciones terminadas.
+En GitHub, abre **Settings → Pages**, selecciona **Deploy from a branch**, elige **main** y la carpeta **/(root)**. Guarda y espera a que GitHub Pages publique el sitio.
 
 ## Próximas etapas
-1. Biblioteca de proyectos y gestión de archivos.
-2. Editor multipista y forma de onda.
-3. Procesamiento de voz con controles A/B.
-4. Coros y armonías generados con IA.
-5. Instrumentales, mezcla y exportación MP3/WAV.
-6. Preparación de la experiencia instalable (PWA).
+1. Afinación vocal real y reducción de ruido con algoritmos adecuados.
+2. Coros, armonías y ad-libs generados con IA, manteniendo la voz original como protagonista.
+3. Mejoras del editor multipista: edición por regiones, paneo, efectos por pista y proyectos guardados.
+4. Instrumentales y herramientas de mezcla/masterización.
+5. Experiencia instalable como PWA.
