@@ -154,7 +154,65 @@ body{background:radial-gradient(ellipse at 78% -8%,#3a2b18 0,transparent 34%),ra
 .studio-unified>.vocal-workstation{margin:0;border:0;border-top:1px solid #39313c;border-radius:0;box-shadow:none;background:#15141a}.studio-unified>.vocal-workstation .vocal-head{padding:18px 20px;background:radial-gradient(ellipse at 82% 0,#8d672a2b,transparent 45%),#201d25}.studio-unified>.vocal-workstation .vocal-head h2{font-size:22px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.studio-unified>.vocal-workstation .vocal-step{padding:12px 15px}.studio-unified>.vocal-workstation .vocal-track-intro{padding:14px 20px 6px}.studio-unified>.vocal-workstation .vocal-role-pills{padding:7px 20px 13px}.studio-unified>.vocal-workstation .vocal-disclaimer{background:#1b1815}.studio-mixer-head{margin-top:0!important;border-top:1px solid #51432e!important}
 .studio-unified>.editor-toolbar,.studio-unified>.project-manager,.studio-unified>.arrangement,.studio-unified>.track-list,.studio-unified>.master-strip,.studio-unified>.send-panel,.studio-unified>.proc-control,.studio-unified>.editor-status,.studio-unified>.notice{margin-left:20px;margin-right:20px}.studio-unified>.editor-toolbar{margin-top:16px}.studio-unified>.project-manager{margin-top:16px}.studio-unified>.arrangement{border-color:#51432e}.studio-unified>.track-list{margin-top:14px}.studio-unified>.master-strip{margin-top:18px}.studio-unified>.send-panel{margin-top:16px}.studio-unified>.editor-status{margin-top:14px;margin-bottom:12px}.studio-unified>.notice{margin-bottom:20px}.studio-unified .track{background:linear-gradient(110deg,#17161d,#111117);border-color:#38323d}.studio-unified .wave-wrap{background:#09090e;border-color:#39333f}.studio-unified .arrangement-head{background:#252018}.studio-unified .master-strip{background:linear-gradient(110deg,#292116,#15141a)}.studio-unified .btn{border-radius:8px}.studio-unified .btn.primary{box-shadow:0 5px 18px #c99b4c24}.studio-unified .editor-status{padding:10px 12px;border-left:2px solid #b58a45;background:#17151a}.studio-unified .notice{background:#211b13;border-color:#5b482d}.footer{margin-top:20px}
 @media(max-width:800px){.studio-unified>.grid{padding:14px 14px 2px}.studio-unified>.voice-lab,.studio-unified>.tuner-lab{padding:15px 14px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-unified>.panel-head{padding:14px}.studio-unified>.editor-toolbar,.studio-unified>.project-manager,.studio-unified>.arrangement,.studio-unified>.track-list,.studio-unified>.master-strip,.studio-unified>.send-panel,.studio-unified>.proc-control,.studio-unified>.editor-status,.studio-unified>.notice{margin-left:12px;margin-right:12px}}@media(max-width:520px){.control-room-head{padding:17px 15px}.studio-unified>.panel-head{align-items:flex-start;flex-direction:column;gap:5px}.studio-unified>.vocal-workstation .vocal-flow{grid-template-columns:1fr 1fr}.studio-unified>.vocal-workstation .vocal-transport{padding:12px}.studio-unified>.vocal-workstation .vocal-transport>span{width:100%;margin-left:0}}
-</style></head>
+</style>
+<style id="single-vocal-workspace">
+/* Una sola consola: grabación/importación, multipista y mixer */
+body{background:#101014}
+.shell{max-width:1180px;padding:18px 22px 34px}
+.top{margin-bottom:14px}
+.control-room{margin:0 0 12px!important;padding:14px 18px!important;border-radius:12px!important;box-shadow:none!important}
+.control-room-head{margin:0!important;padding:0!important}
+.control-room-head h1{font-size:clamp(22px,3vw,30px)!important;margin:5px 0!important}
+.control-room-head p{font-size:11px!important}
+.session-state{font-size:9px}
+.studio-workspace{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.studio-actions{display:grid;grid-template-columns:auto auto minmax(150px,1fr);align-items:center;gap:10px;padding:10px 12px;border-radius:9px}
+.studio-actions-main,.studio-actions-transport{gap:7px}
+.studio-action{padding:9px 11px;font-size:10px}
+.studio-session-readout{min-width:0}
+.studio-module{border-radius:9px;box-shadow:none}
+.studio-module-heading{padding:10px 13px}
+.studio-module-heading small{font-size:9px}
+.timeline-tools{padding:8px 12px;gap:7px}
+.arrangement{margin:8px 0;border-radius:7px}
+.arrangement-lane{grid-template-columns:112px minmax(0,1fr);min-height:70px}
+.arrangement-label{padding:9px}
+.arrangement-track{min-height:70px}
+.audio-clip{top:9px;height:50px}
+.studio-hint{padding:0 12px 10px;font-size:10px}
+.master-strip{margin:9px 10px;padding:9px 12px;border-radius:7px}
+.track-list{gap:7px;margin:9px 10px}
+.mixer-channel{padding:10px 12px;border-radius:7px;box-shadow:none}
+.mixer-channel-head{gap:8px}
+.mixer-channel-actions{gap:5px}
+.mixer-channel-actions .studio-tool{padding:6px 8px;font-size:9px}
+.mixer-channel-main{gap:12px;padding:8px 0}
+.channel-fx{margin-top:5px}
+.channel-fx>summary{padding:8px 10px;font-size:10px;cursor:pointer}
+.channel-fx-grid{padding:8px}
+.channel-section{margin-top:6px;padding:8px}
+.mixer-footer{padding:10px 12px}
+.mixer-footer .studio-action{padding:9px 11px}
+.footer{margin-top:12px;padding:12px 0 0}
+@media(max-width:760px){
+ .shell{padding:12px 10px 24px}
+ .top{margin-bottom:10px}
+ .topright{display:none}
+ .control-room{padding:12px!important}
+ .studio-actions{display:flex;flex-direction:column;align-items:stretch}
+ .studio-actions-main,.studio-actions-transport{display:grid;grid-template-columns:1fr 1fr}
+ .studio-actions-transport{grid-template-columns:auto auto 1fr}
+ .studio-session-readout{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .studio-module-heading{align-items:flex-start}
+ .studio-module-heading small{max-width:48%;text-align:right}
+ .arrangement-lane{grid-template-columns:86px minmax(0,1fr)}
+ .mixer-channel-main{grid-template-columns:1fr 1fr}
+ .mixer-channel-actions .studio-tool{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head>
 <body>
 <main class="shell" id="inicio">
   <header class="top">
@@ -278,7 +336,7 @@ function renderTracks(){
   const panBox=document.createElement('label');panBox.className='mixer-pan';panBox.innerHTML='<span>PANORAMA</span>';
   const pan=document.createElement('input');pan.type='range';pan.min=-1;pan.max=1;pan.step=.01;pan.value=t.pan??0;pan.title='Panorama izquierda/derecha';pan.addEventListener('input',()=>t.pan=Number(pan.value));panBox.append(pan);main.append(volumeBox,panBox);
   const details=document.createElement('details');details.className='channel-fx';
-  const summary=document.createElement('summary');summary.textContent='EFECTOS DEL CANAL · EQ · COMPRESIÓN · AFINACIÓN · REVERB · DELAY';details.append(summary);
+  const summary=document.createElement('summary');summary.textContent='ABRIR EFECTOS';details.append(summary);
   const fx=document.createElement('div');fx.className='channel-fx-grid';
   const section=(name)=>{const box=document.createElement('div');box.className='channel-section';const label=document.createElement('div');label.className='channel-section-title';label.textContent=name;box.append(label);return box};
   const makeSlider=(title,key,min,max,step,value)=>{const wrap=document.createElement('label');wrap.className='channel-knob';const caption=document.createElement('span');caption.textContent=title;const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.title=title;input.addEventListener('input',()=>t[key]=Number(input.value));wrap.append(caption,input);return wrap};
