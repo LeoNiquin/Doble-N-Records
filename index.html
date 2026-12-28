@@ -467,7 +467,53 @@ exportBtn.addEventListener('click',exportRenderedMix);
 const procIds=['eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'];
 document.getElementById('tuneAmount').addEventListener('input',e=>document.getElementById('tuneAmountVal').textContent=e.target.value+'%');
 procIds.forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Val').textContent=e.target.value+' dB'));
-function applyAutoTune(input,amount,key,scale){if(amount<=0)return input;const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,root=Number(key),sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]},allowed=sets[scale]||sets.major;const mono=new Float32Array(frames);for(let c=0;c<channels;c++){const d=input.getChannelData(c);for(let i=0;i<frames;i++)mono[i]+=d[i]/channels}const ratios=[];for(let start=0;start<frames;start+=hop){const segment=new Float32Array(frameSize);for(let i=0;i<frameSize;i++)segment[i]=mono[Math.min(frames-1,start+i)]||0;const pitch=detectPitch(segment,sr);let ratio=1;if(pitch&&pitch.frequency>=70&&pitch.frequency<=1000){const midi=69+12*Math.log2(pitch.frequency/440),nearest=Math.round(midi),pc=((nearest%12)+12)%12;let target=nearest;if(!allowed.includes((pc-root+12)%12)){let best=Infinity;for(let delta=-6;delta<=6;delta++){const candidate=nearest+delta,candidatePc=((candidate%12)+12)%12;if(allowed.includes((candidatePc-root+12)%12)&&Math.abs(candidate-midi)<best){best=Math.abs(candidate-midi);target=candidate}}}const cents=(target-midi)*100*(amount/100);ratio=Math.pow(2,cents/1200)}ratios.push({start,ratio})}const out=new AudioBuffer({length:frames,numberOfChannels:channels,sampleRate:sr}),dest=Array.from({length:channels},(_,c)=>out.getChannelData(c)),src=Array.from({length:channels},(_,c)=>input.getChannelData(c)),weight=new Float32Array(frames);for(const item of ratios){const center=item.start+frameSize/2,limit=Math.min(frames,item.start+frameSize);for(let i=item.start;i<limit;i++){const local=i-item.start,window=.5-.5*Math.cos(2*Math.PI*local/(frameSize-1)),read=center+(i-center)*item.ratio,lo=Math.max(0,Math.min(frames-1,Math.floor(read))),hi=Math.min(frames-1,lo+1),frac=Math.max(0,Math.min(1,read-lo));for(let c=0;c<channels;c++)dest[c][i]+=(src[c][lo]*(1-frac)+src[c][hi]*frac)*window;weight[i]+=window}}for(let i=0;i<frames;i++){const w=weight[i]||1;for(let c=0;c<channels;c++)dest[c][i]/=w}return out}
+function applyAutoTune(input,amount,key,scale){
+ if(amount<=0)return input;
+ const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,root=Number(key);
+ const sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]},allowed=sets[scale]||sets.major;
+ const mono=new Float32Array(frames);
+ for(let c=0;c<channels;c++){const d=input.getChannelData(c);for(let i=0;i<frames;i++)mono[i]+=d[i]/channels}
+ const framesInfo=[];
+ for(let start=0;start<frames;start+=hop){
+  const segment=new Float32Array(frameSize);
+  for(let i=0;i<frameSize;i++)segment[i]=mono[Math.min(frames-1,start+i)]||0;
+  const pitch=detectPitch(segment,sr);let cents=0,voiced=false;
+  if(pitch&&pitch.confidence>.48&&pitch.frequency>=75&&pitch.frequency<=850){
+   const midi=69+12*Math.log2(pitch.frequency/440),nearest=Math.round(midi),pc=((nearest%12)+12)%12;
+   let target=nearest;
+   if(!allowed.includes((pc-root+12)%12)){
+    let best=Infinity;
+    for(let delta=-6;delta<=6;delta++){const candidate=nearest+delta,candidatePc=((candidate%12)+12)%12;if(allowed.includes((candidatePc-root+12)%12)&&Math.abs(candidate-midi)<best){best=Math.abs(candidate-midi);target=candidate}}
+   }
+   cents=(target-midi)*100*(amount/100);voiced=true;
+  }
+  framesInfo.push({start,cents,voiced});
+ }
+ // Suaviza el movimiento de corrección entre ventanas para evitar saltos audibles.
+ const smoothed=framesInfo.map((f,i)=>{
+  if(!f.voiced)return 0;
+  let total=0,weight=0;
+  for(let j=Math.max(0,i-2);j<=Math.min(framesInfo.length-1,i+2);j++){
+   if(!framesInfo[j].voiced)continue;
+   const w=3-Math.abs(i-j);total+=framesInfo[j].cents*w;weight+=w;
+  }
+  return weight?total/weight:0;
+ });
+ const out=new AudioBuffer({length:frames,numberOfChannels:channels,sampleRate:sr});
+ const dest=Array.from({length:channels},(_,c)=>out.getChannelData(c)),src=Array.from({length:channels},(_,c)=>input.getChannelData(c)),weight=new Float32Array(frames);
+ for(let n=0;n<framesInfo.length;n++){
+  const item=framesInfo[n];if(!item.voiced)continue;
+  const ratio=Math.pow(2,(smoothed[n])/1200),center=item.start+frameSize/2,limit=Math.min(frames,item.start+frameSize);
+  for(let i=item.start;i<limit;i++){
+   const local=i-item.start,window=.5-.5*Math.cos(2*Math.PI*local/(frameSize-1)),read=center+(i-center)*ratio;
+   const lo=Math.max(0,Math.min(frames-1,Math.floor(read))),hi=Math.min(frames-1,lo+1),frac=Math.max(0,Math.min(1,read-lo));
+   for(let c=0;c<channels;c++)dest[c][i]+=(src[c][lo]*(1-frac)+src[c][hi]*frac)*window;
+   weight[i]+=window;
+  }
+ }
+ for(let i=0;i<frames;i++){const w=weight[i];for(let c=0;c<channels;c++)dest[c][i]=w>0?dest[c][i]/w:src[c][i]}
+ return out;
+}
 function applyNoiseGate(input,thresholdDb,reductionDb){const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,out=new AudioBuffer({length:frames,numberOfChannels:channels,sampleRate:sr}),threshold=Math.pow(10,thresholdDb/20),floor=Math.pow(10,reductionDb/20),attack=Math.exp(-1/(0.006*sr)),release=Math.exp(-1/(0.09*sr));let gain=floor;const source=Array.from({length:channels},(_,c)=>input.getChannelData(c)),dest=Array.from({length:channels},(_,c)=>out.getChannelData(c));for(let i=0;i<frames;i++){let level=0;for(let c=0;c<channels;c++)level=Math.max(level,Math.abs(source[c][i]));const target=level>=threshold?1:floor;const coeff=target>gain?attack:release;gain=target+(gain-target)*coeff;for(let c=0;c<channels;c++)dest[c][i]=source[c][i]*gain}return out}
 function bufferToWav(buffer){const frames=buffer.length,rate=buffer.sampleRate,left=buffer.getChannelData(0),right=buffer.numberOfChannels>1?buffer.getChannelData(1):left,data=new ArrayBuffer(44+frames*4),v=new DataView(data);const tag=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};tag(0,'RIFF');v.setUint32(4,36+frames*4,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,rate,true);v.setUint32(28,rate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);tag(36,'data');v.setUint32(40,frames*4,true);let peak=0;for(let i=0;i<frames;i++)peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));const scale=peak>0.99?0.99/peak:1;let o=44;for(let i=0;i<frames;i++){for(const s of [left[i],right[i]]){const x=Math.max(-1,Math.min(1,s*scale));v.setInt16(o,x<0?x*32768:x*32767,true);o+=2}}return new Blob([data],{type:'audio/wav'})}
 document.getElementById('processVoice').addEventListener('click',async()=>{const status=document.getElementById('processorStatus'),btn=document.getElementById('processVoice');if(!currentFile){status.textContent='Primero importa o graba un audio en el módulo 01.';return}btn.disabled=true;status.textContent='Procesando en este dispositivo…';try{const decoded=await getContext().decodeAudioData(await currentFile.arrayBuffer()),tuned=applyAutoTune(decoded,+document.getElementById('tuneAmount').value,document.getElementById('tuneKey').value,document.getElementById('tuneScale').value),gated=applyNoiseGate(tuned,+document.getElementById('gateThreshold').value,+document.getElementById('gateReduction').value),Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext,offline=new Offline(2,gated.length,gated.sampleRate),src=offline.createBufferSource();src.buffer=gated;const low=offline.createBiquadFilter();low.type='lowshelf';low.frequency.value=120;low.gain.value=+document.getElementById('eqLow').value;const mid=offline.createBiquadFilter();mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.8;mid.gain.value=+document.getElementById('eqMid').value;const high=offline.createBiquadFilter();high.type='highshelf';high.frequency.value=7000;high.gain.value=+document.getElementById('eqHigh').value;const pres=offline.createBiquadFilter();pres.type='peaking';pres.frequency.value=3200;pres.Q.value=1;pres.gain.value=+document.getElementById('presence').value;const comp=offline.createDynamicsCompressor();comp.threshold.value=+document.getElementById('comp').value;comp.knee.value=24;comp.ratio.value=3.5;comp.attack.value=.012;comp.release.value=.22;const gain=offline.createGain();gain.gain.value=Math.pow(10,(+document.getElementById('outGain').value)/20);const limiter=offline.createDynamicsCompressor();limiter.threshold.value=-1.5;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.003;limiter.release.value=.08;src.connect(low).connect(mid).connect(high).connect(pres).connect(comp).connect(gain).connect(limiter).connect(offline.destination);src.start(0);processedBuffer=await offline.startRendering();if(processedUrl)URL.revokeObjectURL(processedUrl);processedUrl=URL.createObjectURL(bufferToWav(processedBuffer));abOriginal=true;document.getElementById('abVoice').textContent='▶ Escuchar procesada';document.getElementById('abVoice').disabled=false;document.getElementById('exportVoice').disabled=false;status.textContent='Listo: afinación automática, puerta de ruido, EQ, compresión y limitador de picos aplicados. La puerta reduce el fondo durante pausas; no elimina ruido continuo bajo la voz.'}catch(e){status.textContent='No se pudo procesar este archivo. Intenta con un audio MP3 o WAV compatible.'}finally{btn.disabled=false}});
