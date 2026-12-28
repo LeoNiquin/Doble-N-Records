@@ -83,8 +83,23 @@
 <div class="proc-status" id="processorStatus">Importa o graba tu voz en el módulo 01 y pulsa «Procesar voz».</div>
 <div class="proc-note">La puerta de ruido atenúa el ruido en pausas y silencios mediante detección de nivel y envolvente suave. No elimina ruido constante debajo de la voz ni sustituye una limpieza espectral con IA. La afinación automática todavía no está implementada.</div>
 </section>
+
+  <section class="panel tuner-lab">
+    <div class="panel-head"><h2>05 / Afinador y detector de notas</h2><span class="hint">ANÁLISIS DE TONO · LOCAL</span></div>
+    <p class="hint" style="line-height:1.6;margin:0 0 14px">Analiza tu grabación por fragmentos y muestra la nota musical más cercana y cuánto se desvía. No modifica el audio.</p>
+    <div class="tuner-display">
+      <div class="tuner-note" id="tunerNote">—</div>
+      <div class="tuner-frequency" id="tunerFrequency">Esperando análisis</div>
+      <div class="tuner-meter"><div class="tuner-center"></div><div class="tuner-needle" id="tunerNeedle"></div></div>
+      <div class="tuner-cents" id="tunerCents">0 cents</div>
+      <div class="tuner-status" id="tunerStatus">Importa o graba una voz en el módulo 01.</div>
+    </div>
+    <div class="processor-actions"><button class="btn primary" id="analyzePitch">♫ Analizar mi voz</button><button class="btn" id="clearPitch">Limpiar análisis</button></div>
+    <div class="pitch-summary" id="pitchSummary">El análisis detecta tono monofónico aproximado. Para mejores resultados usa una voz clara, sin música de fondo y sin varias voces simultáneas.</div>
+    <div class="proc-note">Esta etapa detecta notas y desafinación aproximada; todavía no corrige el tono ni genera un efecto Auto-Tune. La corrección real se añadirá después de validar el detector, cuidando que la voz conserve su timbre natural.</div>
+  </section>
   <section class="panel editor">
-    <div class="panel-head"><h2>05 / Estudio multipista</h2><span class="hint">MEZCLA LOCAL EN TU DISPOSITIVO</span></div>
+    <div class="panel-head"><h2>06 / Estudio multipista</h2><span class="hint">MEZCLA LOCAL EN TU DISPOSITIVO</span></div>
     <div class="editor-toolbar">
       <label class="btn primary" for="multiFiles">＋ Añadir pistas</label>
       <input id="multiFiles" type="file" accept="audio/*" multiple hidden>
@@ -144,6 +159,12 @@ document.getElementById('processVoice').addEventListener('click',async()=>{const
 document.getElementById('abVoice').addEventListener('click',()=>{if(!processedUrl||!currentUrl)return;preview.pause();abOriginal=!abOriginal;preview.src=abOriginal?currentUrl:processedUrl;preview.currentTime=0;preview.play().catch(()=>{});document.getElementById('abVoice').textContent=abOriginal?'▶ Escuchar procesada':'▶ Escuchar original'});
 document.getElementById('exportVoice').addEventListener('click',()=>{if(!processedBuffer)return;const url=URL.createObjectURL(bufferToWav(processedBuffer)),a=document.createElement('a');a.href=url;a.download='NIQ-STUDIO-voz-procesada.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)});
 document.getElementById('resetVoice').addEventListener('click',()=>{const d={eqLow:0,eqMid:0,eqHigh:0,comp:-18,outGain:0,presence:0};Object.entries(d).forEach(([id,val])=>{document.getElementById(id).value=val;document.getElementById(id+'Val').textContent=val+' dB'})});
+
+
+const pitchNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+function detectPitch(frame,sampleRate){let mean=0;for(let i=0;i<frame.length;i++)mean+=frame[i];mean/=frame.length;let energy=0;for(let i=0;i<frame.length;i++){frame[i]-=mean;energy+=frame[i]*frame[i]}if(energy/frame.length<0.000025)return null;const minLag=Math.max(2,Math.floor(sampleRate/1000)),maxLag=Math.min(Math.floor(sampleRate/70),frame.length-2);let bestLag=-1,best=-1;for(let lag=minLag;lag<=maxLag;lag++){let sum=0;for(let i=0;i<frame.length-lag;i+=2)sum+=frame[i]*frame[i+lag];const score=sum/(energy||1);if(score>best){best=score;bestLag=lag}}if(best<0.55||bestLag<0)return null;return sampleRate/bestLag}
+document.getElementById('analyzePitch').addEventListener('click',async()=>{const btn=document.getElementById('analyzePitch'),status=document.getElementById('tunerStatus'),summary=document.getElementById('pitchSummary');if(!currentFile){status.textContent='Primero importa o graba tu voz en el módulo 01.';return}btn.disabled=true;status.textContent='Analizando notas de tu grabación…';try{const decoded=await getContext().decodeAudioData(await currentFile.arrayBuffer()),sr=decoded.sampleRate,total=Math.min(decoded.length,Math.floor(sr*60)),mono=new Float32Array(total);for(let c=0;c<decoded.numberOfChannels;c++){const data=decoded.getChannelData(c);for(let i=0;i<total;i++)mono[i]+=data[i]/decoded.numberOfChannels}const frameSize=2048,hop=Math.floor(sr*.22),freqs=[];for(let start=0;start+frameSize<total;start+=hop){const frame=mono.slice(start,start+frameSize),freq=detectPitch(frame,sr);if(freq&&freq>=70&&freq<=1000)freqs.push(freq)}if(!freqs.length){document.getElementById('tunerNote').textContent='—';document.getElementById('tunerFrequency').textContent='No se detectó una nota estable';document.getElementById('tunerCents').textContent='';document.getElementById('tunerNeedle').style.left='50%';status.textContent='Prueba con una voz sostenida, clara y sin música de fondo.';summary.textContent='No hubo suficientes fragmentos con tono estable para estimar notas.';return}freqs.sort((a,b)=>a-b);const median=freqs[Math.floor(freqs.length/2)],midi=Math.round(69+12*Math.log2(median/440)),target=440*Math.pow(2,(midi-69)/12),cents=Math.round(1200*Math.log2(median/target)),note=pitchNames[((midi%12)+12)%12],octave=Math.floor(midi/12)-1;document.getElementById('tunerNote').textContent=note+octave;document.getElementById('tunerFrequency').textContent=median.toFixed(1)+' Hz · nota de referencia '+target.toFixed(1)+' Hz';document.getElementById('tunerCents').textContent=(cents>0?'+':'')+cents+' cents '+(Math.abs(cents)<=5?'· afinada':cents>0?'· algo alta':'· algo baja');document.getElementById('tunerNeedle').style.left=(50+Math.max(-45,Math.min(45,cents))*1)+'%';status.textContent=freqs.length+' fragmentos de tono detectados en hasta 60 segundos de audio.';summary.textContent='Estimación global: '+note+octave+'. El análisis usa la mediana de los fragmentos detectados; melodías, vibrato, consonantes y acompañamiento pueden alterar el resultado.'}catch(err){status.textContent='No se pudo analizar este archivo. Intenta con MP3 o WAV compatible.'}finally{btn.disabled=false}});
+document.getElementById('clearPitch').addEventListener('click',()=>{document.getElementById('tunerNote').textContent='—';document.getElementById('tunerFrequency').textContent='Esperando análisis';document.getElementById('tunerCents').textContent='0 cents';document.getElementById('tunerNeedle').style.left='50%';document.getElementById('tunerStatus').textContent='Importa o graba una voz en el módulo 01.';document.getElementById('pitchSummary').textContent='El análisis detecta tono monofónico aproximado.'});
 
 window.addEventListener('beforeunload',()=>{stopMix();if(currentUrl)URL.revokeObjectURL(currentUrl);if(processedUrl)URL.revokeObjectURL(processedUrl)});
 </script>
