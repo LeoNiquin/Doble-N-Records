@@ -10,6 +10,7 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Procesador vocal local: perfiles iniciales de voz (natural, cálido, brillante, cumbia, huayno y voz suave/cristiana), ecualización, presencia, compresión, ganancia y limitador final de picos.
 - Puerta de ruido ajustable: detecta niveles por debajo del umbral y atenúa el fondo durante pausas con ataque y liberación suaves.
 - Analizador vocal mejorado: detector YIN simplificado con ajuste parabólico de frecuencia, estimación de confianza media y nota de referencia; analiza hasta 60 segundos localmente.
+- Afinación automática vocal básica: intensidad ajustable de 0 a 100%, selección de tonalidad y escala mayor, menor natural o cromática; procesamiento local.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
 - Editor multipista: añadir pistas, visualizar ondas, ajustar volumen, silenciar, reproducir juntas y exportar mezcla WAV estéreo.
@@ -25,7 +26,7 @@ El audio se procesa localmente en el navegador; no se carga a un servidor desde 
 En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**. Guarda y espera la publicación.
 
 ## Próximas etapas
-1. Validar el detector de tono con voces reales y desarrollar corrección vocal controlable que procure conservar el timbre natural.
+1. Probar y mejorar la afinación automática con voces reales, reduciendo artefactos y mejorando el seguimiento de tono.
 2. Reducción de ruido más avanzada para ruido constante y ambientes.
 3. Coros, armonías y ad-libs generados con IA, manteniendo la voz original como protagonista.
 4. Mejoras multipista: edición por regiones, paneo, efectos por pista y proyectos guardados.
