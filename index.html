@@ -441,7 +441,7 @@ function connectChannelInserts(ctx,t,eqOutput,comp,pan,gate,clip,at,sourceOffset
  const ds=t.fxBypass||t.fxDeEsser===false?0:(Number(t.deEsser)||0);deComp.threshold.value=-18-ds*.32;deComp.knee.value=4;deComp.ratio.value=1+ds*.16;deComp.attack.value=.003;deComp.release.value=.09;
  shaper.curve=createSaturationCurve(t.fxBypass||t.fxSaturation===false?0:(t.saturation||0));shaper.oversample='2x';
  eqOutput.connect(split);
- if(t.fxBypass||t.fxEq===false){split.connect(sum)}else{split.connect(lowBand).connect(sum);split.connect(highBand).connect(deComp).connect(sum)}
+ split.connect(lowBand).connect(sum);split.connect(highBand).connect(deComp).connect(sum);
  sum.connect(shaper);
  if(t.fxBypass||t.fxGate===false)shaper.connect(comp);else{shaper.connect(gate);scheduleNoiseGate(ctx,t,gate,clip,at,sourceOffset,duration);gate.connect(comp)}
  comp.connect(pan);
