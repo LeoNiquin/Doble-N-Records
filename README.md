@@ -13,12 +13,15 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Afinación automática vocal básica: intensidad ajustable de 0 a 100%, selección de tonalidad y escala mayor, menor natural o cromática; procesamiento local.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
-- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Reproducción sincronizada y exportación WAV renderizada con efectos.
+- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Reproducción sincronizada y exportación WAV renderizada con efectos. Guardado y apertura de sesiones multipista en IndexedDB del mismo navegador/dispositivo, conservando audio y ajustes de mezcla.
 - Detector de tonalidad para pistas instrumentales: análisis espectral local de hasta 2 minutos, estimación de tonalidad mayor/menor y notas predominantes; permite enviar la tonalidad estimada a los controles del Auto-Tune.
 
 ## Alcance y límites del audio
 La puerta de ruido es un expansor/gate sencillo. Ayuda a bajar el ruido en pausas, pero **no elimina ruido continuo que se escucha debajo de la voz** y no es reducción espectral ni IA. Si el umbral se ajusta demasiado alto puede cortar finales de palabras; conviene probarlo con cuidado.
 La ecualización utiliza filtros Web Audio, la compresión y el limitador final utilizan DynamicsCompressorNode y el render se realiza con OfflineAudioContext. Los perfiles son puntos de partida, no presets universales: deben ajustarse según micrófono, voz y mezcla. El analizador de tono usa un detector YIN simplificado. La afinación automática incluida es una primera versión monofónica basada en detección por ventanas y ajuste hacia la nota permitida más cercana; el control de intensidad mezcla entre corrección nula y completa. Puede producir artefactos en transiciones, vibrato, notas rápidas, acordes o acompañamiento fuerte. No equivale todavía a un Auto-Tune comercial con seguimiento avanzado de tono y preservación de formantes; debe probarse con voces reales antes de considerarse calidad de estudio. El detector de tonalidad de instrumental es orientativo: mezcla, bajo, percusión, acordes, afinaciones alternativas y cambios de tonalidad pueden confundir la estimación; el porcentaje es una similitud estadística, no una probabilidad garantizada. Los envíos de reverb y delay usan un impulso sintético y una línea de delay con realimentación; son efectos iniciales de mezcla, no emulaciones de hardware o plugins comerciales. La compresión por canal y el limitador del bus se procesan con Web Audio. Deben probarse con sesiones reales y el nivel de salida puede depender de la suma de pistas. La separación de stems, generación de segundas voces/coros/ad-libs mediante IA, arreglos automáticos, instrumentales generados y mastering automático aún no están implementados; requerirán un motor de IA compatible y una integración de servicio.
+
+## Proyectos locales
+Las sesiones multipista se guardan en IndexedDB del navegador e incluyen el audio de cada pista y sus ajustes de mezcla. Los proyectos permanecen en el mismo navegador y dispositivo: no se sincronizan entre teléfonos o computadoras ni se suben a la nube. Si se borran los datos del sitio o se cambia de navegador/dispositivo, los proyectos locales pueden perderse. Conviene conservar también los archivos originales de audio.
 
 ## Privacidad y compatibilidad
 El audio se procesa localmente en el navegador; no se carga a un servidor desde estos módulos. La grabación requiere un navegador compatible con MediaRecorder y permiso del micrófono. El procesamiento depende del soporte de Web Audio API, AudioBuffer y OfflineAudioContext, además de la memoria disponible en el dispositivo.
@@ -30,5 +33,5 @@ En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**.
 1. Mejorar el afinador y la corrección automática con pruebas de voces reales.
 2. Añadir reducción de ruido más avanzada para ambientes y ruido constante.
 3. Incorporar creación y edición de segundas voces, armonías y coros; distinguir claramente las funciones locales de las que requieran IA externa.
-4. Ampliar el multipista con edición por regiones, automatización y guardado de proyectos.
+4. Ampliar el multipista con edición por regiones y automatización.
 5. Explorar instrumentales y herramientas avanzadas de mezcla/masterización sin activar servicios de pago.
