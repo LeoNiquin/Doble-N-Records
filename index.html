@@ -501,7 +501,7 @@ document.getElementById('tuneAmount').addEventListener('input',e=>document.getEl
 procIds.forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Val').textContent=e.target.value+' dB'));
 
 function createNiqHarmony(input,key,scale,degree){
- const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,decimation=4;
+ const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=2048,hop=1024,decimation=8;
  const sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]};
  const allowed=sets[scale]||sets.major,root=((Number(key)%12)+12)%12,mono=new Float32Array(frames);
  for(let c=0;c<channels;c++){const d=input.getChannelData(c);for(let i=0;i<frames;i++)mono[i]+=d[i]/channels}
@@ -515,9 +515,10 @@ function createNiqHarmony(input,key,scale,degree){
   if(pitch&&pitch.confidence>.5&&pitch.frequency>=75&&pitch.frequency<=850){
    const midi=69+12*Math.log2(pitch.frequency/440);let base=Math.round(midi),best=Infinity;
    for(let delta=-6;delta<=6;delta++){const candidate=Math.round(midi)+delta,pc=((candidate-root)%12+12)%12;if(allowed.includes(pc)&&Math.abs(candidate-midi)<best){best=Math.abs(candidate-midi);base=candidate}}
-   const basePc=((base-root)%12+12)%12;let idx=allowed.indexOf(basePc),octave=Math.floor((base-root)/12);
-   if(idx>=0){for(let step=0;step<degree;step++){idx++;if(idx>=allowed.length){idx=0;octave++}}
-    let target=root+octave*12+allowed[idx];while(target<=base)target+=12;cents=(target-midi)*100;voiced=true}
+   let target=base;
+   if(scale==='chromatic'){target=base+(degree===2?4:degree===4?7:12)}
+   else{const basePc=((base-root)%12+12)%12;let idx=allowed.indexOf(basePc),octave=Math.floor((base-root)/12);if(idx>=0){for(let step=0;step<degree;step++){idx++;if(idx>=allowed.length){idx=0;octave++}}target=root+octave*12+allowed[idx];while(target<=base)target+=12}}
+   if(target>base){cents=(target-midi)*100;voiced=true}
   }
   info.push({start,cents,voiced});
  }
