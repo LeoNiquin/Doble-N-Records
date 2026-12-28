@@ -14,7 +14,7 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
 - Estudio multipista enfocado en producción vocal: importar tomas separadas y clasificarlas como voz principal, dobles izquierda/derecha, armonía alta/baja, coro, ad-libs, instrumental o referencia. Cada pista permite volumen, mute, solo, panorama, compresión y envíos de reverb/delay; incluye mezcla sincronizada y exportación WAV.
-- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, escucha Solo, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Incluye control de volumen maestro para toda la mezcla, reproducción sincronizada y exportación WAV que respeta el Solo y el nivel maestro. Guardado y apertura de sesiones multipista en IndexedDB del mismo navegador/dispositivo, conservando audio y ajustes de mezcla.
+- Editor multipista vocal con línea de tiempo: carriles por toma, regla de tiempo, forma de onda por clip, mover clips arrastrando, recortar inicio/final de forma no destructiva y dividir clips en la posición del cursor. Los clips pueden quedar separados dentro de una misma pista; reproducción y exportación WAV respetan sus posiciones y recortes. Cada canal tiene volumen, panorama estéreo, mute, solo, compresión y envíos de reverb/delay. Guardado y apertura de sesiones en IndexedDB conservan audio, clips, posiciones y ajustes en el mismo navegador/dispositivo.
 - Detector de tonalidad para pistas instrumentales: análisis espectral local de hasta 2 minutos, estimación de tonalidad mayor/menor y notas predominantes; permite enviar la tonalidad estimada a los controles del Auto-Tune.
 
 ## Alcance y límites del audio
@@ -33,11 +33,11 @@ En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**.
 ## Estudio vocal
 La interfaz prioriza grabación, organización y mezcla de voces. Puedes importar tomas distintas, asignarles una función vocal y mezclarlas como capas independientes. La duplicación de una pista es solo una copia de referencia: una doble voz natural necesita una segunda interpretación grabada. Las armonías altas/bajas y coros deben importarse como tomas reales; la generación automática de voces y armonías mediante IA todavía no está implementada. El mezclador incluye volumen, mute/solo, panorama estéreo, compresión por canal y envíos compartidos de reverb y delay. La exportación actual es WAV estéreo.
 
-No es una copia de FL Studio ni un DAW profesional completo. Aún faltan edición visual de clips en una línea de tiempo, edición por regiones, automatización, afinación avanzada por pista, ecualizador independiente en cada canal y generación IA de segundas voces.
+No es una copia de FL Studio ni un DAW profesional completo. Aún faltan automatización, afinación avanzada por pista, ecualizador independiente en cada canal y generación IA de segundas voces.
 
 ## Próximas etapas
 1. Mejorar el afinador y la corrección automática con pruebas de voces reales.
 2. Añadir reducción de ruido más avanzada para ambientes y ruido constante.
 3. Incorporar creación y edición de segundas voces, armonías y coros; distinguir claramente las funciones locales de las que requieran IA externa.
-4. Ampliar el multipista con edición por regiones y automatización.
+4. Ampliar el multipista con automatización y herramientas de edición vocal por pista.
 5. Explorar instrumentales y herramientas avanzadas de mezcla/masterización sin activar servicios de pago.
