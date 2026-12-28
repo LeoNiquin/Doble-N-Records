@@ -9,13 +9,14 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Selección de estilo musical como referencia.
 - Procesador vocal local: ecualización de graves, medios y agudos, presencia, compresión dinámica y ganancia.
 - Puerta de ruido ajustable: detecta niveles por debajo del umbral y atenúa el fondo durante pausas con ataque y liberación suaves.
+- Analizador vocal inicial: estima la nota más frecuente y su desviación aproximada en cents mediante autocorrelación, procesando hasta 60 segundos localmente.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
 - Editor multipista: añadir pistas, visualizar ondas, ajustar volumen, silenciar, reproducir juntas y exportar mezcla WAV estéreo.
 
 ## Alcance y límites del audio
 La puerta de ruido es un expansor/gate sencillo. Ayuda a bajar el ruido en pausas, pero **no elimina ruido continuo que se escucha debajo de la voz** y no es reducción espectral ni IA. Si el umbral se ajusta demasiado alto puede cortar finales de palabras; conviene probarlo con cuidado.
-La ecualización utiliza filtros Web Audio, la compresión utiliza DynamicsCompressorNode y el render se realiza con OfflineAudioContext. La afinación automática de notas, separación de stems, generación de coros IA, instrumentales y mastering automático aún no están implementados.
+La ecualización utiliza filtros Web Audio, la compresión utiliza DynamicsCompressorNode y el render se realiza con OfflineAudioContext. El analizador de tono es una primera herramienta de diagnóstico monofónico: no corrige notas, puede confundirse con vibrato, acompañamiento o sonidos polifónicos y debe validarse con grabaciones reales. La corrección automática de afinación, separación de stems, generación de coros IA, instrumentales y mastering automático aún no están implementados.
 
 ## Privacidad y compatibilidad
 El audio se procesa localmente en el navegador; no se carga a un servidor desde estos módulos. La grabación requiere un navegador compatible con MediaRecorder y permiso del micrófono. El procesamiento depende del soporte de Web Audio API, AudioBuffer y OfflineAudioContext, además de la memoria disponible en el dispositivo.
@@ -24,7 +25,7 @@ El audio se procesa localmente en el navegador; no se carga a un servidor desde 
 En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**. Guarda y espera la publicación.
 
 ## Próximas etapas
-1. Afinación vocal real con detección de tono y corrección controlable, procurando conservar el timbre natural.
+1. Validar el detector de tono con voces reales y desarrollar corrección vocal controlable que procure conservar el timbre natural.
 2. Reducción de ruido más avanzada para ruido constante y ambientes.
 3. Coros, armonías y ad-libs generados con IA, manteniendo la voz original como protagonista.
 4. Mejoras multipista: edición por regiones, paneo, efectos por pista y proyectos guardados.
