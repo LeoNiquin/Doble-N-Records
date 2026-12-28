@@ -80,7 +80,19 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.style{transition:none}}
 
-  </style>
+  
+/* DAW workstation redesign */
+.daw-shell{background:#17171b;border:1px solid #37373d;border-radius:9px;overflow:hidden;margin:24px 0;box-shadow:0 22px 70px #0008;color:#e8e8eb}
+.daw-topbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#202025;border-bottom:1px solid #38383e}
+.daw-brandline{display:flex;align-items:center;gap:14px}.daw-brand{font:800 15px "Space Grotesk";letter-spacing:.12em;color:#e6b957}.daw-brandline small,.daw-project-label{font-size:9px;color:#a2a2aa;letter-spacing:.12em}.daw-project-label b{color:#666;margin:0 7px}.daw-led{display:inline-block;width:7px;height:7px;background:#7cce94;border-radius:50%;box-shadow:0 0 9px #7cce94}
+.daw-transport{display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 14px;background:#29292f;border-bottom:1px solid #414148}.daw-transport .btn{border-radius:5px;padding:9px 13px;background:#38383f;border-color:#505058}.daw-transport .btn.primary{background:#c99b4c;color:#16120b}.daw-transport label{font-size:9px;color:#aaa}.daw-transport input[type=number]{width:58px;padding:7px;background:#17171b;border:1px solid #555;color:#f5f5f5;border-radius:4px}.daw-transport input[type=range]{width:74px;accent-color:#d5a64e}.daw-transport output{font-size:10px;color:#e8c77e}.daw-transport-spacer{flex:1}.daw-time{font:600 12px monospace;color:#ddd}.daw-meter{font-size:8px;color:#aaa;display:flex;align-items:end;gap:2px}.daw-meter i{display:block;width:4px;height:10px;background:#72c98d}.daw-meter i:nth-child(2){height:15px}.daw-meter i:nth-child(3){height:12px}.daw-meter i:nth-child(4){height:18px}.daw-meter i:nth-child(5){height:8px}
+.daw-workspace{display:grid;grid-template-columns:158px minmax(0,1fr);min-height:560px}.daw-sidebar{background:#202025;border-right:1px solid #3b3b42;padding:15px 10px}.daw-side-title{font-size:9px;letter-spacing:.14em;color:#888;margin:5px 7px 10px}.daw-browser-item{padding:10px 9px;border-radius:4px;color:#c4c4ca;font-size:11px}.daw-browser-item.active{background:#3c3426;color:#f0c66f}.daw-side-sep{height:1px;background:#3a3a40;margin:14px 5px}.daw-side-note{font-size:9px;line-height:1.5;color:#777;margin:12px 7px}
+.daw-main{min-width:0;padding:13px;background:#18181d;display:grid;gap:13px;align-content:start}.daw-module{border:1px solid #414148;background:#222227;border-radius:6px;overflow:hidden}.daw-module-head{height:38px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#2c2c32;border-bottom:1px solid #45454b}.daw-module-head strong{font:700 10px "Space Grotesk";letter-spacing:.1em}.daw-module-head strong span{color:#d7ad5b;margin-right:8px}.daw-module-head small{font-size:8px;color:#92929a;letter-spacing:.1em}.daw-section{padding:12px}.daw-section .step-grid{grid-template-columns:90px repeat(16,minmax(15px,1fr));gap:4px}.daw-section .step-name{background:#303037;color:#d1d1d6;font-size:10px}.daw-section .step-cell{height:25px;border-radius:3px;background:#3a3a41;border-color:#515158}.daw-section .step-cell.active{background:#d4a64f;border-color:#f2d18d;box-shadow:0 0 7px #d4a64f55}.daw-section .step-cell:nth-child(4n+1){border-left:2px solid #888}.daw-section .step-actions{margin-top:10px}.daw-section .step-actions .btn{font-size:10px;padding:8px 10px;border-radius:4px}.daw-section .step-hint{font-size:9px}
+.piano-toolbar{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#25252b}.piano-toolbar span{font-size:9px;color:#b5b5bd;letter-spacing:.1em;margin-right:auto}.piano-toolbar .btn{font-size:9px;padding:7px 9px;border-radius:4px}.piano-roll-wrap{display:grid;grid-template-columns:43px minmax(0,1fr);height:252px;overflow:hidden}.piano-keys{display:grid;grid-template-rows:repeat(13,1fr);background:#2a2a30;border-right:1px solid #555}.piano-key{display:flex;align-items:center;justify-content:center;font:9px monospace;color:#aaa;border-bottom:1px solid #414148}.piano-key.black{background:#151519;color:#d0b875}.piano-grid-scroll{overflow:auto;background:#202026}.piano-ruler{height:22px;display:grid;grid-template-columns:repeat(16,minmax(25px,1fr));background:#303037;position:sticky;top:0}.piano-ruler span{text-align:center;font:9px monospace;color:#aaa;border-right:1px solid #484850;padding-top:4px}.piano-grid{height:230px;min-width:400px;display:grid;grid-template-columns:repeat(16,minmax(25px,1fr));grid-template-rows:repeat(13,1fr);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(100% / 13 - 1px),#414148 calc(100% / 13 - 1px),#414148 calc(100% / 13));}.piano-cell{position:relative;border-right:1px solid #393940;border-bottom:1px solid #38383e;cursor:pointer;background:transparent;min-width:0;padding:0}.piano-cell:nth-child(16n+1){border-left:1px solid #777}.piano-cell.beat{background:#ffffff05}.piano-cell.on{background:linear-gradient(180deg,#e3bd6e,#b9863d);box-shadow:inset 0 0 0 1px #f5d99e;border-radius:3px}.piano-cell.on:after{content:"";display:block;height:5px;background:#fff5;border-radius:2px;margin:3px}
+.playlist-ruler{display:grid;grid-template-columns:100px repeat(8,1fr);background:#303037;color:#aaa;font:9px monospace}.playlist-ruler span{padding:8px;border-right:1px solid #484850}.playlist-placeholder{min-height:68px;display:flex;align-items:center;gap:12px;padding:12px;color:#85858e;font-size:10px}.playlist-placeholder b{color:#d6d6dc}.playlist-placeholder span{flex:1}.playlist-placeholder a{color:#e3bd6e;text-decoration:none}.daw-bottom{height:28px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;background:#242429;color:#8e8e96;font-size:8px;letter-spacing:.12em;border-top:1px solid #3d3d44}
+@media(max-width:760px){.daw-workspace{grid-template-columns:1fr}.daw-sidebar{display:none}.daw-main{padding:8px}.daw-transport{flex-wrap:wrap}.daw-transport-spacer{display:none}.daw-project-label{display:none}.daw-section{overflow-x:auto}.daw-section .step-grid{min-width:560px}.piano-roll-wrap{grid-template-columns:36px minmax(0,1fr)}.piano-grid-scroll{overflow-x:auto}.piano-grid,.piano-ruler{min-width:400px}.playlist-placeholder{align-items:flex-start;flex-direction:column;gap:6px}.daw-bottom{font-size:7px}}
+
+</style>
 </head>
 <body>
 <main class="shell" id="inicio">
@@ -165,20 +177,52 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
     <div class="proc-note">Detector vocal mejorado con algoritmo YIN simplificado y ajuste fino de frecuencia. Esta etapa todavía no corrige el tono ni genera un efecto Auto-Tune; primero debemos comprobar su precisión con grabaciones reales.</div>
   </section>
   
-<section class="daw-shell" id="daw" aria-label="Secuenciador musical">
-  <div class="daw-topbar"><div><div class="daw-brand">NIQ STUDIO · WORKSTATION</div><small>Inspirado en el flujo de trabajo de los DAW modernos</small></div><span class="hint">PATRÓN 01 · 4/4</span></div>
+<section class="daw-shell" id="daw" aria-label="Estación de trabajo musical">
+  <div class="daw-topbar">
+    <div class="daw-brandline"><div class="daw-brand">NIQ STUDIO</div><small>WORKSTATION · DOBLE N RECORDS</small></div>
+    <div class="daw-project-label"><span class="daw-led"></span> PROYECTO LOCAL <b>·</b> 4/4</div>
+  </div>
   <div class="daw-transport">
-    <button class="btn primary" id="drumPlay">▶ Reproducir patrón</button>
-    <button class="btn" id="drumStop" disabled>■ Detener</button>
-    <label for="drumBpm">TEMPO</label><input id="drumBpm" type="number" min="40" max="240" value="110"><output id="drumBpmVal">110 BPM</output>
+    <button class="btn primary" id="drumPlay">▶ PLAY</button><button class="btn" id="drumStop" disabled>■ STOP</button>
+    <label for="drumBpm">BPM</label><input id="drumBpm" type="number" min="40" max="240" value="110"><output id="drumBpmVal">110 BPM</output>
     <label for="drumSwing">SWING</label><input id="drumSwing" type="range" min="0" max="60" value="0"><output id="drumSwingVal">0%</output>
+    <span class="daw-transport-spacer"></span><span class="daw-time">00:00:00</span><span class="daw-meter">MASTER <i></i><i></i><i></i><i></i><i></i></span>
   </div>
-  <div class="daw-section">
-    <div class="daw-section-head"><strong>CHANNEL RACK / STEP SEQUENCER</strong><span>16 pasos · 1 compás · pulsa las celdas para programar</span></div>
-    <div class="step-grid" id="stepGrid" aria-label="Secuenciador de batería"></div>
-    <div class="step-actions"><button class="btn primary" id="createDrumTrack">＋ Crear pista de batería</button><button class="btn" id="clearDrumPattern">Limpiar patrón</button><span class="hint" id="drumStatus">Activa pasos y escucha tu ritmo.</span></div>
-    <div class="step-hint">Los sonidos de bombo, caja y platillos se sintetizan en tu dispositivo. Este primer módulo crea un patrón de batería de un compás y puede convertirlo en una pista WAV dentro del multipista.</div>
+  <div class="daw-workspace">
+    <aside class="daw-sidebar">
+      <div class="daw-side-title">BROWSER</div>
+      <div class="daw-browser-item active">▦ &nbsp; Channel Rack</div>
+      <div class="daw-browser-item">▤ &nbsp; Piano Roll</div>
+      <div class="daw-browser-item">▥ &nbsp; Playlist</div>
+      <div class="daw-browser-item">♫ &nbsp; Mixer</div>
+      <div class="daw-side-sep"></div>
+      <div class="daw-side-title">GENERADORES</div>
+      <div class="daw-browser-item">● &nbsp; Drum Synth</div>
+      <div class="daw-browser-item">◉ &nbsp; Tone Synth</div>
+      <div class="daw-side-note">Instrumentos básicos sintetizados en tu navegador.</div>
+    </aside>
+    <div class="daw-main">
+      <div class="daw-module">
+        <div class="daw-module-head"><strong><span>01</span> CHANNEL RACK</strong><small>SECUENCIADOR · 16 STEPS</small></div>
+        <div class="daw-section">
+          <div class="step-grid" id="stepGrid" aria-label="Secuenciador de batería"></div>
+          <div class="step-actions"><button class="btn primary" id="createDrumTrack">＋ Renderizar batería a Playlist</button><button class="btn" id="clearDrumPattern">Limpiar patrón</button><span class="hint" id="drumStatus">Activa pasos para crear tu ritmo.</span></div>
+        </div>
+      </div>
+      <div class="daw-module piano-module">
+        <div class="daw-module-head"><strong><span>02</span> PIANO ROLL</strong><small>DIBUJA NOTAS · 1 COMPÁS</small></div>
+        <div class="piano-toolbar"><span>MELODÍA 01</span><button class="btn" id="pianoClear">Borrar notas</button><button class="btn primary" id="pianoPlay">▶ Escuchar melodía</button><button class="btn" id="pianoRender">＋ Enviar a Playlist</button></div>
+        <div class="piano-roll-wrap"><div class="piano-keys" id="pianoKeys"></div><div class="piano-grid-scroll"><div class="piano-ruler" id="pianoRuler"></div><div class="piano-grid" id="pianoGrid"></div></div></div>
+        <div class="step-hint" id="pianoStatus">Toca una celda para crear una nota; vuelve a tocarla para borrarla. La melodía se guarda con el proyecto.</div>
+      </div>
+      <div class="daw-module">
+        <div class="daw-module-head"><strong><span>03</span> PLAYLIST / ARRANGEMENT</strong><small>PISTAS DE AUDIO</small></div>
+        <div class="playlist-ruler"><span>TRACK</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <div class="playlist-placeholder"><b>Tu arreglo musical aparecerá aquí</b><span>Las pistas renderizadas y los audios importados se gestionan en el editor multipista de abajo.</span><a href="#mezcla">Abrir pistas y mezcla ↓</a></div>
+      </div>
+    </div>
   </div>
+  <div class="daw-bottom"><span>NIQ STUDIO ENGINE</span><span>LOCAL AUDIO · WEB AUDIO API</span><span>MASTER OUT ●</span></div>
 </section>
 
 <section class="panel editor" id="mezcla">
@@ -288,8 +332,8 @@ document.getElementById('drumSwing').addEventListener('input',e=>document.getEle
 const projectDBName='niqStudioProjects',projectStore='sessions';
 function openProjectDB(){return new Promise((resolve,reject)=>{const request=indexedDB.open(projectDBName,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(projectStore))db.createObjectStore(projectStore,{keyPath:'id'})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 async function projectTransaction(mode,work){const db=await openProjectDB();return new Promise((resolve,reject)=>{const tx=db.transaction(projectStore,mode),store=tx.objectStore(projectStore);let result;try{result=work(store)}catch(e){db.close();reject(e);return}tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error||new Error('Operación cancelada'))}})}
-function projectSettings(){const ids=['masterVolume','drumBpm','drumSwing','reverbTime','delayTime','delayFeedback','voicePreset','tuneAmount','tuneKey','tuneScale','eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'];const values={};ids.forEach(id=>{const el=document.getElementById(id);if(el)values[id]=el.value});values.drumPattern=drumPattern.map(row=>row.slice());const active=document.querySelector('.style.active');values.musicStyle=active?.dataset.style||'Cumbia peruana';return values}
-function applyProjectSettings(values={}){Object.entries(values).forEach(([id,value])=>{if(id==='musicStyle'||id==='drumPattern')return;const el=document.getElementById(id);if(el)el.value=value});['masterVolume','reverbTime','delayTime','delayFeedback','tuneAmount','eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'].forEach(id=>{const el=document.getElementById(id),out=document.getElementById(id+'Val');if(el&&out){const suffix=id==='masterVolume'?el.value+'%':id==='reverbTime'?(Number(el.value)/10).toFixed(1)+' s':id==='delayTime'?el.value+' ms':id==='delayFeedback'||id==='tuneAmount'?el.value+'%':id==='gateThreshold'||id==='comp'?el.value+' dB':id==='gateReduction'?el.value+' dB':' '+el.value+' dB';out.textContent=suffix.trim()}});if(Array.isArray(values.drumPattern)&&values.drumPattern.length===drumLanes.length&&values.drumPattern.every(row=>Array.isArray(row)&&row.length===16))drumPattern=values.drumPattern.map(row=>row.map(Boolean));drawStepGrid();document.getElementById('drumBpmVal').textContent=document.getElementById('drumBpm').value+' BPM';document.getElementById('drumSwingVal').textContent=document.getElementById('drumSwing').value+'%';document.querySelectorAll('.style').forEach(btn=>btn.classList.toggle('active',btn.dataset.style===values.musicStyle))}
+function projectSettings(){const ids=['masterVolume','drumBpm','drumSwing','reverbTime','delayTime','delayFeedback','voicePreset','tuneAmount','tuneKey','tuneScale','eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'];const values={};ids.forEach(id=>{const el=document.getElementById(id);if(el)values[id]=el.value});values.drumPattern=drumPattern.map(row=>row.slice());values.pianoNotes=pianoNotes.map(n=>({...n}));const active=document.querySelector('.style.active');values.musicStyle=active?.dataset.style||'Cumbia peruana';return values}
+function applyProjectSettings(values={}){Object.entries(values).forEach(([id,value])=>{if(id==='musicStyle'||id==='drumPattern'||id==='pianoNotes')return;const el=document.getElementById(id);if(el)el.value=value});['masterVolume','reverbTime','delayTime','delayFeedback','tuneAmount','eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'].forEach(id=>{const el=document.getElementById(id),out=document.getElementById(id+'Val');if(el&&out){const suffix=id==='masterVolume'?el.value+'%':id==='reverbTime'?(Number(el.value)/10).toFixed(1)+' s':id==='delayTime'?el.value+' ms':id==='delayFeedback'||id==='tuneAmount'?el.value+'%':id==='gateThreshold'||id==='comp'?el.value+' dB':id==='gateReduction'?el.value+' dB':' '+el.value+' dB';out.textContent=suffix.trim()}});if(Array.isArray(values.drumPattern)&&values.drumPattern.length===drumLanes.length&&values.drumPattern.every(row=>Array.isArray(row)&&row.length===16))drumPattern=values.drumPattern.map(row=>row.map(Boolean));if(Array.isArray(values.pianoNotes))pianoNotes=values.pianoNotes.filter(n=>Number.isInteger(n.row)&&n.row>=0&&n.row<13&&Number.isInteger(n.step)&&n.step>=0&&n.step<16).map(n=>({row:n.row,step:n.step}));drawPianoRoll();drawStepGrid();document.getElementById('drumBpmVal').textContent=document.getElementById('drumBpm').value+' BPM';document.getElementById('drumSwingVal').textContent=document.getElementById('drumSwing').value+'%';document.querySelectorAll('.style').forEach(btn=>btn.classList.toggle('active',btn.dataset.style===values.musicStyle))}
 async function refreshProjectList(selectId=''){const select=document.getElementById('savedProjects');try{const projects=await new Promise(async(resolve,reject)=>{try{const db=await openProjectDB(),tx=db.transaction(projectStore,'readonly'),req=tx.objectStore(projectStore).getAll();req.onsuccess=()=>{db.close();resolve(req.result||[])};req.onerror=()=>{db.close();reject(req.error)}}catch(e){reject(e)}});select.innerHTML='<option value="">Proyectos guardados en este dispositivo</option>';projects.sort((a,b)=>b.updatedAt-a.updatedAt).forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name+' · '+new Date(p.updatedAt).toLocaleDateString();select.append(opt)});if(selectId)select.value=selectId}catch(e){document.getElementById('projectStatus').textContent='No se pudo acceder al almacenamiento local de proyectos en este navegador.'}}
 async function saveStudioProject(){const status=document.getElementById('projectStatus'),name=document.getElementById('projectName').value.trim();if(!name){status.textContent='Escribe un nombre para el proyecto antes de guardar.';document.getElementById('projectName').focus();return}if(!tracks.length){status.textContent='Añade al menos una pista al multipista antes de guardar.';return}const btn=document.getElementById('saveProject');btn.disabled=true;status.textContent='Guardando audio y ajustes en este dispositivo…';try{const id=document.getElementById('savedProjects').value||('project-'+Date.now()),existing=await new Promise(async(resolve,reject)=>{try{const db=await openProjectDB(),tx=db.transaction(projectStore,'readonly'),req=tx.objectStore(projectStore).get(id);req.onsuccess=()=>{db.close();resolve(req.result)};req.onerror=()=>{db.close();reject(req.error)}}catch(e){reject(e)}});const savedTracks=tracks.map(t=>({id:t.id,name:t.name,sampleRate:t.buffer.sampleRate,numberOfChannels:t.buffer.numberOfChannels,length:t.buffer.length,channels:Array.from({length:t.buffer.numberOfChannels},(_,i)=>t.buffer.getChannelData(i).slice()),volume:t.volume,pan:t.pan??0,muted:t.muted,solo:t.solo||false,reverbSend:t.reverbSend,delaySend:t.delaySend,compression:t.compression}));const project={id,name,createdAt:existing?.createdAt||Date.now(),updatedAt:Date.now(),settings:projectSettings(),tracks:savedTracks};await projectTransaction('readwrite',store=>store.put(project));await refreshProjectList(id);status.textContent='Proyecto «'+name+'» guardado con '+tracks.length+' pista(s). Puedes cerrar y volver desde este mismo navegador/dispositivo.'}catch(e){status.textContent='No se pudo guardar. Puede faltar espacio local; intenta con menos pistas o archivos más cortos.'}finally{btn.disabled=false}}
 async function loadStudioProject(){const id=document.getElementById('savedProjects').value,status=document.getElementById('projectStatus');if(!id){status.textContent='Selecciona un proyecto guardado.';return}const btn=document.getElementById('loadProject');btn.disabled=true;status.textContent='Abriendo proyecto y reconstruyendo pistas…';try{const project=await new Promise(async(resolve,reject)=>{try{const db=await openProjectDB(),tx=db.transaction(projectStore,'readonly'),req=tx.objectStore(projectStore).get(id);req.onsuccess=()=>{db.close();resolve(req.result)};req.onerror=()=>{db.close();reject(req.error)}}catch(e){reject(e)}});if(!project)throw new Error('Proyecto no encontrado');const ctx=getContext(),restored=[];for(const t of project.tracks){const buffer=ctx.createBuffer(t.numberOfChannels,t.length,t.sampleRate);t.channels.forEach((channel,i)=>buffer.copyToChannel(new Float32Array(channel),i));restored.push({...t,buffer,channels:undefined})}stopMix();tracks=restored;soloTrackId=null;applyProjectSettings(project.settings);document.getElementById('projectName').value=project.name;renderTracks();status.textContent='Proyecto «'+project.name+'» abierto correctamente · '+tracks.length+' pista(s).'}catch(e){status.textContent='No se pudo abrir este proyecto. Comprueba que siga guardado en este navegador.'}finally{btn.disabled=false}}
@@ -401,6 +445,42 @@ document.getElementById('useDetectedKey').addEventListener('click',()=>{const re
 
 document.getElementById('masterVolume').addEventListener('input',e=>{document.getElementById('masterVolumeVal').textContent=e.target.value+'%'});
 window.addEventListener('beforeunload',()=>{stopMix();if(currentUrl)URL.revokeObjectURL(currentUrl);if(processedUrl)URL.revokeObjectURL(processedUrl)});
+
+/* Piano Roll: note editor, browser synth playback and WAV rendering */
+const pianoRows=['C5','B4','A#4','A4','G#4','G4','F#4','F4','E4','D#4','D4','C#4','C4'];
+let pianoNotes=[];
+const pianoKeys=document.getElementById('pianoKeys'),pianoGrid=document.getElementById('pianoGrid'),pianoRuler=document.getElementById('pianoRuler');
+function drawPianoRoll(){
+ pianoKeys.innerHTML='';pianoRuler.innerHTML='';pianoGrid.innerHTML='';
+ pianoRows.forEach(n=>{const k=document.createElement('div');k.className='piano-key'+(n.includes('#')?' black':'');k.textContent=n;pianoKeys.appendChild(k)});
+ for(let s=0;s<16;s++){const r=document.createElement('span');r.textContent=String(s+1);pianoRuler.appendChild(r)}
+ for(let row=0;row<pianoRows.length;row++)for(let step=0;step<16;step++){
+  const cell=document.createElement('button');cell.type='button';cell.className='piano-cell'+(step%4===0?' beat':'');
+  const exists=pianoNotes.some(n=>n.row===row&&n.step===step);if(exists)cell.classList.add('on');
+  cell.setAttribute('aria-label',pianoRows[row]+' paso '+(step+1));
+  cell.addEventListener('click',()=>{const i=pianoNotes.findIndex(n=>n.row===row&&n.step===step);if(i>=0)pianoNotes.splice(i,1);else pianoNotes.push({row,step});drawPianoRoll();document.getElementById('pianoStatus').textContent=pianoNotes.length+' notas en la melodía.'});
+  pianoGrid.appendChild(cell)
+ }
+}
+function midiForPianoRow(row){return 72-row}
+function pianoFrequency(row){return 440*Math.pow(2,(midiForPianoRow(row)-69)/12)}
+async function playPianoPattern(){
+ if(!pianoNotes.length){document.getElementById('pianoStatus').textContent='Dibuja algunas notas primero.';return}
+ const ctx=getContext();await ctx.resume();const bpm=Math.max(40,Math.min(240,Number(document.getElementById('drumBpm').value)||110)),step=60/bpm/4,start=ctx.currentTime+.05;
+ pianoNotes.forEach(n=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=pianoFrequency(n.row);gain.gain.setValueAtTime(.0001,start+n.step*step);gain.gain.linearRampToValueAtTime(.18,start+n.step*step+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+n.step*step+.19);osc.connect(gain).connect(ctx.destination);osc.start(start+n.step*step);osc.stop(start+n.step*step+.21)});
+ document.getElementById('pianoStatus').textContent='Reproduciendo melodía · '+pianoNotes.length+' notas.'
+}
+async function renderPianoTrack(){
+ const btn=document.getElementById('pianoRender'),status=document.getElementById('pianoStatus');if(!pianoNotes.length){status.textContent='Dibuja notas antes de enviar la melodía.';return}
+ btn.disabled=true;try{const bpm=Math.max(40,Math.min(240,Number(document.getElementById('drumBpm').value)||110)),step=60/bpm/4,duration=step*16+.35,rate=44100,Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new Offline(2,Math.ceil(duration*rate),rate);
+ pianoNotes.forEach(n=>{const t=n.step*step,osc=off.createOscillator(),gain=off.createGain();osc.type='triangle';osc.frequency.value=pianoFrequency(n.row);gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.18,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+.19);osc.connect(gain).connect(off.destination);osc.start(t);osc.stop(t+.21)});
+ const buffer=await off.startRendering();tracks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:'Melodía Piano Roll · '+bpm+' BPM',buffer,volume:.8,pan:0,muted:false,reverbSend:.12,delaySend:.08,compression:15});renderTracks();status.textContent='Melodía renderizada y añadida al editor multipista.'}catch(e){status.textContent='No se pudo renderizar la melodía en este navegador.'}finally{btn.disabled=false}
+}
+document.getElementById('pianoPlay').addEventListener('click',playPianoPattern);
+document.getElementById('pianoRender').addEventListener('click',renderPianoTrack);
+document.getElementById('pianoClear').addEventListener('click',()=>{pianoNotes=[];drawPianoRoll();document.getElementById('pianoStatus').textContent='Piano Roll limpio.'});
+drawPianoRoll();
+
 </script>
 </body>
 </html>
