@@ -13,7 +13,7 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Afinación automática vocal básica: intensidad ajustable de 0 a 100%, selección de tonalidad y escala mayor, menor natural o cromática; procesamiento local.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
-- DAW con interfaz de workstation: barra de transporte y tempo/swing, Channel Rack de batería de 16 pasos, Piano Roll de 13 notas × 16 pasos con edición por toque/clic, reproducción sintetizada y renderizado de melodía a pista WAV; Playlist/Arrangement visual de referencia y acceso al editor multipista para organizar y mezclar pistas. Los patrones de batería, las notas del Piano Roll y el tempo se guardan dentro de las sesiones locales.
+- Estudio multipista enfocado en producción vocal: importar tomas separadas y clasificarlas como voz principal, dobles izquierda/derecha, armonía alta/baja, coro, ad-libs, instrumental o referencia. Cada pista permite volumen, mute, solo, panorama, compresión y envíos de reverb/delay; incluye mezcla sincronizada y exportación WAV.
 - Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, escucha Solo, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Incluye control de volumen maestro para toda la mezcla, reproducción sincronizada y exportación WAV que respeta el Solo y el nivel maestro. Guardado y apertura de sesiones multipista en IndexedDB del mismo navegador/dispositivo, conservando audio y ajustes de mezcla.
 - Detector de tonalidad para pistas instrumentales: análisis espectral local de hasta 2 minutos, estimación de tonalidad mayor/menor y notas predominantes; permite enviar la tonalidad estimada a los controles del Auto-Tune.
 
@@ -30,8 +30,10 @@ El audio se procesa localmente en el navegador; no se carga a un servidor desde 
 ## Publicación
 En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**. Guarda y espera la publicación.
 
-## DAW / Workstation
-La interfaz ahora adopta una distribución de estación de trabajo musical: Browser lateral, transporte, Channel Rack, Piano Roll, área Playlist/Arrangement y acceso al editor multipista. El Piano Roll permite dibujar y borrar notas en una cuadrícula de 16 pasos y 13 alturas, escuchar una melodía sintetizada y renderizarla como pista WAV para mezclarla. El Channel Rack permite programar batería y convertir el patrón a pista de audio. La zona Playlist es una guía visual; la organización y mezcla real de archivos se realiza en el editor multipista inferior. No es una copia de FL Studio ni tiene todavía todas sus funciones: faltan clips editables en una línea temporal, MIDI estándar, automatización, instrumentos sampleados y plugins avanzados.
+## Estudio vocal
+La interfaz prioriza grabación, organización y mezcla de voces. Puedes importar tomas distintas, asignarles una función vocal y mezclarlas como capas independientes. La duplicación de una pista es solo una copia de referencia: una doble voz natural necesita una segunda interpretación grabada. Las armonías altas/bajas y coros deben importarse como tomas reales; la generación automática de voces y armonías mediante IA todavía no está implementada. El mezclador incluye volumen, mute/solo, panorama estéreo, compresión por canal y envíos compartidos de reverb y delay. La exportación actual es WAV estéreo.
+
+No es una copia de FL Studio ni un DAW profesional completo. Aún faltan edición visual de clips en una línea de tiempo, edición por regiones, automatización, afinación avanzada por pista, ecualizador independiente en cada canal y generación IA de segundas voces.
 
 ## Próximas etapas
 1. Mejorar el afinador y la corrección automática con pruebas de voces reales.
