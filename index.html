@@ -288,23 +288,19 @@ body{background:#101014}
     <div class="master-strip">
       <div class="master-heading"><strong>MASTER · SALIDA GENERAL</strong><output id="masterVolumeVal">90%</output></div>
       <input id="masterVolume" type="range" min="0" max="120" value="90" aria-label="Volumen maestro">
-      <div class="send-grid mixer-master-effects">
-        <div class="send-control"><label for="reverbTime"><span>REVERB · DURACIÓN</span><output id="reverbTimeVal">2.2 s</output></label><input id="reverbTime" type="range" min="5" max="60" value="22" aria-label="Duración de reverb"></div>
-        <div class="send-control"><label for="delayTime"><span>DELAY · TIEMPO</span><output id="delayTimeVal">320 ms</output></label><input id="delayTime" type="range" min="60" max="900" value="320" aria-label="Tiempo de delay"></div>
-        <div class="send-control"><label for="delayFeedback"><span>DELAY · REPETICIÓN</span><output id="delayFeedbackVal">28%</output></label><input id="delayFeedback" type="range" min="0" max="75" value="28" aria-label="Repetición de delay"></div>
-      </div>
-      <div class="send-grid mixer-master-effects">
-        <label class="send-control"><span>TIPO DE REVERB</span><select id="reverbType" class="track-role"><option value="room">Room · sala</option><option value="plate" selected>Plate · vocal</option><option value="hall">Hall · grande</option></select></label>
-        <div class="send-control"><label for="reverbPreDelay"><span>REVERB · PRE-DELAY</span><output id="reverbPreDelayVal">24 ms</output></label><input id="reverbPreDelay" type="range" min="0" max="120" value="24"></div>
-        <div class="send-control"><label for="reverbMix"><span>REVERB · RETORNO</span><output id="reverbMixVal">35%</output></label><input id="reverbMix" type="range" min="0" max="100" value="35"></div>
-        <label class="send-control"><span>ESTÉREO DELAY</span><select id="delayMode" class="track-role"><option value="pingpong" selected>Ping-pong</option><option value="stereo">Estéreo</option><option value="mono">Mono</option></select></label>
-        <div class="send-control"><label for="delayMix"><span>DELAY · RETORNO</span><output id="delayMixVal">24%</output></label><input id="delayMix" type="range" min="0" max="100" value="24"></div>
-      </div>
     </div>
     <div class="track-list" id="trackList"><div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div></div>
     <div class="mixer-footer"><button class="studio-action studio-action-primary" type="button" id="playMix" disabled>▶ REPRODUCIR MEZCLA</button><button class="studio-action" type="button" id="stopMix" disabled>■ DETENER</button><span id="editorStatus">El audio se procesa localmente en este dispositivo.</span></div>
   </section>
   <div class="engine-compat" hidden aria-hidden="true">
+    <input id="reverbTime" type="range" min="5" max="60" value="22"><output id="reverbTimeVal">2.2 s</output>
+    <input id="delayTime" type="range" min="60" max="900" value="320"><output id="delayTimeVal">320 ms</output>
+    <input id="delayFeedback" type="range" min="0" max="75" value="28"><output id="delayFeedbackVal">28%</output>
+    <select id="reverbType"><option value="room">Room</option><option value="plate" selected>Plate</option><option value="hall">Hall</option></select>
+    <input id="reverbPreDelay" type="range" min="0" max="120" value="24"><output id="reverbPreDelayVal">24 ms</output>
+    <input id="reverbMix" type="range" min="0" max="100" value="35"><output id="reverbMixVal">35%</output>
+    <select id="delayMode"><option value="pingpong" selected>Ping-pong</option><option value="stereo">Estéreo</option><option value="mono">Mono</option></select>
+    <input id="delayMix" type="range" min="0" max="100" value="24"><output id="delayMixVal">24%</output>
     <input id="audioFile" type="file" accept="audio/*"><audio id="audioPreview"></audio>
     <div id="fileMeta"><span id="fileName"></span><button id="clearFile" type="button"></button></div>
     <button id="recordBtn" type="button"></button><button id="stopBtn" type="button"></button><input id="level" type="range" value="75"><span id="levelValue"></span>
