@@ -212,6 +212,26 @@ body{background:#101014}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+<style id="floating-mixer-window">
+/* Mixer flotante independiente y redimensionable */
+#mixerWindow[hidden]{display:none!important}
+#mixerWindow{position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,calc(100vw - 28px));height:min(76vh,760px);min-width:min(320px,calc(100vw - 16px));min-height:240px;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);display:flex;flex-direction:column;resize:both;overflow:auto;box-shadow:0 22px 90px #000c;border:1px solid #927343;background:#141319;border-radius:12px}
+#mixerWindow.mixer-maximized{left:8px;top:8px;transform:none;width:calc(100vw - 16px)!important;height:calc(100vh - 16px)!important;max-width:none;max-height:none;resize:none}
+#mixerWindow .mixer-window-bar{position:sticky;top:0;z-index:2;flex:none;cursor:move;user-select:none;touch-action:none}
+.mixer-window-bar>div:first-child{display:flex;align-items:center;gap:10px}
+.mixer-window-bar>div:first-child small{color:#aaa;font-size:9px}
+.mixer-window-actions{display:flex;gap:5px}
+.mixer-window-actions button{min-width:30px;padding:5px 9px;font-size:14px}
+#mixerWindow .master-strip{flex:none}
+#mixerWindow .track-list{flex:1;min-height:70px;overflow:auto}
+#mixerWindow .mixer-footer{flex:none}
+@media(max-width:600px){
+ #mixerWindow{width:calc(100vw - 16px);height:76vh;min-width:0;min-height:220px;left:8px;top:12vh;transform:none}
+ #mixerWindow .mixer-window-bar{padding:9px}
+ #mixerWindow .mixer-window-bar>div:first-child{gap:6px}
+ #mixerWindow .mixer-window-bar>div:first-child small{display:none}
+}
+</style>
 </head>
 <body>
 <main class="shell" id="inicio">
@@ -234,6 +254,7 @@ body{background:#101014}
     <div class="studio-actions-main">
       <button class="studio-action studio-action-primary" type="button" id="workImport">＋ IMPORTAR AUDIO</button>
       <button class="studio-action" type="button" id="workRecord">● GRABAR VOZ</button>
+      <button class="studio-action" type="button" id="openMixer">▤ MIX</button>
       <input id="multiFiles" type="file" accept="audio/*" multiple hidden>
     </div>
     <div class="studio-actions-transport">
@@ -254,8 +275,15 @@ body{background:#101014}
     <div class="arrangement" id="vocalArrangement"><div class="arrangement-scroll"><div class="arrangement-ruler" id="arrangementRuler"></div><div class="arrangement-lanes" id="arrangementLanes"><div class="arrangement-empty">Graba o importa una voz para comenzar.</div></div></div></div>
     <div class="studio-hint">Cada grabación o archivo importado aparece como una pista independiente. Puedes mover los clips y recortar sus bordes.</div>
   </section>
-  <section class="studio-module mixer-module" aria-label="Mixer vocal">
-    <div class="studio-module-heading"><div><span>02</span><h2>MIXER</h2></div><small>UN CANAL INDEPENDIENTE POR VOZ</small></div>
+  <section class="studio-module mixer-module" id="mixerWindow" aria-label="Ventana independiente del mixer" hidden>
+    <div class="studio-module-heading mixer-window-bar" id="mixerWindowBar">
+      <div><span>02</span><h2>MIXER</h2><small>UN CANAL INDEPENDIENTE POR VOZ</small></div>
+      <div class="mixer-window-actions">
+        <button class="studio-tool" id="mixerMinimize" type="button" aria-label="Minimizar mixer">—</button>
+        <button class="studio-tool" id="mixerMaximize" type="button" aria-label="Agrandar mixer">□</button>
+        <button class="studio-tool" id="mixerClose" type="button" aria-label="Cerrar mixer">×</button>
+      </div>
+    </div>
     <div class="master-strip"><div class="master-heading"><strong>MASTER · SALIDA GENERAL</strong><output id="masterVolumeVal">90%</output></div><input id="masterVolume" type="range" min="0" max="120" value="90" aria-label="Volumen maestro"></div>
     <div class="track-list" id="trackList"><div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div></div>
     <div class="mixer-footer"><button class="studio-action studio-action-primary" type="button" id="playMix" disabled>▶ REPRODUCIR MEZCLA</button><button class="studio-action" type="button" id="stopMix" disabled>■ DETENER</button><span id="editorStatus">El audio se procesa localmente en este dispositivo.</span></div>
@@ -526,6 +554,40 @@ document.getElementById('vocalGoMixer').addEventListener('click',()=>document.ge
  byId('projectName')?.addEventListener('input',refresh);
  byId('saveProject')?.addEventListener('click',()=>setTimeout(refresh,100));
  refresh();
+})();
+</script>
+<script>
+(()=> {
+ const win=document.getElementById('mixerWindow');
+ const open=document.getElementById('openMixer');
+ const bar=document.getElementById('mixerWindowBar');
+ const max=document.getElementById('mixerMaximize');
+ if(!win||!open||!bar)return;
+ const show=()=>{win.hidden=false;win.style.display='flex';win.classList.remove('mixer-maximized');};
+ const hide=()=>{win.hidden=true;win.style.display='none';};
+ open.addEventListener('click',show);
+ document.getElementById('mixerMinimize')?.addEventListener('click',hide);
+ document.getElementById('mixerClose')?.addEventListener('click',hide);
+ max?.addEventListener('click',()=>{
+   const expanded=win.classList.toggle('mixer-maximized');
+   max.textContent=expanded?'❐':'□';
+   max.setAttribute('aria-label',expanded?'Restaurar tamaño':'Agrandar mixer');
+ });
+ let drag=null;
+ bar.addEventListener('pointerdown',e=>{
+   if(e.target.closest('button')||win.classList.contains('mixer-maximized'))return;
+   const r=win.getBoundingClientRect();
+   drag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};
+   bar.setPointerCapture(e.pointerId);
+ });
+ bar.addEventListener('pointermove',e=>{
+   if(!drag)return;
+   const left=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,drag.left+e.clientX-drag.x));
+   const top=Math.max(0,Math.min(window.innerHeight-90,drag.top+e.clientY-drag.y));
+   win.style.left=left+'px';win.style.top=top+'px';win.style.transform='none';
+ });
+ const stop=()=>{drag=null};
+ bar.addEventListener('pointerup',stop);bar.addEventListener('pointercancel',stop);
 })();
 </script>
 </body>
