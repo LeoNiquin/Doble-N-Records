@@ -13,7 +13,7 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Afinación automática vocal básica: intensidad ajustable de 0 a 100%, selección de tonalidad y escala mayor, menor natural o cromática; procesamiento local.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
-- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Reproducción sincronizada y exportación WAV renderizada con efectos. Guardado y apertura de sesiones multipista en IndexedDB del mismo navegador/dispositivo, conservando audio y ajustes de mezcla.
+- Editor multipista: añadir pistas y visualizar ondas; cada canal tiene volumen, panorama estéreo izquierda/derecha, silencio, escucha Solo, compresión independiente y envíos ajustables a buses compartidos de reverb y delay. Incluye control de volumen maestro para toda la mezcla, reproducción sincronizada y exportación WAV que respeta el Solo y el nivel maestro. Guardado y apertura de sesiones multipista en IndexedDB del mismo navegador/dispositivo, conservando audio y ajustes de mezcla.
 - Detector de tonalidad para pistas instrumentales: análisis espectral local de hasta 2 minutos, estimación de tonalidad mayor/menor y notas predominantes; permite enviar la tonalidad estimada a los controles del Auto-Tune.
 
 ## Alcance y límites del audio
@@ -28,6 +28,9 @@ El audio se procesa localmente en el navegador; no se carga a un servidor desde 
 
 ## Publicación
 En GitHub: **Settings → Pages → Deploy from a branch → main → /(root)**. Guarda y espera la publicación.
+
+## Evolución hacia DAW
+La aplicación está evolucionando desde un procesador vocal hacia una estación de trabajo de audio digital (DAW). Ya cuenta con pistas sincronizadas, controles por canal, Solo/Mute, panorama, envíos de efectos, compresión por pista, control maestro, render WAV y sesiones locales. Todavía no debe considerarse equivalente a un DAW profesional completo: faltan edición temporal de clips, automatización, grabación multipista simultánea, instrumentos virtuales/MIDI y herramientas avanzadas de mezcla.
 
 ## Próximas etapas
 1. Mejorar el afinador y la corrección automática con pruebas de voces reales.
