@@ -141,17 +141,16 @@
     </div>
   </section>
   <section class="panel voice-lab" id="rvc-ai">
-    <div class="panel-head"><h2>07 / Conversión vocal con IA gratuita</h2><span class="hint">RVC · MOTOR EXTERNO</span></div>
-    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 16px">Prueba una conversión de voz cantada con RVC. Puedes usar la voz de demostración incluida o cargar un modelo vocal RVC propio. Esta herramienta cambia el timbre de una interpretación; no crea todavía armonías ni segundas voces automáticas.</p>
-    <div class="bottom-grid">
-      <div class="mini"><b>1. Prepara tu voz</b><p>Graba o exporta una toma limpia desde NIQ STUDIO AI. Para mejores resultados, usa una voz aislada y sin instrumental.</p></div>
-      <div class="mini"><b>2. Convierte con RVC</b><p>Abre el espacio gratuito, entra en «Vocals», carga tu audio y pulsa convertir. Puede haber cola o límites diarios de GPU.</p></div>
-      <div class="mini"><b>3. Regresa al estudio</b><p>Descarga el resultado y vuelve aquí. Pulsa «Añadir pistas» en el módulo 06 para incorporarlo a tu mezcla.</p></div>
+    <div class="panel-head"><h2>07 / Estudio de conversión vocal IA</h2><span class="hint">RVC · HUGGING FACE</span></div>
+    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 14px">RVC está integrado aquí dentro del estudio. Carga tu voz cantada en el panel, elige la voz de demostración o tu propio modelo compatible y realiza la conversión sin salir de NIQ STUDIO AI.</p>
+    <div style="border:1px solid #51432d;border-radius:14px;overflow:hidden;background:#0d0d14">
+      <iframe title="Conversor vocal RVC" src="https://h8fntsqac-speech-vocals-rvc.hf.space" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="microphone; clipboard-read; clipboard-write" style="display:block;width:100%;height:820px;border:0;background:#0d0d14"></iframe>
     </div>
     <div class="processor-actions">
-      <a class="btn primary" href="https://huggingface.co/spaces/h8fntsqac/speech-vocals-rvc" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir RVC gratuito ↗</a>
+      <button class="btn" id="rvcReload" type="button">↻ Recargar conversor</button>
+      <a class="btn" href="https://huggingface.co/spaces/h8fntsqac/speech-vocals-rvc" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir en otra pestaña ↗</a>
     </div>
-    <div class="proc-note">Importante: la conversión se realiza en un servicio externo de Hugging Face. Al subir un audio, lo compartes con ese servicio según sus condiciones; no subas grabaciones privadas o de otras personas sin permiso. El uso gratuito de ZeroGPU tiene una cuota diaria limitada (la documentación indica 5 minutos de GPU para cuentas gratuitas autenticadas y 2 minutos sin autenticar); la disponibilidad y las colas pueden variar. NIQ STUDIO AI todavía no envía el audio a RVC automáticamente: este primer flujo es exportar, convertir y volver a importar.</div>
+    <div class="proc-note">El motor se ejecuta en los servidores gratuitos de Hugging Face, no en tu teléfono. Puede tardar, mostrar cola o alcanzar su cuota diaria de GPU. Para traer el audio convertido al multipista, descarga el resultado desde el panel y usa «Añadir pistas» en el módulo 06. El audio que cargues se envía al servicio externo y queda sujeto a sus condiciones. No se ha activado ningún servicio de pago.</div>
   </section>
   <footer class="footer">NIQ STUDIO AI · DOBLE N RECORDS · PRIMERA BASE DEL ESTUDIO</footer>
 </main>
@@ -271,6 +270,7 @@ function estimateInstrumentKey(buffer){const sr=buffer.sampleRate,total=Math.min
 window.detectedInstrumentKey=null;
 document.getElementById('analyzeInstrumental').addEventListener('click',async()=>{const id=document.getElementById('instrumentalTrackSelect').value,track=tracks.find(t=>t.id===id),btn=document.getElementById('analyzeInstrumental'),out=document.getElementById('instrumentalKeyResult'),notes=document.getElementById('instrumentalNotes');if(!track){out.textContent='Selecciona una pista instrumental.';return}btn.disabled=true;out.textContent='Analizando el espectro de la instrumental…';try{const result=estimateInstrumentKey(track.buffer);if(!result){out.textContent='No se pudo estimar la tonalidad. Usa una pista más larga y con sonido claro.';window.detectedInstrumentKey=null;document.getElementById('useDetectedKey').disabled=true;return}window.detectedInstrumentKey=result;out.textContent='Tonalidad estimada: '+keyNames[result.root]+' '+(result.mode==='major'?'mayor':'menor')+' · coincidencia orientativa '+result.confidence+'% · '+result.frames+' fragmentos analizados.';notes.textContent='Notas predominantes: '+result.notes.map(n=>n.name).join(' · ')+'. La detección analiza hasta 2 minutos de la pista.';document.getElementById('useDetectedKey').disabled=false}catch(e){out.textContent='No se pudo analizar esta pista en el dispositivo.';window.detectedInstrumentKey=null;document.getElementById('useDetectedKey').disabled=true}finally{btn.disabled=false}});
 document.getElementById('useDetectedKey').addEventListener('click',()=>{const result=window.detectedInstrumentKey;if(!result)return;const key=document.getElementById('tuneKey'),scale=document.getElementById('tuneScale');key.value=String(result.root);scale.value=result.mode;document.getElementById('processorStatus').textContent='Tonalidad sugerida aplicada al Auto-Tune: '+keyNames[result.root]+' '+(result.mode==='major'?'mayor':'menor')+'. Ajusta la intensidad y procesa tu voz.';document.getElementById('voicePreset').scrollIntoView({behavior:'smooth',block:'center'})});
+const rvcFrame=document.querySelector('#rvc-ai iframe');document.getElementById('rvcReload').addEventListener('click',()=>{if(rvcFrame)rvcFrame.src=rvcFrame.src});
 window.addEventListener('beforeunload',()=>{stopMix();if(currentUrl)URL.revokeObjectURL(currentUrl);if(processedUrl)URL.revokeObjectURL(processedUrl)});
 </script>
 </body>
