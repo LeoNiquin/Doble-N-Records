@@ -9,14 +9,14 @@ Estudio musical web para grabar, preparar y mezclar audio desde el navegador.
 - Selección de estilo musical como referencia.
 - Procesador vocal local: ecualización de graves, medios y agudos, presencia, compresión dinámica y ganancia.
 - Puerta de ruido ajustable: detecta niveles por debajo del umbral y atenúa el fondo durante pausas con ataque y liberación suaves.
-- Analizador vocal inicial: estima la nota más frecuente y su desviación aproximada en cents mediante autocorrelación, procesando hasta 60 segundos localmente.
+- Analizador vocal mejorado: detector YIN simplificado con ajuste parabólico de frecuencia, estimación de confianza media y nota de referencia; analiza hasta 60 segundos localmente.
 - Comparación A/B entre original y procesado.
 - Exportación de voz procesada en WAV.
 - Editor multipista: añadir pistas, visualizar ondas, ajustar volumen, silenciar, reproducir juntas y exportar mezcla WAV estéreo.
 
 ## Alcance y límites del audio
 La puerta de ruido es un expansor/gate sencillo. Ayuda a bajar el ruido en pausas, pero **no elimina ruido continuo que se escucha debajo de la voz** y no es reducción espectral ni IA. Si el umbral se ajusta demasiado alto puede cortar finales de palabras; conviene probarlo con cuidado.
-La ecualización utiliza filtros Web Audio, la compresión utiliza DynamicsCompressorNode y el render se realiza con OfflineAudioContext. El analizador de tono es una primera herramienta de diagnóstico monofónico: no corrige notas, puede confundirse con vibrato, acompañamiento o sonidos polifónicos y debe validarse con grabaciones reales. La corrección automática de afinación, separación de stems, generación de coros IA, instrumentales y mastering automático aún no están implementados.
+La ecualización utiliza filtros Web Audio, la compresión utiliza DynamicsCompressorNode y el render se realiza con OfflineAudioContext. El analizador de tono usa un detector YIN simplificado y es una herramienta de diagnóstico monofónico: no corrige notas, puede confundirse con vibrato, acompañamiento o sonidos polifónicos y debe validarse con grabaciones reales. La corrección automática de afinación, separación de stems, generación de coros IA, instrumentales y mastering automático aún no están implementados.
 
 ## Privacidad y compatibilidad
 El audio se procesa localmente en el navegador; no se carga a un servidor desde estos módulos. La grabación requiere un navegador compatible con MediaRecorder y permiso del micrófono. El procesamiento depende del soporte de Web Audio API, AudioBuffer y OfflineAudioContext, además de la memoria disponible en el dispositivo.
