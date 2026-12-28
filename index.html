@@ -417,7 +417,10 @@ function renderTracks(){
   const apply=document.createElement('button');apply.className='studio-tool';apply.textContent='Aplicar afinación';apply.addEventListener('click',()=>{const amount=Number(t.tuneAmount)||0;if(!t.originalBuffer)t.originalBuffer=t.buffer;if(amount<=0){t.buffer=t.originalBuffer;renderTracks();renderTimeline();return}apply.disabled=true;editorStatus.textContent='Afinando '+t.name+'…';setTimeout(()=>{try{t.buffer=applyAutoTune(t.originalBuffer,amount,t.tuneKey??0,t.tuneScale||'major',t.tuneSpeed??55,t.tuneHumanize??25);t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();renderTimeline();editorStatus.textContent='Afinación aplicada a '+t.name}catch(err){editorStatus.textContent='No se pudo afinar: '+err.message;apply.disabled=false}},20)});
   const speed=document.createElement('input');speed.type='range';speed.min=1;speed.max=100;speed.step=1;speed.value=t.tuneSpeed??55;speed.addEventListener('input',()=>t.tuneSpeed=Number(speed.value));const speedWrap=document.createElement('label');speedWrap.className='channel-knob';const speedLabel=document.createElement('span');speedLabel.textContent='Velocidad de afinación';speedWrap.append(speedLabel,speed);
   const human=document.createElement('input');human.type='range';human.min=0;human.max=100;human.step=1;human.value=t.tuneHumanize??25;human.addEventListener('input',()=>t.tuneHumanize=Number(human.value));const humanWrap=document.createElement('label');humanWrap.className='channel-knob';const humanLabel=document.createElement('span');humanLabel.textContent='Humanizar';humanWrap.append(humanLabel,human);
-  tuning.append(key,scale,speedWrap,humanWrap,apply);fx.append(insert,sends,tuning);details.append(fx);row.append(head,main,details);trackList.append(row);
+  const harmonySelect=document.createElement('select');harmonySelect.className='track-role';harmonySelect.setAttribute('aria-label','Intervalo de armonía');
+  [['2','Tercera superior'],['4','Quinta superior'],['7','Octava superior']].forEach(([value,label])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;harmonySelect.append(opt)});
+  const harmonyBtn=document.createElement('button');harmonyBtn.className='studio-tool';harmonyBtn.textContent='＋ Crear armonía';harmonyBtn.addEventListener('click',()=>{harmonyBtn.disabled=true;editorStatus.textContent='Generando armonía para '+t.name+'…';setTimeout(()=>{try{const base=t.originalBuffer||t.buffer,interval=Number(harmonySelect.value),buffer=createNiqHarmony(base,t.tuneKey??0,t.tuneScale||'major',interval),id=crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),role=interval===7?'Armonía octava':interval===4?'Armonía quinta':'Armonía tercera';tracks.push({id,name:t.name+' · '+role,role,buffer,originalBuffer:buffer,volume:.48,pan:interval===7?.12:interval===4?-.12:.08,muted:false,solo:false,compression:28,deEsser:18,saturation:5,gateThreshold:-48,gateReduction:-25,fxBypass:false,fxEq:true,fxDeEsser:true,fxSaturation:true,fxGate:true,fxCompressor:true,fxReverb:true,fxDelay:true,eqLow:0,eqMid:-1,eqHigh:1,reverbSend:.16,delaySend:.06,tuneAmount:0,tuneKey:t.tuneKey??0,tuneScale:t.tuneScale||'major',tuneSpeed:55,tuneHumanize:30,vocalPreset:'manual',harmonySourceId:t.id,harmonyInterval:interval,clips:(t.clips||[{id:'clip-'+id+'-1',start:0,sourceStart:0,sourceEnd:buffer.duration}]).map((c,i)=>({...c,id:'clip-'+id+'-'+i})),automation:[]});renderTracks();renderTimeline();editorStatus.textContent='Armonía creada: '+role+'. Ya aparece como pista independiente en el Mixer.'}catch(err){editorStatus.textContent='No se pudo crear la armonía: '+err.message;harmonyBtn.disabled=false}},30)});
+  tuning.append(key,scale,speedWrap,humanWrap,apply,harmonySelect,harmonyBtn);fx.append(insert,sends,tuning);details.append(fx);row.append(head,main,details);trackList.append(row);
  });
  const ready=tracks.length>0;document.getElementById('masterVolumeVal').textContent=document.getElementById('masterVolume').value+'%';playBtn.disabled=!ready;exportBtn.disabled=!ready;stopBtnMix.disabled=!isPlaying;
  const sel=document.getElementById('instrumentalTrackSelect'),previous=sel.value;sel.innerHTML='';
@@ -496,6 +499,36 @@ exportBtn.addEventListener('click',exportRenderedMix);
 const procIds=['eqLow','eqMid','eqHigh','comp','outGain','presence','gateThreshold','gateReduction'];
 document.getElementById('tuneAmount').addEventListener('input',e=>document.getElementById('tuneAmountVal').textContent=e.target.value+'%');
 procIds.forEach(id=>document.getElementById(id).addEventListener('input',e=>document.getElementById(id+'Val').textContent=e.target.value+' dB'));
+
+function createNiqHarmony(input,key,scale,degree){
+ const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,decimation=4;
+ const sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]};
+ const allowed=sets[scale]||sets.major,root=((Number(key)%12)+12)%12,mono=new Float32Array(frames);
+ for(let c=0;c<channels;c++){const d=input.getChannelData(c);for(let i=0;i<frames;i++)mono[i]+=d[i]/channels}
+ const info=[];
+ for(let start=0;start<frames;start+=hop){
+  const frame=new Float32Array(frameSize);
+  for(let i=0;i<frameSize;i++)frame[i]=mono[Math.min(frames-1,start+i)]||0;
+  const reduced=new Float32Array(frameSize/decimation);
+  for(let i=0;i<reduced.length;i++)reduced[i]=(frame[i*4]+frame[i*4+1]+frame[i*4+2]+frame[i*4+3])*.25;
+  const pitch=detectPitch(reduced,sr/decimation);let cents=0,voiced=false;
+  if(pitch&&pitch.confidence>.5&&pitch.frequency>=75&&pitch.frequency<=850){
+   const midi=69+12*Math.log2(pitch.frequency/440);let base=Math.round(midi),best=Infinity;
+   for(let delta=-6;delta<=6;delta++){const candidate=Math.round(midi)+delta,pc=((candidate-root)%12+12)%12;if(allowed.includes(pc)&&Math.abs(candidate-midi)<best){best=Math.abs(candidate-midi);base=candidate}}
+   const basePc=((base-root)%12+12)%12;let idx=allowed.indexOf(basePc),octave=Math.floor((base-root)/12);
+   if(idx>=0){for(let step=0;step<degree;step++){idx++;if(idx>=allowed.length){idx=0;octave++}}
+    let target=root+octave*12+allowed[idx];while(target<=base)target+=12;cents=(target-midi)*100;voiced=true}
+  }
+  info.push({start,cents,voiced});
+ }
+ const smooth=info.map((f,i)=>{if(!f.voiced)return 0;let sum=0,weight=0;for(let j=Math.max(0,i-2);j<=Math.min(info.length-1,i+2);j++){if(!info[j].voiced)continue;const w=3-Math.abs(i-j);sum+=info[j].cents*w;weight+=w}return weight?sum/weight:0});
+ const out=new AudioBuffer({length:frames,numberOfChannels:channels,sampleRate:sr});
+ const dst=Array.from({length:channels},(_,c)=>out.getChannelData(c)),src=Array.from({length:channels},(_,c)=>input.getChannelData(c)),weights=new Float32Array(frames);
+ for(let n=0;n<info.length;n++){if(!info[n].voiced)continue;const ratio=Math.pow(2,smooth[n]/1200),center=info[n].start+frameSize/2,end=Math.min(frames,info[n].start+frameSize);for(let i=info[n].start;i<end;i++){const local=i-info[n].start,win=.5-.5*Math.cos(2*Math.PI*local/(frameSize-1)),read=center+(i-center)*ratio,lo=Math.max(0,Math.min(frames-1,Math.floor(read))),hi=Math.min(frames-1,lo+1),frac=Math.max(0,Math.min(1,read-lo));for(let c=0;c<channels;c++)dst[c][i]+=(src[c][lo]*(1-frac)+src[c][hi]*frac)*win;weights[i]+=win}}
+ for(let i=0;i<frames;i++)for(let c=0;c<channels;c++)dst[c][i]=weights[i]>0?dst[c][i]/weights[i]:src[c][i];
+ return out;
+}
+
 function applyAutoTune(input,amount,key,scale,speed=55,humanize=25){
  if(amount<=0)return input;
  const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,frameSize=4096,hop=1024,root=Number(key),decimation=4;
