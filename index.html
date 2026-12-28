@@ -103,6 +103,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 .track .track-controls .btn{white-space:nowrap}
 @media(max-width:650px){.vocal-head{padding:20px;align-items:flex-start;flex-direction:column}.vocal-flow{grid-template-columns:1fr 1fr}.vocal-step{padding:13px}.vocal-transport>span{width:100%;margin-left:0}.vocal-track-intro{align-items:flex-start;flex-direction:column}}
 
+.vocal-import-label{font-size:8px;color:#aaa3af;letter-spacing:.1em}.vocal-import-role{padding:10px 11px;background:#1b1920;color:#ead8b4;border:1px solid #5a4a31;border-radius:6px;font-size:10px;max-width:190px}.track-role{appearance:auto}
 </style>
 </head>
 <body>
@@ -190,7 +191,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
   
 <section class="vocal-workstation" id="daw" aria-label="Estudio de grabación y mezcla vocal">
  <div class="vocal-head"><div><span class="vocal-kicker">DOBLE N RECORDS · VOCAL PRODUCTION</span><h2>VOCAL STUDIO</h2><p>Graba, organiza, arregla y mezcla cada voz de tu canción.</p></div><div class="vocal-status"><i></i> SESIÓN LOCAL</div></div>
- <div class="vocal-transport"><button class="btn primary" id="vocalOpenTracks">＋ Añadir voces y pistas</button><button class="btn" id="vocalGoMixer">▤ Abrir mezclador</button><span>GRABACIÓN · DOBLES · ARMONÍAS · COROS · AD-LIBS · MASTER</span></div>
+ <div class="vocal-transport"><label class="vocal-import-label" for="vocalImportRole">TIPO DE TOMA</label><select id="vocalImportRole" class="vocal-import-role"><option>Voz principal</option><option>Doble izquierda</option><option>Doble derecha</option><option>Armonía alta</option><option>Armonía baja</option><option>Coro</option><option>Ad-lib</option><option>Instrumental</option><option>Referencia</option></select><button class="btn primary" id="vocalOpenTracks">＋ Importar toma</button><button class="btn" id="vocalGoMixer">▤ Abrir mezclador</button><span>GRABACIÓN · DOBLES · ARMONÍAS · COROS · AD-LIBS · MASTER</span></div>
  <div class="vocal-flow">
   <div class="vocal-step"><b>01</b><strong>VOZ PRINCIPAL</strong><span>Tu interpretación protagonista</span></div>
   <div class="vocal-step"><b>02</b><strong>DOBLES</strong><span>Segundas tomas para dar cuerpo</span></div>
@@ -466,6 +467,7 @@ drawPianoRoll();
 /* Vocal-session controls and track roles */
 const vocalRoleOptions=['Voz principal','Doble izquierda','Doble derecha','Armonía alta','Armonía baja','Coro','Ad-lib','Instrumental','Referencia'];
 let nextVocalRole='Voz principal';
+document.getElementById('vocalImportRole').addEventListener('change',e=>{nextVocalRole=e.target.value});
 document.getElementById('vocalOpenTracks').addEventListener('click',()=>{document.getElementById('multiFiles').click()});
 document.getElementById('vocalGoMixer').addEventListener('click',()=>document.getElementById('mezcla').scrollIntoView({behavior:'smooth',block:'start'}));
 
