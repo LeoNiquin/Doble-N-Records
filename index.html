@@ -105,7 +105,25 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 
 .vocal-import-label{font-size:8px;color:#aaa3af;letter-spacing:.1em}.vocal-import-role{padding:10px 11px;background:#1b1920;color:#ead8b4;border:1px solid #5a4a31;border-radius:6px;font-size:10px;max-width:190px}.track-role{appearance:auto}
 </style>
-<style>.arrangement{margin:18px 0;border:1px solid #49413a;border-radius:13px;background:#111117;overflow:hidden}.arrangement-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#211e24}.arrangement-head strong{font:700 12px 'Space Grotesk';color:#f0d39a}.arrangement-head label{font-size:10px;color:#aaa}.arrangement-head input{width:90px;accent-color:#e8bd68}.arrangement-scroll{overflow-x:auto}.arrangement-ruler{height:34px;position:relative;min-width:900px;background:#1a1920}.ruler-mark{position:absolute;padding:9px 0 0 6px;color:#aaa;font:10px monospace;border-left:1px solid #514b57;height:100%}.arrangement-lanes{min-width:900px}.arrangement-lane{display:grid;grid-template-columns:138px minmax(0,1fr);min-height:84px;border-bottom:1px solid #302c35}.arrangement-label{padding:12px;background:#1c1b22}.arrangement-label b{display:block;font-size:10px;color:#e8d6ad}.arrangement-label small{display:block;color:#918b9b;font-size:9px}.arrangement-track{position:relative;min-height:84px;background:repeating-linear-gradient(90deg,#222129 0,#222129 calc(var(--bar) - 1px),#39343f calc(var(--bar) - 1px),#39343f var(--bar))}.audio-clip{position:absolute;top:13px;height:56px;min-width:12px;border:1px solid #b88e4c;border-radius:6px;overflow:hidden;cursor:grab;touch-action:pan-y}.audio-clip.selected{outline:2px solid #f2d18d}.audio-clip canvas{width:100%;height:100%;display:block;pointer-events:none}.clip-name{position:absolute;left:8px;right:8px;top:4px;font-size:9px;color:#fff1d4;white-space:nowrap;overflow:hidden}.clip-handle{position:absolute;top:0;bottom:0;width:9px;background:#f3d38f88;cursor:ew-resize}.clip-handle.left{left:0}.clip-handle.right{right:0}.arrangement-playhead{position:absolute;top:0;bottom:0;width:2px;background:#f06c66;pointer-events:none}.arrangement-empty{padding:22px;text-align:center;color:#888;font-size:11px}.arrangement-help{padding:10px 14px;color:#a9a2af;font-size:10px;line-height:1.6}@media(max-width:650px){.arrangement-lane{grid-template-columns:105px minmax(0,1fr)}}</style></head>
+<style>.arrangement{margin:18px 0;border:1px solid #49413a;border-radius:13px;background:#111117;overflow:hidden}.arrangement-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;background:#211e24}.arrangement-head strong{font:700 12px 'Space Grotesk';color:#f0d39a}.arrangement-head label{font-size:10px;color:#aaa}.arrangement-head input{width:90px;accent-color:#e8bd68}.arrangement-scroll{overflow-x:auto}.arrangement-ruler{height:34px;position:relative;min-width:900px;background:#1a1920}.ruler-mark{position:absolute;padding:9px 0 0 6px;color:#aaa;font:10px monospace;border-left:1px solid #514b57;height:100%}.arrangement-lanes{min-width:900px}.arrangement-lane{display:grid;grid-template-columns:138px minmax(0,1fr);min-height:84px;border-bottom:1px solid #302c35}.arrangement-label{padding:12px;background:#1c1b22}.arrangement-label b{display:block;font-size:10px;color:#e8d6ad}.arrangement-label small{display:block;color:#918b9b;font-size:9px}.arrangement-track{position:relative;min-height:84px;background:repeating-linear-gradient(90deg,#222129 0,#222129 calc(var(--bar) - 1px),#39343f calc(var(--bar) - 1px),#39343f var(--bar))}.audio-clip{position:absolute;top:13px;height:56px;min-width:12px;border:1px solid #b88e4c;border-radius:6px;overflow:hidden;cursor:grab;touch-action:pan-y}.audio-clip.selected{outline:2px solid #f2d18d}.audio-clip canvas{width:100%;height:100%;display:block;pointer-events:none}.clip-name{position:absolute;left:8px;right:8px;top:4px;font-size:9px;color:#fff1d4;white-space:nowrap;overflow:hidden}.clip-handle{position:absolute;top:0;bottom:0;width:9px;background:#f3d38f88;cursor:ew-resize}.clip-handle.left{left:0}.clip-handle.right{right:0}.arrangement-playhead{position:absolute;top:0;bottom:0;width:2px;background:#f06c66;pointer-events:none}.arrangement-empty{padding:22px;text-align:center;color:#888;font-size:11px}.arrangement-help{padding:10px 14px;color:#a9a2af;font-size:10px;line-height:1.6}@media(max-width:650px){.arrangement-lane{grid-template-columns:105px minmax(0,1fr)}}</style>
+<style>
+.control-room{margin:18px 0 24px;border:1px solid #393440;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#191820,#101015);box-shadow:0 22px 65px #0007}
+.control-room-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:25px 26px 20px;background:radial-gradient(ellipse at 82% 0%,#71552c30,transparent 40%),linear-gradient(110deg,#211c29,#14131a)}
+.control-eyebrow{font-size:9px;letter-spacing:.2em;color:#d7b46e;font-weight:800}
+.control-room-head h1{font:700 clamp(27px,4vw,42px)/1.05 "Space Grotesk";letter-spacing:-.05em;margin:9px 0 5px}.control-room-head h1 em{font-style:normal;color:#e7bd70}
+.control-room-head p,.ai-console-title p{margin:0;color:#aaa4b1;font-size:12px;line-height:1.6}
+.session-state{white-space:nowrap;border:1px solid #385d49;color:#83d5a7;border-radius:30px;padding:9px 12px;font-size:9px;letter-spacing:.1em}.session-state i{display:inline-block;width:6px;height:6px;background:#83d5a7;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #83d5a7}
+.control-transport{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 17px;background:#0d0d12;border-top:1px solid #302d36;border-bottom:1px solid #302d36}
+.transport-group{display:flex;gap:7px;flex-wrap:wrap}.transport-btn{border:1px solid #393640;background:#1c1b22;color:#e5e1e9;border-radius:7px;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}.transport-btn:hover{border-color:#b18a4c}.transport-main{background:linear-gradient(120deg,#f0cf8b,#c99b4e);border:0;color:#17120a}
+.transport-readout{display:grid;gap:3px;text-align:right}.transport-readout span{font-size:8px;color:#9b94a1;letter-spacing:.15em}.transport-readout strong{font-size:11px;color:#e9d4a7}.transport-readout small{font-size:9px;color:#8d8793}
+.work-modules{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#302c36;border-bottom:1px solid #302c36}
+.work-modules a{display:grid;gap:5px;padding:15px 17px;text-decoration:none;background:#17161d;transition:.16s}.work-modules a:hover{background:#24202a}.work-modules a>b{font:700 10px "Space Grotesk";color:#dcb66b}.work-modules a>strong{font-size:10px;letter-spacing:.07em;color:#e9e5ed}.work-modules a>small{font-size:9px;color:#938d9a}
+.ai-console{padding:19px}.ai-console-title{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:15px}.ai-console-title h2{font:700 15px "Space Grotesk";letter-spacing:.08em;margin:6px 0}.ai-engine-state{white-space:nowrap;border:1px solid #655333;border-radius:5px;padding:7px 9px;color:#d9b978;font-size:8px;letter-spacing:.08em}
+.ai-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.ai-tools article{position:relative;display:flex;flex-direction:column;gap:7px;min-height:145px;padding:13px 11px;background:#111117;border:1px solid #34313b;border-radius:9px}.ai-icon{font-size:18px;color:#e4bd73}.ai-tools article b{font-size:9px;letter-spacing:.07em;color:#e7e2eb}.ai-tools article small{font-size:9px;line-height:1.5;color:#a49daa}.ai-tag{margin-top:auto;color:#d1ad69;font-size:8px;letter-spacing:.12em}
+.ai-footnote{margin-top:12px;padding:10px 12px;border-left:2px solid #80643b;background:#1b1918;color:#aaa18e;font-size:9px;line-height:1.6}
+@media(max-width:800px){.ai-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.work-modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.control-room-head{padding:19px 16px;align-items:flex-start;flex-direction:column}.control-transport{align-items:flex-start;flex-direction:column}.transport-readout{text-align:left}.ai-console{padding:14px}.ai-console-title{flex-direction:column}.ai-engine-state{white-space:normal}}
+</style></head>
 <body>
 <main class="shell" id="inicio">
   <header class="top">
@@ -115,13 +133,46 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
   <nav class="studio-nav" aria-label="Navegación del estudio">
     <a href="#inicio">Inicio</a><a href="#voz">Voz</a><a href="#afinador">Afinador</a><a href="#daw">DAW</a><a href="#mezcla">Mezcla</a><a href="#proyectos">Proyectos</a>
   </nav>
+  <section class="control-room" aria-label="Consola principal NIQ STUDIO AI">
+    <div class="control-room-head">
+      <div><span class="control-eyebrow">DOBLE N RECORDS · VOCAL PRODUCTION SUITE</span><h1>NIQ STUDIO <em>AI</em></h1><p>Un solo estudio para grabar, afinar, arreglar y mezclar voces.</p></div>
+      <div class="session-state"><i></i> SESIÓN LOCAL</div>
+    </div>
+    <div class="control-transport">
+      <div class="transport-group">
+        <button class="transport-btn transport-main" type="button" id="workImport">＋ Importar audio</button>
+        <button class="transport-btn" type="button" id="workRecord">● Grabar voz</button>
+        <button class="transport-btn" type="button" id="workPlay">▶ Reproducir mezcla</button>
+        <button class="transport-btn" type="button" id="workStop">■ Detener</button>
+      </div>
+      <div class="transport-readout"><span>PROYECTO</span><strong id="workProjectName">Nueva sesión vocal</strong><small id="workTrackCount">0 pistas cargadas</small></div>
+    </div>
+    <div class="work-modules">
+      <a href="#mezcla"><b>01</b><strong>ARRANGEMENT</strong><small>Clips y tomas</small></a>
+      <a href="#afinador"><b>02</b><strong>VOCAL TUNE</strong><small>Notas y afinación</small></a>
+      <a href="#mezcla"><b>03</b><strong>VOCAL MIXER</strong><small>Canales y efectos</small></a>
+      <a href="#ai-vocal"><b>04</b><strong>NIQ AI PRODUCER</strong><small>Mejora y arreglos IA</small></a>
+    </div>
+    <section class="ai-console" id="ai-vocal">
+      <div class="ai-console-title"><div><span class="control-eyebrow">INTELLIGENT VOCAL WORKFLOW</span><h2>NIQ AI VOCAL PRODUCER</h2><p>Mejora tu interpretación y crea arreglos vocales a partir de una toma de referencia.</p></div><span class="ai-engine-state">MOTOR IA · EN INTEGRACIÓN</span></div>
+      <div class="ai-tools">
+        <article><span class="ai-icon">✦</span><b>VOCAL ENHANCE</b><small>Claridad, cuerpo y presencia conservando tu voz.</small><span class="ai-tag">POR INTEGRAR</span></article>
+        <article><span class="ai-icon">◌</span><b>NOISE & REVERB CLEANER</b><small>Reducción avanzada de ruido y reverberación.</small><span class="ai-tag">POR INTEGRAR</span></article>
+        <article><span class="ai-icon">♫</span><b>AI DOUBLES</b><small>Dobles adicionales basados en tu interpretación.</small><span class="ai-tag">POR INTEGRAR</span></article>
+        <article><span class="ai-icon">♬</span><b>AI HARMONIES</b><small>Armonías altas, bajas y coros en pistas separadas.</small><span class="ai-tag">POR INTEGRAR</span></article>
+        <article><span class="ai-icon">⇄</span><b>STEM SEPARATION</b><small>Separar voz e instrumental desde una mezcla.</small><span class="ai-tag">POR INTEGRAR</span></article>
+      </div>
+      <div class="ai-footnote">Estas herramientas son el diseño del flujo de trabajo. No se activan hasta conectar y probar un modelo real; tus archivos no se envían a ningún servicio externo desde este panel.</div>
+    </section>
+  </section>
+
   <section class="hero">
-    <div><div class="eyebrow">Tu música comienza aquí</div><h1>Tu voz. Tu esencia.<br><span>Tu propio estudio.</span></h1><p>Prepara tus grabaciones, trabaja tu sonido y organiza tus proyectos musicales desde un solo lugar.</p></div>
+    <div><div class="eyebrow">Tu música comienza aquí</div><h1>Tu voz. Tu esencia.<br><span>Tu propio estudio.</span></h1><p></p></div>
     <div class="hero-tag">✦ POWERED BY DOBLE N RECORDS</div>
   </section>
   <section class="grid" id="voz">
     <div class="panel">
-      <div class="panel-head"><h2>01 / Importar o grabar voz</h2><span class="hint">MP3 · WAV · M4A · OGG</span></div>
+      <div class="panel-head"><h2>MEDIA BROWSER / GRABACIÓN</h2><span class="hint">MP3 · WAV · M4A · OGG</span></div>
       <label class="upload" for="audioFile"><div class="upload-icon">↑</div><b>Selecciona una grabación de tu dispositivo</b><p>También puedes grabar directamente con tu micrófono.</p></label>
       <input id="audioFile" type="file" accept="audio/*" hidden>
       <div class="filemeta" id="fileMeta"><span id="fileName">Audio seleccionado</span><button class="btn" id="clearFile">Quitar</button></div>
@@ -175,7 +226,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 </section>
 
   <section class="panel tuner-lab" id="afinador">
-    <div class="panel-head"><h2>05 / Afinador y detector de notas</h2><span class="hint">ANÁLISIS DE TONO · LOCAL</span></div>
+    <div class="panel-head"><h2>VOCAL TUNE / DETECTOR DE NOTAS</h2><span class="hint">ANÁLISIS DE TONO · LOCAL</span></div>
     <p class="hint" style="line-height:1.6;margin:0 0 14px">Analiza tu grabación por fragmentos, estima la nota musical y muestra su desviación y la confianza media del detector. No modifica el audio.</p>
     <div class="tuner-display">
       <div class="tuner-note" id="tunerNote">—</div>
@@ -200,7 +251,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
  </div>
  <div class="vocal-track-intro"><div><strong>ORGANIZA TUS CAPAS VOCALES</strong><small>Importa cada toma por separado y asigna su función antes de mezclar.</small></div><a href="#mezcla">Ir a las pistas ↓</a></div>
  <div class="vocal-role-pills"><span>LEAD</span><span>DOUBLE L / R</span><span>HARMONY HIGH</span><span>HARMONY LOW</span><span>CHOIR</span><span>AD-LIB</span><span>INSTRUMENTAL</span></div>
- <div class="vocal-disclaimer">Las segundas voces y armonías reales se construyen con tomas vocales adicionales. El estudio permite alinearlas y mezclarlas; la generación automática de nuevas voces IA todavía no está implementada.</div>
+ <div class="vocal-disclaimer">Las tomas vocales se organizan en pistas independientes. La generación de dobles y armonías IA se habilitará cuando el motor correspondiente esté integrado y validado.</div>
  <div class="legacy-sequencer" aria-hidden="true">
   <button id="drumPlay"></button><button id="drumStop"></button><input id="drumBpm" value="110"><output id="drumBpmVal"></output><input id="drumSwing" value="0"><output id="drumSwingVal"></output><div id="stepGrid"></div><button id="createDrumTrack"></button><button id="clearDrumPattern"></button>
   <div id="pianoKeys"></div><div id="pianoRuler"></div><div id="pianoGrid"></div><button id="pianoClear"></button><button id="pianoPlay"></button><button id="pianoRender"></button><div id="pianoStatus"></div>
@@ -208,7 +259,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 </section>
 
 <section class="panel editor" id="mezcla">
-    <div class="panel-head"><h2>VOCAL MIXER / MULTITRACK</h2><span class="hint">CAPAS VOCALES · MEZCLA ESTÉREO</span></div>
+    <div class="panel-head"><h2>ARRANGEMENT & VOCAL MIXER</h2><span class="hint">CAPAS VOCALES · MEZCLA ESTÉREO</span></div>
     <div class="editor-toolbar">
       <label class="btn primary" for="multiFiles">＋ Importar tomas vocales / instrumental</label>
       <input id="multiFiles" type="file" accept="audio/*" multiple hidden>
@@ -248,7 +299,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
       <div class="hint" id="instrumentalNotes" style="line-height:1.7;margin-top:8px">Aquí aparecerán las notas predominantes encontradas en la pista.</div>
     </div>
         <div class="editor-status" id="editorStatus">Los archivos se procesan localmente en tu navegador. No se envían a un servidor.</div>
-    <div class="notice">Consola multipista: canales independientes con volumen, compresión y envíos compartidos de reverb y delay. El editor de regiones permite mover, recortar y dividir clips vocales. La generación automática de armonías IA aún no está implementada.</div>
+    <div class="notice">Consola multipista: canales independientes con volumen, compresión y envíos compartidos de reverb y delay. El editor de regiones permite mover, recortar y dividir clips vocales. Las herramientas de generación vocal IA se habilitarán tras integrar y validar sus modelos.</div>
   </section>
 \n  <section class="panel bottom" id="proyectos">
     <div class="panel-head"><h2>Tu espacio de producción</h2><span class="hint">PRÓXIMOS MÓDULOS</span></div>
@@ -485,6 +536,31 @@ document.getElementById('vocalImportRole').addEventListener('change',e=>{nextVoc
 document.getElementById('vocalOpenTracks').addEventListener('click',()=>{document.getElementById('multiFiles').click()});
 document.getElementById('vocalGoMixer').addEventListener('click',()=>document.getElementById('mezcla').scrollIntoView({behavior:'smooth',block:'start'}));
 
+</script>
+
+<script>
+(()=> {
+ const byId=id=>document.getElementById(id);
+ const importBtn=byId('workImport'),recordBtn=byId('workRecord'),playBtn=byId('workPlay'),stopBtn=byId('workStop');
+ importBtn?.addEventListener('click',()=>byId('multiFiles')?.click());
+ recordBtn?.addEventListener('click',()=>byId('recordBtn')?.click());
+ playBtn?.addEventListener('click',()=>byId('playMix')?.click());
+ stopBtn?.addEventListener('click',()=>byId('stopMix')?.click());
+ const refresh=()=>{
+  const list=byId('trackList');
+  const tracks=list?list.querySelectorAll('.track').length:0;
+  const label=byId('workTrackCount');
+  if(label)label.textContent=tracks+' '+(tracks===1?'pista cargada':'pistas cargadas');
+  const name=byId('projectName')?.value.trim();
+  const project=byId('workProjectName');
+  if(project&&name)project.textContent=name;
+ };
+ const observer=new MutationObserver(refresh);
+ if(byId('trackList'))observer.observe(byId('trackList'),{childList:true,subtree:true});
+ byId('projectName')?.addEventListener('input',refresh);
+ byId('saveProject')?.addEventListener('click',()=>setTimeout(refresh,100));
+ refresh();
+})();
 </script>
 </body>
 </html>
