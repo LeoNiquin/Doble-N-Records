@@ -113,7 +113,16 @@
       <span class="playhead-note" id="mixTime">00:00</span>
     </div>
     <div class="track-list" id="trackList"><div class="empty-tracks">Añade tus pistas de voz o instrumentales. Puedes analizar la tonalidad de cualquier pista desde el detector.</div></div>
-<div class="proc-control" style="margin-top:16px;border-color:#80683f">
+<div class="send-panel">
+      <div class="panel-head"><h2>Consola de envíos y dinámica</h2><span class="hint">BUSES COMPARTIDOS · SEND</span></div>
+      <p class="hint" style="line-height:1.6;margin:0 0 12px">Ajusta cuánto de cada canal entra a los buses compartidos de reverb y delay. La compresión se controla individualmente en cada canal.</p>
+      <div class="send-grid">
+        <div class="send-control"><label for="reverbTime">Reverb · duración <output id="reverbTimeVal">2.2 s</output></label><input id="reverbTime" type="range" min="5" max="45" value="22"></div>
+        <div class="send-control"><label for="delayTime">Delay · tiempo <output id="delayTimeVal">320 ms</output></label><input id="delayTime" type="range" min="80" max="900" value="320"></div>
+        <div class="send-control"><label for="delayFeedback">Delay · repeticiones <output id="delayFeedbackVal">28%</output></label><input id="delayFeedback" type="range" min="0" max="70" value="28"></div>
+      </div>
+    </div>
+    <div class="proc-control" style="margin-top:16px;border-color:#80683f">
       <label for="instrumentalTrackSelect">Detector de tonalidad de instrumental</label>
       <select id="instrumentalTrackSelect" style="width:100%;padding:11px;border-radius:10px;background:#11111a;color:#f4ead4;border:1px solid #5b4828"><option value="">Añade una pista instrumental primero</option></select>
       <div class="processor-actions"><button class="btn primary" id="analyzeInstrumental" disabled>♫ Detectar tono y escala</button><button class="btn" id="useDetectedKey" disabled>Usar en Auto-Tune</button></div>
