@@ -445,6 +445,7 @@ function renderTracks(){
   const vol=document.createElement('input');vol.type='range';vol.min=0;vol.max=1;vol.step=.01;vol.value=t.volume;vol.title='Volumen del canal';vol.addEventListener('input',()=>{t.volume=Number(vol.value);updateTrackLive(t)});volumeBox.append(vol);
   const panBox=document.createElement('label');panBox.className='mixer-pan';panBox.innerHTML='<span>PANORAMA</span>';
   const pan=document.createElement('input');pan.type='range';pan.min=-1;pan.max=1;pan.step=.01;pan.value=t.pan??0;pan.title='Panorama izquierda/derecha';pan.addEventListener('input',()=>{t.pan=Number(pan.value);updateTrackLive(t)});panBox.append(pan);main.append(volumeBox,panBox);
+  const meterBox=document.createElement('div');meterBox.className='channel-meter-wrap';meterBox.innerHTML='<span>LEVEL</span><div class="channel-meter"><i></i><i></i></div><small>−∞ dB</small>';
   const details=document.createElement('details');details.className='channel-fx';details.open=true;
   const summary=document.createElement('summary');summary.textContent='ABRIR EFECTOS';details.append(summary);
   const fx=document.createElement('div');fx.className='channel-fx-grid';
@@ -497,7 +498,7 @@ function renderTracks(){
   vstAdd.addEventListener('click',()=>{const p=availableVsts[Number(vstSelect.value)];if(!p)return;if(t.vstChain.some(x=>x.path===p.path&&x.classId===p.classId)){vstStatus.textContent='Ese plugin ya está en la cadena.';return;}if(t.vstChain.length>=8){vstStatus.textContent='Este canal tiene 8 ranuras de inserción. Quita un plugin para añadir otro.';return;}t.vstChain.push({path:p.path,classId:p.classId,name:p.name,vendor:p.vendor||'',enabled:true});if(/auto.?tune|antares/i.test(p.name+' '+p.vendor)){t.tuneEnabled=false;t.tuneAmount=0;paintTune();}paintVstChain();vstStatus.textContent='Insertado en la cadena de '+t.name+'.';});
   vstApply.addEventListener('click',async()=>{if(!t.vstChain.length)return;vstApply.disabled=true;vstScan.disabled=true;vstStatus.textContent='Procesando audio real con '+t.vstChain.length+' VST3…';try{t.vstSourceBuffer??=t.originalBuffer||t.buffer;let working=t.vstSourceBuffer;for(let i=0;i<t.vstChain.length;i++){if(t.vstChain[i].enabled===false)continue;const blob=bufferToWav(working);const bytes=await blob.arrayBuffer();const api=window.niqVst||window.NiqVstBridge;if(!api)throw new Error('Motor VST3 no disponible.');const out=await api.process(t.vstChain[i],bytes);working=await getContext().decodeAudioData(out.slice(0));}t.buffer=working;restartFxPlayback();renderTracks();renderTimeline();editorStatus.textContent='Cadena VST3 aplicada a '+t.name+'.';}catch(e){vstStatus.textContent='No se pudo procesar: '+e.message;}finally{vstApply.disabled=!t.vstChain.length;vstScan.disabled=false;}});
   vstReset.addEventListener('click',()=>{if(t.vstSourceBuffer)t.buffer=t.vstSourceBuffer;else if(t.originalBuffer)t.buffer=t.originalBuffer;delete t.vstSourceBuffer;restartFxPlayback();renderTracks();renderTimeline();editorStatus.textContent='Audio original restaurado en '+t.name+'.'});vstActions.append(vstFolder,vstScan,vstSelect,vstAdd,vstPresetSelect,vstPresetSave,vstPresetLoad,vstApply,vstReset);vst.append(vstStatus,vstActions);paintVstChain();
-  fx.append(insert,sends,tuning,vst);details.append(fx);row.append(head,main,details);trackList.append(row);
+  fx.append(insert,sends,tuning,vst);details.append(fx);row.append(head,main,meterBox,details);trackList.append(row);
  });
  const ready=tracks.length>0;document.getElementById('masterVolumeVal').textContent=document.getElementById('masterVolume').value+'%';playBtn.disabled=!ready;exportBtn.disabled=!ready;stopBtnMix.disabled=!isPlaying;
  const sel=document.getElementById('instrumentalTrackSelect'),previous=sel.value;sel.innerHTML='';
@@ -591,8 +592,8 @@ function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
    if(tuneNode)src.connect(tuneNode).connect(gain);else src.connect(gain);
    gain.connect(rumble).connect(low).connect(mid).connect(high);
    const inserts=connectChannelInserts(ctx,t,high,comp,pan,gate,c,scheduleAt,c.sourceStart+skipped,remaining);
-   pan.connect(master);
-   liveTrackNodes.get(t.id).push({tuneNode,gain,pan,rumble,low,mid,high,comp,...inserts});
+   const meter=ctx.createAnalyser();meter.fftSize=256;meter.smoothingTimeConstant=.78;pan.connect(meter).connect(master);
+   liveTrackNodes.get(t.id).push({tuneNode,gain,pan,rumble,low,mid,high,comp,meter,...inserts});
    applyClipEnvelope(gain.gain,t,c,skipped,remaining,scheduleAt);src.start(scheduleAt,c.sourceStart+skipped,remaining);sources.push(src);
   });
  });
@@ -600,7 +601,15 @@ function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
 }
 function stopMix(){activeSources.forEach(s=>{try{s.stop()}catch(e){}});activeSources=[];isPlaying=false;cancelAnimationFrame(rafId);playBtn.disabled=!tracks.length;stopBtnMix.disabled=true;mixTime.textContent='00:00'}
 function restartMixPlayback(){if(!isPlaying)return;const at=Math.max(0,playheadSeconds);stopMix();playheadSeconds=at;playMix()}
-function updateClock(){if(!isPlaying)return;playheadSeconds=Math.max(0,getContext().currentTime-mixStart);mixTime.textContent=fmt(playheadSeconds);drawArrangementPlayhead();rafId=requestAnimationFrame(updateClock)}
+function updateMixerMeters(){
+ document.querySelectorAll('.mixer-channel').forEach(row=>{
+  const trackName=row.querySelector('.track-name')?.textContent,track=tracks.find(t=>t.name===trackName),nodes=track?liveTrackNodes.get(track.id)||[]:[];let peak=0;
+  nodes.forEach(n=>{if(!n.meter)return;const data=new Uint8Array(n.meter.fftSize);n.meter.getByteTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}peak=Math.max(peak,Math.sqrt(sum/data.length))});
+  const level=Math.max(0,Math.min(100,peak*220));const bars=row.querySelectorAll('.channel-meter i');if(bars[0])bars[0].style.height=level+'%';if(bars[1])bars[1].style.height=Math.max(0,level*.94)+'%';
+  const db=peak>0?Math.max(-60,20*Math.log10(peak)):-Infinity,out=row.querySelector('.channel-meter-wrap small');if(out)out.textContent=Number.isFinite(db)?db.toFixed(1)+' dB':'−∞ dB';
+ });
+}
+function updateClock(){if(!isPlaying)return;playheadSeconds=Math.max(0,getContext().currentTime-mixStart);mixTime.textContent=fmt(playheadSeconds);drawArrangementPlayhead();updateMixerMeters();rafId=requestAnimationFrame(updateClock)}
 async function playMix(){if(!tracks.length)return;const ctx=getContext();await ctx.resume();try{await ensureNiqTuneWorklet(ctx)}catch(err){niqTuneAvailable=false;editorStatus.textContent='Afinador en tiempo real no disponible: '+err.message+' · reproducción sin corrección.'}if(playheadSeconds>=arrangementLength()-0.1){playheadSeconds=0;drawArrangementPlayhead()}stopMix();mixStart=ctx.currentTime-playheadSeconds;activeSources=createMixGraph(ctx,ctx.destination,ctx.currentTime,playheadSeconds);if(!activeSources.length){playheadSeconds=0;mixTime.textContent='00:00';editorStatus.textContent='No hay clips reproducibles en este punto. La reproducción volvió al inicio.';return}isPlaying=true;playBtn.disabled=true;stopBtnMix.disabled=false;updateClock();setTimeout(()=>{if(isPlaying)stopMix()},Math.max(0,arrangementLength()-playheadSeconds)*1000+3500)}
 playBtn.addEventListener('click',playMix);stopBtnMix.addEventListener('click',stopMix);
 document.addEventListener('keydown',e=>{
@@ -997,45 +1006,44 @@ document.getElementById('vocalGoMixer').addEventListener('click',()=>document.ge
 <script src="./vst-bridge.js"></script>
 
 <style id="niq-fl-mixer">
-/* FL-style vertical channel-strip mixer */
-#mixerWindow{display:flex;flex-direction:column;min-width:0;max-width:100%;background:#121217;border:1px solid #4b4650;box-shadow:0 22px 70px #000b}
-#mixerWindow .mixer-window-bar{flex:0 0 auto;background:linear-gradient(180deg,#29262d,#1a191f);border-bottom:1px solid #514a55}
-#mixerWindow .master-strip{display:flex;align-items:center;gap:20px;margin:10px 12px!important;padding:9px 13px!important;background:linear-gradient(180deg,#25242b,#19191f)!important;border:1px solid #55505b!important}
-#mixerWindow .master-heading{display:flex;align-items:center;gap:12px;white-space:nowrap}
-#mixerWindow #masterVolume{flex:1;min-width:100px;accent-color:#e0b45f}
-#mixerWindow .track-list{display:flex;align-items:stretch;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 12px 15px!important;margin:0!important;min-height:360px;scrollbar-color:#62566a #17161b;scrollbar-width:thin}
-#mixerWindow .mixer-channel{flex:0 0 248px;width:248px;min-width:248px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:10px 9px 12px;border:1px solid #4b4650;border-radius:5px;background:linear-gradient(180deg,#292830 0%,#1d1c23 100%);box-shadow:inset 0 1px #ffffff0a}
-#mixerWindow .mixer-channel-head{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding-bottom:8px;border-bottom:1px solid #45404a}
-#mixerWindow .mixer-channel-identity .track-name{font-size:11px;letter-spacing:.02em;color:#f1d49a}
-#mixerWindow .mixer-channel-identity .track-meta{font-size:8px;line-height:1.4}
-#mixerWindow .mixer-channel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-#mixerWindow .mixer-channel-actions .studio-tool{padding:6px 3px;font-size:8px}
-#mixerWindow .mixer-channel-main{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:9px;min-height:158px;padding:8px 5px;background:#17171d;border:1px solid #38343e;border-radius:4px}
-#mixerWindow .mixer-volume{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;height:145px;color:#d4c5a6;font-size:8px;font-weight:700}
-#mixerWindow .mixer-volume input{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:28px;height:112px;max-width:none;accent-color:#e1b75e;cursor:pointer}
-#mixerWindow .mixer-pan{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;height:145px;color:#d4c5a6;font-size:8px;font-weight:700}
-#mixerWindow .mixer-pan input{width:100%;accent-color:#d4a65f}
-#mixerWindow .channel-fx{width:100%;min-width:0;border:1px solid #46404b;border-radius:4px;padding:7px;background:#19181f}
-#mixerWindow .channel-fx summary{padding:5px 2px;color:#e2bd72;font-size:9px}
-#mixerWindow .channel-fx-grid{display:flex;flex-direction:column;gap:7px;max-height:410px;overflow-y:auto;padding:8px 1px 2px;scrollbar-color:#65576a #19181f}
-#mixerWindow .channel-section{width:100%;box-sizing:border-box;background:linear-gradient(180deg,#24222a,#19181f);border-color:#403b46}
-#mixerWindow .channel-section-title{font-size:8px;letter-spacing:.08em;color:#e1bd78}
-#mixerWindow .channel-section .channel-knob input{accent-color:#dcb35f}
-#mixerWindow .vst-rack{grid-template-columns:1fr}
-#mixerWindow .vst-rack-slot{min-height:28px;background:linear-gradient(180deg,#302c35,#211f26);border-color:#504756}
-#mixerWindow .channel-vst-actions{display:flex;flex-direction:column;gap:5px}
+/* NIQ Studio professional DAW mixer */
+#mixerWindow{display:flex;flex-direction:column;min-width:0;max-width:100%;background:#101116;border:1px solid #45414c;box-shadow:0 24px 80px #000c}
+#mixerWindow .mixer-window-bar{flex:0 0 auto;background:linear-gradient(180deg,#292630,#17161d);border-bottom:1px solid #4d4655}
+#mixerWindow .master-strip{display:flex;align-items:center;gap:18px;margin:10px 12px!important;padding:10px 14px!important;background:linear-gradient(180deg,#292731,#17171e)!important;border:1px solid #554c5b!important;border-radius:7px!important}
+#mixerWindow .master-heading{display:flex;align-items:center;gap:12px;white-space:nowrap;margin:0}
+#mixerWindow #masterVolume{flex:1;min-width:100px;accent-color:#e6b75e}
+#mixerWindow .track-list{display:flex;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;padding:12px!important;margin:0!important;min-height:430px;background:linear-gradient(180deg,#16151c,#101116);scrollbar-color:#65586d #17161b;scrollbar-width:thin}
+#mixerWindow .mixer-channel{flex:0 0 252px;width:252px;min-width:252px;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px;border:1px solid #514b58;border-radius:6px;background:linear-gradient(180deg,#302e37,#19181f);box-shadow:inset 0 1px #ffffff10,0 6px 16px #0005}
+#mixerWindow .mixer-channel-head{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:9px;border-bottom:1px solid #49434f}
+#mixerWindow .mixer-channel-identity{display:flex;flex-direction:column;gap:4px}
+#mixerWindow .mixer-channel-identity .track-name{font-size:11px;letter-spacing:.03em;color:#f3d18d}
+#mixerWindow .mixer-channel-identity .track-meta{font-size:8px;line-height:1.4;color:#aaa5b2}
+#mixerWindow .mixer-channel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#mixerWindow .mixer-channel-actions .studio-tool{padding:7px 3px;font-size:8px;background:#34313b;border-color:#56505d}
+#mixerWindow .mixer-channel-main{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px;min-height:175px;padding:10px 8px;background:linear-gradient(180deg,#17171e,#111117);border:1px solid #403b47;border-radius:5px}
+#mixerWindow .mixer-volume{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;height:156px;color:#e2c88e;font-size:8px;font-weight:700;letter-spacing:.08em}
+#mixerWindow .mixer-volume input{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:32px;height:120px;max-width:none;accent-color:#e4b65d;cursor:pointer}
+#mixerWindow .mixer-pan{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:14px;height:156px;color:#e2c88e;font-size:8px;font-weight:700;letter-spacing:.08em}
+#mixerWindow .mixer-pan input{width:100%;accent-color:#d6a95d}
+#mixerWindow .channel-meter-wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 9px;padding:7px 9px;border:1px solid #3e3945;border-radius:4px;background:#111116;color:#b7ad9c;font-size:8px;letter-spacing:.12em}
+#mixerWindow .channel-meter-wrap small{font:8px monospace;color:#d7c28f;text-align:right}
+#mixerWindow .channel-meter{height:62px;display:flex;align-items:flex-end;gap:4px;padding:3px;background:#0a0b0e;border:1px solid #33313a;border-radius:3px;grid-column:1/-1;overflow:hidden}
+#mixerWindow .channel-meter i{display:block;flex:1;height:0;min-height:2px;background:linear-gradient(to top,#269e68 0%,#8acb53 58%,#e3c34e 82%,#d65c4e 100%);border-radius:2px 2px 0 0;transition:height 55ms linear}
+#mixerWindow .channel-fx{width:100%;min-width:0;border:1px solid #4b4551;border-radius:5px;padding:7px;background:#17161d}
+#mixerWindow .channel-fx summary{padding:6px 2px;color:#e7c276;font-size:9px;font-weight:700;letter-spacing:.06em}
+#mixerWindow .channel-fx-grid{display:flex;flex-direction:column;gap:7px;max-height:440px;overflow-y:auto;padding:8px 1px 2px;scrollbar-color:#65576a #19181f}
+#mixerWindow .channel-section{width:100%;box-sizing:border-box;background:linear-gradient(180deg,#292630,#1b1a21);border-color:#48414e}
+#mixerWindow .channel-section-title{font-size:8px;letter-spacing:.1em;color:#e6c078}
+#mixerWindow .channel-section .channel-knob input{accent-color:#dfb45e}
+#mixerWindow .vst-rack{display:grid;grid-template-columns:1fr;gap:5px}
+#mixerWindow .vst-rack-slot{min-height:30px;background:linear-gradient(180deg,#36313d,#211f27);border-color:#5a5060}
+#mixerWindow .channel-vst-actions{display:flex;flex-direction:column;gap:6px}
 #mixerWindow .channel-vst-actions>*{width:100%;min-width:0;box-sizing:border-box}
-#mixerWindow .channel-vst-item{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #37313b}
+#mixerWindow .channel-vst-item{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #37313b}
 #mixerWindow .channel-vst-item span{flex:1 0 100%;font-size:8px;color:#eee}
 #mixerWindow .mixer-footer{flex:0 0 auto;background:#1b1a20}
 #mixerWindow .empty-tracks{min-width:260px;align-self:center}
-@media(max-width:600px){
- #mixerWindow .track-list{min-height:330px;overflow-x:auto;overflow-y:hidden;align-items:stretch}
- #mixerWindow .mixer-channel{flex-basis:230px;width:230px;min-width:230px}
- #mixerWindow .mixer-channel-main{grid-template-columns:1fr 1fr}
- #mixerWindow .channel-fx-grid{grid-template-columns:1fr}
- #mixerWindow .master-strip{align-items:stretch;flex-direction:column;gap:8px}
-}
+@media(max-width:600px){#mixerWindow .track-list{min-height:390px;overflow-x:auto;overflow-y:hidden;align-items:stretch}#mixerWindow .mixer-channel{flex-basis:232px;width:232px;min-width:232px}#mixerWindow .mixer-channel-main{grid-template-columns:1fr 1fr}#mixerWindow .channel-fx-grid{grid-template-columns:1fr}#mixerWindow .master-strip{align-items:stretch;flex-direction:column;gap:8px}}
 </style>
 </body>
 </html>
