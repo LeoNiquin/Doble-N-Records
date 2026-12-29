@@ -1,25 +1,29 @@
 # Estudio de Grabaciones Doble N Records — Windows
 
-## Primera entrega del DAW para Windows 11
+## Estado de la aplicación de escritorio
 
-Esta aplicación empaqueta la interfaz y el motor de producción vocal web existente en una ventana de escritorio independiente mediante Electron. Incluye la interfaz del estudio, importación, reproducción y procesamiento que ya estén implementados en la web, sin exigir abrir un navegador.
+La aplicación Windows sigue usando Electron y el motor Web Audio de la interfaz para reproducir y procesar las pistas. La prueba C++ de audio nativo es independiente y todavía no sustituye al motor de audio del DAW.
 
-## Qué incluye esta etapa
+## Hito nativo VST3 en desarrollo
 
-- Aplicación Windows x64 con instalador y versión portable.
-- Ventana de escritorio dedicada, sin barra de direcciones del navegador.
-- Carga local de la interfaz del estudio y su AudioWorklet.
-- Contexto aislado: la interfaz no recibe acceso directo a Node.js.
+- Se incorpora el SDK oficial VST 3.8.1 y se compila un escáner nativo x64.
+- El escáner usa la API de hosting de Steinberg para abrir módulos VST3 y enumerar sus clases de efectos de audio.
+- La compilación de Windows valida que el SDK y la API de hosting se integren en el proyecto.
 
-## Lo que todavía no incluye
+## Lo que todavía falta antes de afirmar que Waves o Antares funcionan dentro del DAW
 
-Esta primera EXE de escritorio todavía utiliza el motor Web Audio del DAW actual. **No es aún un host VST3 nativo** y no puede cargar directamente Waves o Antares como plugins de escritorio. El host VST3 nativo será una fase posterior que requiere implementar escaneo, carga, interfaz y procesamiento real de plugins.
+- Conectar el escáner con la interfaz Electron.
+- Instanciar y mantener plugins cargados mediante un host VST3.
+- Configurar buses, parámetros y procesamiento de audio en bloques.
+- Integrar el motor nativo con el canal vocal sin duplicar el motor Web Audio.
+- Alojar las ventanas gráficas nativas de los plugins y probar compatibilidad con cada plugin.
 
-## Siguiente fase nativa
+**Importante:** esta fase todavía no carga ni procesa audio a través de Waves o Antares. No se debe presentar el escáner como un host VST3 terminado.
 
-1. Motor de audio nativo con selección de entrada/salida, frecuencia y buffer.
-2. Host VST3 x64 y escáner de compatibilidad.
-3. Canal vocal, cadena de efectos y guardado de sesiones.
-4. Instalador firmado y pruebas de compatibilidad en Windows 11.
+## Optimización de memoria
 
-Los plugins comerciales permanecen instalados en el PC del usuario; no se copian ni se distribuyen con la aplicación.
+Se mantiene el objetivo de no duplicar buffers de audio ni ejecutar dos motores de audio para la misma pista. La integración del host debe procesar bloques reutilizables y liberar las instancias al retirar un efecto.
+
+## Licencia
+
+El SDK VST 3.8.1 se distribuye bajo MIT. La distribución debe conservar el aviso de copyright y el texto de licencia de Steinberg.
