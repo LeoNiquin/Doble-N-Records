@@ -30,9 +30,10 @@ async function scanPlugins() {
     const { stdout } = await runFile(exe, [], { windowsHide: true, timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
     const rows = stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
     const plugins = rows.filter(row => row.type === "plugin");
+    const warnings = rows.filter(row => row.type === "scan-warning").map(row => row.message).filter(Boolean);
     approvedPlugins.clear();
     for (const plugin of plugins) approvedPlugins.add(plugin.path + "|" + plugin.classId);
-    return { ok: true, plugins, summary: rows.find(row => row.type === "scan-complete") || {} };
+    return { ok: true, plugins, warnings, summary: rows.find(row => row.type === "scan-complete") || {} };
   } catch (error) {
     return { ok: false, error: String(error.message || error).slice(0, 500) };
   }
