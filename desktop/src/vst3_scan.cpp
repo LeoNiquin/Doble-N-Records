@@ -1,5 +1,4 @@
 #include <public.sdk/source/vst/hosting/module.h>
-#include <pluginterfaces/vst/ivstcomponent.h>
 
 #include <iostream>
 #include <string>
@@ -23,7 +22,6 @@ std::string escapeJson(const std::string& value) {
 }
 
 int main() {
-    using namespace Steinberg;
     using VST3::Hosting::Module;
     std::cout << "{\"type\":\"scan-start\"}\n";
     std::size_t modulesSeen = 0;
@@ -38,7 +36,8 @@ int main() {
             continue;
         }
         for (const auto& info : module->getFactory().classInfos()) {
-            if (info.category() != kVstAudioEffectClass) continue;
+            // VST3 factory category string for audio effect classes.
+            if (info.category() != "Audio Module Class") continue;
             ++effectsFound;
             std::cout << "{\"type\":\"plugin\",\"path\":\"" << escapeJson(path)
                       << "\",\"name\":\"" << escapeJson(info.name())
