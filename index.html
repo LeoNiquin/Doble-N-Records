@@ -726,7 +726,7 @@ function applySpectralDenoise(input){
    for(let k=0;k<=half;k++){
     const left=rawGain[Math.max(0,k-1)],center=rawGain[k],right=rawGain[Math.min(half,k+1)];
     const target=(left+2*center+right)*.25;
-    const smoothing=target<previousGain[k]?.68:.24;
+    const smoothing=target < previousGain[k] ? 0.68 : 0.24;
     smoothGain[k]=previousGain[k]+(target-previousGain[k])*smoothing;
     previousGain[k]=smoothGain[k];
     re[k]*=smoothGain[k];im[k]*=smoothGain[k];
