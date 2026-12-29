@@ -2,44 +2,30 @@ const { app, BrowserWindow, shell, ipcMain } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const { execFile } = require("node:child_process");
-const { promisify } = require("node:util");\nconst { WebSocketServer } = require("ws");
+const { promisify } = require("node:util");
+const { WebSocketServer } = require("ws");
 const runFile = promisify(execFile);
+
+const allowedWebOrigin = "https://leoniquin.github.io";
+const approvedPlugins = new Set();
 
 function scannerPath() {
   return app.isPackaged
     ? path.join(process.resourcesPath, "native", "niq-vst3-scan.exe")
     : path.resolve(__dirname, "../build-native/Release/niq-vst3-scan.exe");
 }
-
-ipcMain.handle("niq-vst3:scan", async () => {
-  const exe = scannerPath();
-  if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el escáner VST3 de esta instalación." };
-  try {
-    const { stdout } = await runFile(exe, [], { windowsHide: true, timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
-    const rows = stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
-    return { ok: true, plugins: rows.filter(row => row.type === "plugin"), summary: rows.find(row => row.type === "scan-complete") || {} };
-  } catch (error) {
-    return { ok: false, error: String(error.message || error).slice(0, 500) };
-  }
-});
-
 function hostTestPath() {
   return app.isPackaged
     ? path.join(process.resourcesPath, "native", "niq-vst3-host-test.exe")
     : path.resolve(__dirname, "../build-native/Release/niq-vst3-host-test.exe");
 }
 
-ipcMain.handle("niq-vst3:test", (_event, request) => testPlugin(request));
-
-const allowedWebOrigin = "https://leoniquin.github.io";
-const approvedPlugins = new Set();
-
 async function scanPlugins() {
   const exe = scannerPath();
   if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el escáner VST3." };
   try {
     const { stdout } = await runFile(exe, [], { windowsHide: true, timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
-    const rows = stdout.split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+    const rows = stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
     const plugins = rows.filter(row => row.type === "plugin");
     approvedPlugins.clear();
     for (const plugin of plugins) approvedPlugins.add(plugin.path + "|" + plugin.classId);
@@ -62,13 +48,16 @@ async function testPlugin(request) {
     const { stdout, stderr } = await runFile(exe, [pluginPath, classId], {
       windowsHide: true, timeout: 30000, maxBuffer: 1024 * 1024
     });
-    const line = stdout.split(/\\r?\\n/).find(value => value.trim().startsWith("{"));
+    const line = stdout.split(/\r?\n/).find(value => value.trim().startsWith("{"));
     if (!line) return { ok: false, error: stderr.trim() || "El plugin no confirmó el procesamiento." };
     return JSON.parse(line);
   } catch (error) {
     return { ok: false, error: String(error.stderr || error.message || error).slice(0, 600) };
   }
 }
+
+ipcMain.handle("niq-vst3:scan", scanPlugins);
+ipcMain.handle("niq-vst3:test", (_event, request) => testPlugin(request));
 
 function startWebBridge() {
   const server = new WebSocketServer({
@@ -118,6 +107,7 @@ function createWindow() {
   });
 }
 app.whenReady().then(() => {
+  startWebBridge();
   createWindow();
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
