@@ -39,9 +39,14 @@ if(MSVC)
 endif()
 target_link_libraries(niq-studio-audio PRIVATE ole32 winmm)
 
-# Uses the official hosting API to inspect installed VST3 modules and classes.
-add_executable(niq-vst3-scan src/vst3_scan.cpp)
-target_link_libraries(niq-vst3-scan PRIVATE sdk_hosting)
+# The SDK's platform-specific module loader is not part of sdk_hosting on
+# Windows; compile it into this scanner so Module::create/getModulePaths link.
+add_executable(
+  niq-vst3-scan
+  src/vst3_scan.cpp
+  "\${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/hosting/module_win32.cpp"
+)
+target_link_libraries(niq-vst3-scan PRIVATE sdk_hosting ole32)
 if(MSVC)
   target_compile_options(niq-vst3-scan PRIVATE /W4 /permissive-)
 endif()
