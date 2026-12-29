@@ -64,40 +64,19 @@ int main(int argc, char** argv) {
         return 7;
     }
 
-    ProcessSetup setup {};
-    setup.processMode = kRealtime;
-    setup.symbolicSampleSize = kSample32;
-    setup.maxSamplesPerBlock = 128;
-    setup.sampleRate = 48000.0;
-    if (processor->setupProcessing(setup) != kResultOk) {
-        std::cerr << "El plugin rechazo setupProcessing.\n";
-        return 8;
-    }
-
     const int32 inputBuses = component->getBusCount(kAudio, kInput);
     const int32 outputBuses = component->getBusCount(kAudio, kOutput);
     if (inputBuses < 1 || outputBuses < 1) {
-        std::cerr << "El plugin no tiene buses de audio de entrada y salida.\n";
+        std::cerr << "El plugin no tiene buses de audio de entrada y salida.\\n";
         return 9;
     }
     component->activateBus(kAudio, kInput, 0, true);
     component->activateBus(kAudio, kOutput, 0, true);
-    if (component->setActive(true) != kResultOk) {
-        std::cerr << "No se pudo activar el componente VST3.\n";
-        return 10;
-    }
-    if (processor->setProcessing(true) != kResultOk) {
-        component->setActive(false);
-        std::cerr << "No se pudo iniciar el procesamiento VST3.\n";
-        return 11;
-    }
 
     HostProcessData data;
     if (!data.prepare(*component, 128, kSample32)) {
-        processor->setProcessing(false);
-        component->setActive(false);
-        std::cerr << "No se pudieron preparar los buffers de audio VST3.\n";
-        return 12;
+        std::cerr << "No se pudieron preparar los buffers de audio VST3.\\n";
+        return 10;
     }
     data.processMode = kRealtime;
     data.symbolicSampleSize = kSample32;
@@ -107,12 +86,37 @@ int main(int argc, char** argv) {
     data.inputEvents = nullptr;
     data.outputEvents = nullptr;
 
+    ProcessSetup setup {};
+    setup.processMode = kRealtime;
+    setup.symbolicSampleSize = kSample32;
+    setup.maxSamplesPerBlock = 128;
+    setup.sampleRate = 48000.0;
+    if (processor->setupProcessing(setup) != kResultOk) {
+        data.unprepare();
+        std::cerr << "El plugin rechazo setupProcessing.\\n";
+        return 11;
+    }
+    if (component->setActive(true) != kResultOk) {
+        data.unprepare();
+        std::cerr << "No se pudo activar el componente VST3.\\n";
+        return 12;
+    }
+    if (processor->setProcessing(true) != kResultOk) {
+        component->setActive(false);
+        data.unprepare();
+        std::cerr << "No se pudo iniciar el procesamiento VST3.\\n";
+        return 13;
+    }
+
     std::vector<std::vector<Sample32>> inputs;
     std::vector<std::vector<Sample32>> outputs;
     for (int32 b = 0; b < data.numInputs; ++b) {
         for (int32 c = 0; c < data.inputs[b].numChannels; ++c) {
             inputs.emplace_back(128, 0.0f);
-            data.inputs[b].channelBuffers32[c] = inputs.back().data();
+            auto& buffer = inputs.back();
+            for (std::size_t n = 0; n < buffer.size(); ++n)
+                buffer[n] = 0.08f * std::sin(2.0 * 3.141592653589793 * 440.0 * static_cast<double>(n) / 48000.0);
+            data.inputs[b].channelBuffers32[c] = buffer.data();
         }
     }
     for (int32 b = 0; b < data.numOutputs; ++b) {
