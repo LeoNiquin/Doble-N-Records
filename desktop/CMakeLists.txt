@@ -30,28 +30,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(vst3sdk)
 
-# The SDK's public.sdk gitlink is not materialized consistently by CMake's
-# FetchContent on Windows runners. Clone the exact pinned source explicitly.
-set(VST3_PUBLIC_SDK_DIR "${CMAKE_BINARY_DIR}/vst3-public-sdk")
+# Use the public SDK submodule already pinned by vst3sdk FetchContent.
+set(VST3_PUBLIC_SDK_DIR "${vst3sdk_SOURCE_DIR}/public.sdk")
 if(NOT EXISTS "${VST3_PUBLIC_SDK_DIR}/source/vst/hosting/module_win32.cpp")
-  execute_process(
-    COMMAND git clone https://github.com/steinbergmedia/vst3_public_sdk.git "${VST3_PUBLIC_SDK_DIR}"
-    RESULT_VARIABLE VST3_CLONE_RESULT
-    OUTPUT_QUIET
-    ERROR_VARIABLE VST3_CLONE_ERROR
-  )
-  if(NOT VST3_CLONE_RESULT EQUAL 0)
-    message(FATAL_ERROR "Could not clone Steinberg public VST3 SDK: ${VST3_CLONE_ERROR}")
-  endif()
-  execute_process(
-    COMMAND git -C "${VST3_PUBLIC_SDK_DIR}" checkout 586dc5e6c8012c3e4b01c79389375cbe96bdb1da
-    RESULT_VARIABLE VST3_CHECKOUT_RESULT
-    OUTPUT_QUIET
-    ERROR_VARIABLE VST3_CHECKOUT_ERROR
-  )
-  if(NOT VST3_CHECKOUT_RESULT EQUAL 0)
-    message(FATAL_ERROR "Could not pin Steinberg public VST3 SDK: ${VST3_CHECKOUT_ERROR}")
-  endif()
+  message(FATAL_ERROR "The pinned VST3 SDK Windows module loader is missing.")
 endif()
 
 add_executable(niq-studio-audio src/main.cpp)
