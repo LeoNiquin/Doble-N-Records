@@ -39,6 +39,10 @@
       {
         "from": "build-native/Release/niq-vst3-host-test.exe",
         "to": "native/niq-vst3-host-test.exe"
+      },
+      {
+        "from": "../vst-bridge.js",
+        "to": "web/vst-bridge.js"
       }
     ],
     "win": {
