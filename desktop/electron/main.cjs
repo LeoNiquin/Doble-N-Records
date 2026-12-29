@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, ipcMain } = require("electron");
+const { app, BrowserWindow, shell, ipcMain, dialog } = require("electron");
 const path = require("node:path");
 const os = require("node:os");
 const fs = require("node:fs");
@@ -23,11 +23,12 @@ function hostTestPath() {
     : path.resolve(__dirname, "../build-native/Release/niq-vst3-host-test.exe");
 }
 
-async function scanPlugins() {
+async function scanPlugins(folderPath = "") {
   const exe = scannerPath();
   if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el escáner VST3." };
   try {
-    const { stdout } = await runFile(exe, [], { windowsHide: true, timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
+    const args = typeof folderPath === "string" && folderPath.trim() ? [folderPath] : [];
+    const { stdout } = await runFile(exe, args, { windowsHide: true, timeout: 180000, maxBuffer: 16 * 1024 * 1024 });
     const rows = stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
     const plugins = rows.filter(row => row.type === "plugin");
     const warnings = rows.filter(row => row.type === "scan-warning").map(row => row.message).filter(Boolean);
@@ -60,7 +61,11 @@ async function testPlugin(request) {
   }
 }
 
-ipcMain.handle("niq-vst3:scan", scanPlugins);
+ipcMain.handle("niq-vst3:scan", (_event, folderPath) => scanPlugins(folderPath));
+ipcMain.handle("niq-vst3:choose-folder", async () => {
+  const result = await dialog.showOpenDialog({ properties: ["openDirectory"], title: "Elige la carpeta donde están tus plugins VST3" });
+  return result.canceled || !result.filePaths?.[0] ? { ok: false, canceled: true } : { ok: true, path: result.filePaths[0] };
+});
 ipcMain.handle("niq-vst3:process", (_event, request) => processPlugin(request));
 ipcMain.handle("niq-vst3:test", (_event, request) => testPlugin(request));
 
@@ -102,7 +107,11 @@ function startWebBridge() {
       try { message = JSON.parse(raw.toString()); } catch (_) { return; }
       const id = typeof message.id === "string" ? message.id : "";
       let result;
-      if (message.action === "scan") result = await scanPlugins();
+      if (message.action === "scan") result = await scanPlugins(message.folderPath || "");
+      else if (message.action === "choose-folder") {
+        const picked = await dialog.showOpenDialog({ properties: ["openDirectory"], title: "Elige la carpeta donde están tus plugins VST3" });
+        result = picked.canceled || !picked.filePaths?.[0] ? { ok: false, canceled: true } : { ok: true, path: picked.filePaths[0] };
+      }
       else if (message.action === "test") result = await testPlugin(message.plugin);
       else if (message.action === "process") result = await processPlugin({plugin:message.plugin,audio:Buffer.from(String(message.audio||""),"base64")});
       else result = { ok: false, error: "Acción no reconocida." };
