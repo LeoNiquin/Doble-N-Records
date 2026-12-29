@@ -31,6 +31,10 @@
       {
         "from": "../niq-vocal-tune-worklet.js",
         "to": "web/niq-vocal-tune-worklet.js"
+      },
+      {
+        "from": "build-native/Release/niq-vst3-scan.exe",
+        "to": "native/niq-vst3-scan.exe"
       }
     ],
     "win": {
