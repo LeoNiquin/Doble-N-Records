@@ -510,7 +510,7 @@ async function ensureNiqTuneWorklet(ctx){
  if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')throw new Error('Este navegador no admite AudioWorklet.');
  if(niqTuneModuleContext!==ctx){
   niqTuneModuleContext=ctx;
-  niqTuneModulePromise=ctx.audioWorklet.addModule('niq-vocal-tune-worklet.js?v=1').catch(error=>{niqTuneModuleContext=null;niqTuneModulePromise=null;throw error});
+  niqTuneModulePromise=ctx.audioWorklet.addModule('niq-vocal-tune-worklet.js?v=2').catch(error=>{niqTuneModuleContext=null;niqTuneModulePromise=null;throw error});
  }
  await niqTuneModulePromise;
  niqTuneAvailable=true;
