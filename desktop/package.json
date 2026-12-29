@@ -1,0 +1,54 @@
+{
+  "name": "niq-studio-desktop",
+  "version": "0.2.0",
+  "description": "Estudio de Grabaciones Doble N Records - Windows",
+  "main": "electron/main.cjs",
+  "author": "LeoNiquin Producciones",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.leoniquinproducciones.doblenrecords",
+    "productName": "Estudio de Grabaciones Doble N Records",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../index.html",
+        "to": "web/index.html"
+      },
+      {
+        "from": "../niq-vocal-tune-worklet.js",
+        "to": "web/niq-vocal-tune-worklet.js"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Doble N Records"
+    }
+  }
+}
