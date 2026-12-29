@@ -39,7 +39,7 @@ jobs:
           name: NIQ Studio - EXE de prueba
           body: |
             Compilación de prueba para Windows x64.
-            Esta versión es un prototipo de audio nativo; todavía no es el DAW completo ni incluye alojamiento de plugins VST3.
+            Incluye monitoreo de micrófono mono/estéreo y medidor de señal. Es un prototipo de audio nativo; todavía no es el DAW completo ni incluye alojamiento de plugins VST3.
           files: desktop/build/Release/niq-studio-audio.exe
           overwrite_files: true
           prerelease: true
