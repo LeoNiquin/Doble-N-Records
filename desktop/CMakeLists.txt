@@ -47,6 +47,7 @@ target_link_libraries(niq-studio-audio PRIVATE ole32 winmm)
 add_executable(
   niq-vst3-host-test
   src/vst3_host_test.cpp
+  "${VST3_PUBLIC_SDK_DIR}/source/vst/hosting/plugprovider.cpp"
   "${VST3_PUBLIC_SDK_DIR}/source/vst/hosting/module_win32.cpp"
 )
 target_link_libraries(niq-vst3-host-test PRIVATE sdk_hosting ole32)
