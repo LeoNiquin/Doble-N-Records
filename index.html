@@ -429,7 +429,7 @@ function renderTracks(){
  if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
  tracks.forEach(t=>{
   t.vocalPreset??='manual';t.eqLow??=0;t.eqMid??=0;t.eqHigh??=0;t.deEsser??=0;t.saturation??=0;t.gateThreshold??=-42;t.gateReduction??=-35;t.reverbSend??=.22;t.delaySend??=.12;t.fxReverb??=false;t.fxDelay??=false;
-  const row=document.createElement('div');row.className='mixer-channel'+(t.muted?' muted':'');
+  const row=document.createElement('div');row.className='mixer-channel'+(t.muted?' muted':'');row.dataset.trackId=t.id;
   const head=document.createElement('div');head.className='mixer-channel-head';
   const identity=document.createElement('div');identity.className='mixer-channel-identity';
   const nm=document.createElement('strong');nm.className='track-name';nm.textContent=t.name;
@@ -570,7 +570,7 @@ async function ensureNiqTuneWorklet(ctx){
 }
 function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
  const master=ctx.createGain();master.gain.value=Number(document.getElementById('masterVolume').value)/100;
- const masterComp=ctx.createDynamicsCompressor();masterComp.threshold.value=-3;masterComp.knee.value=5;masterComp.ratio.value=1;masterComp.attack.value=.01;masterComp.release.value=.18;master.connect(masterComp).connect(destination);
+ const masterComp=ctx.createDynamicsCompressor();masterComp.threshold.value=-1.5;masterComp.knee.value=0;masterComp.ratio.value=20;masterComp.attack.value=.003;masterComp.release.value=.12;master.connect(masterComp).connect(destination);
  const sources=[];liveTrackNodes.clear();
  tracks.forEach(t=>{
   if(t.muted||(soloTrackId&&t.id!==soloTrackId))return;
@@ -592,8 +592,8 @@ function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
    if(tuneNode)src.connect(tuneNode).connect(gain);else src.connect(gain);
    gain.connect(rumble).connect(low).connect(mid).connect(high);
    const inserts=connectChannelInserts(ctx,t,high,comp,pan,gate,c,scheduleAt,c.sourceStart+skipped,remaining);
-   const meter=ctx.createAnalyser();meter.fftSize=256;meter.smoothingTimeConstant=.78;pan.connect(meter).connect(master);
-   liveTrackNodes.get(t.id).push({tuneNode,gain,pan,rumble,low,mid,high,comp,meter,...inserts});
+   const meter=ctx.createAnalyser();meter.fftSize=256;meter.smoothingTimeConstant=.78;const meterData=new Uint8Array(meter.fftSize);pan.connect(meter).connect(master);
+   liveTrackNodes.get(t.id).push({tuneNode,gain,pan,rumble,low,mid,high,comp,meter,meterData,...inserts});
    applyClipEnvelope(gain.gain,t,c,skipped,remaining,scheduleAt);src.start(scheduleAt,c.sourceStart+skipped,remaining);sources.push(src);
   });
  });
@@ -603,8 +603,8 @@ function stopMix(){activeSources.forEach(s=>{try{s.stop()}catch(e){}});activeSou
 function restartMixPlayback(){if(!isPlaying)return;const at=Math.max(0,playheadSeconds);stopMix();playheadSeconds=at;playMix()}
 function updateMixerMeters(){
  document.querySelectorAll('.mixer-channel').forEach(row=>{
-  const trackName=row.querySelector('.track-name')?.textContent,track=tracks.find(t=>t.name===trackName),nodes=track?liveTrackNodes.get(track.id)||[]:[];let peak=0;
-  nodes.forEach(n=>{if(!n.meter)return;const data=new Uint8Array(n.meter.fftSize);n.meter.getByteTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}peak=Math.max(peak,Math.sqrt(sum/data.length))});
+  const nodes=liveTrackNodes.get(row.dataset.trackId)||[];let peak=0;
+  nodes.forEach(n=>{if(!n.meter||!n.meterData)return;const data=n.meterData;n.meter.getByteTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}peak=Math.max(peak,Math.sqrt(sum/data.length))});
   const level=Math.max(0,Math.min(100,peak*220));const bars=row.querySelectorAll('.channel-meter i');if(bars[0])bars[0].style.height=level+'%';if(bars[1])bars[1].style.height=Math.max(0,level*.94)+'%';
   const db=peak>0?Math.max(-60,20*Math.log10(peak)):-Infinity,out=row.querySelector('.channel-meter-wrap small');if(out)out.textContent=Number.isFinite(db)?db.toFixed(1)+' dB':'−∞ dB';
  });
