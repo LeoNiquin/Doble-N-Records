@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configure native dependencies and build VST3 scanner
+        shell: pwsh
+        run: |
+          cmake -S . -B build-native -A x64 -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-native --config Release --target niq-vst3-scan niq-vst3-host-test niq-vst3-process
+
       - name: Install desktop dependencies
         run: npm install
 
@@ -41,4 +47,4 @@ jobs:
             desktop/dist/*.exe
             desktop/dist/*.blockmap
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
