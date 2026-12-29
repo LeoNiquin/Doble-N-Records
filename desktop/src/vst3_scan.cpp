@@ -31,6 +31,10 @@ std::string escapeJson(const std::string& value) {
 void addBundlesUnder(const fs::path& root, std::set<std::string>& paths) {
     std::error_code ec;
     if (!fs::exists(root, ec) || !fs::is_directory(root, ec)) return;
+    std::string rootExt = root.extension().string();
+    std::transform(rootExt.begin(), rootExt.end(), rootExt.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    if (rootExt == ".vst3") { paths.insert(root.string()); return; }
     fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec), end;
     for (; it != end; it.increment(ec)) {
         if (ec) { ec.clear(); continue; }
