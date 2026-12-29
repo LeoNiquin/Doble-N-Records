@@ -60,7 +60,7 @@ int choose_device(const char* label, const ma_device_info* devices, ma_uint32 co
     std::cout << "\nDispositivos de " << label << ":\n";
     for (ma_uint32 i = 0; i < count; ++i) {
         std::cout << "  [" << i << "] " << devices[i].name
-                  << " (" << devices[i].maxChannels << " canales max.)\n";
+                  << "\n";
     }
     std::cout << "Elige el numero de " << label << ": ";
     int choice = -1;
@@ -103,8 +103,8 @@ int main() {
     }
 
     AudioState state;
-    state.captureChannels = std::max<ma_uint32>(1, std::min<ma_uint32>(2, capture_devices[input_index].maxChannels));
-    state.playbackChannels = std::max<ma_uint32>(1, std::min<ma_uint32>(2, playback_devices[output_index].maxChannels));
+    state.captureChannels = 1;
+    state.playbackChannels = 2;
 
     ma_device_config config = ma_device_config_init(ma_device_type_duplex);
     config.capture.pDeviceID = &capture_devices[input_index].id;
