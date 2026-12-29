@@ -92,6 +92,7 @@ function startWebBridge() {
   const server = new WebSocketServer({
     host: "127.0.0.1",
     port: 17343,
+    maxPayload: 48 * 1024 * 1024,
     verifyClient: ({ origin }) => origin === allowedWebOrigin
   });
   server.on("connection", socket => {
@@ -126,10 +127,7 @@ function createWindow() {
   win.loadFile(app.isPackaged ? packagedPage : devPage);
   win.webContents.on("dom-ready", () => {
     win.webContents.executeJavaScript("document.documentElement.classList.add('niq-desktop-app')").catch(() => {});
-    try {
-      const panel = fs.readFileSync(path.join(__dirname, "vst-panel.js"), "utf8");
-      win.webContents.executeJavaScript(panel).catch(() => {});
-    } catch (_) {}
+
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https:")) shell.openExternal(url);
