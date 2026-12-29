@@ -1,5 +1,6 @@
 const { app, BrowserWindow, shell, ipcMain } = require("electron");
 const path = require("node:path");
+const os = require("node:os");
 const fs = require("node:fs");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
@@ -8,6 +9,8 @@ const runFile = promisify(execFile);
 
 const allowedWebOrigin = "https://leoniquin.github.io";
 const approvedPlugins = new Set();
+
+function processPath() { return app.isPackaged ? path.join(process.resourcesPath, "native", "niq-vst3-process.exe") : path.resolve(__dirname, "../build-native/Release/niq-vst3-process.exe"); }
 
 function scannerPath() {
   return app.isPackaged
@@ -57,7 +60,33 @@ async function testPlugin(request) {
 }
 
 ipcMain.handle("niq-vst3:scan", scanPlugins);
+ipcMain.handle("niq-vst3:process", (_event, request) => processPlugin(request));
 ipcMain.handle("niq-vst3:test", (_event, request) => testPlugin(request));
+
+
+async function processPlugin(request) {
+  const pluginPath = typeof request?.plugin?.path === "string" ? request.plugin.path : "";
+  const classId = typeof request?.plugin?.classId === "string" ? request.plugin.classId : "";
+  const raw = request?.audio;
+  const audio = Buffer.isBuffer(raw) ? raw : raw instanceof ArrayBuffer ? Buffer.from(raw) : ArrayBuffer.isView(raw) ? Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength) : null;
+  if (!pluginPath.toLowerCase().endsWith(".vst3") || !classId || !approvedPlugins.has(pluginPath + "|" + classId))
+    return { ok:false, error:"Plugin no autorizado: vuelve a escanear los VST3." };
+  if (!audio || audio.length < 44 || audio.length > 32 * 1024 * 1024)
+    return { ok:false, error:"Audio WAV inválido o superior a 32 MB." };
+  const exe=processPath();
+  if(!fs.existsSync(exe)) return {ok:false,error:"No se encontró el motor de procesamiento VST3."};
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"niq-vst3-"));
+  const input=path.join(dir,"input.wav"), output=path.join(dir,"output.wav");
+  try {
+    fs.writeFileSync(input,audio);
+    const {stdout,stderr}=await runFile(exe,[pluginPath,classId,input,output],{windowsHide:true,timeout:180000,maxBuffer:1024*1024});
+    if(!fs.existsSync(output)) return {ok:false,error:stderr.trim()||"El motor no generó audio procesado."};
+    const processed=fs.readFileSync(output);
+    return {ok:true,info:stdout.trim(),audio:processed.toString("base64")};
+  } catch(error) {
+    return {ok:false,error:String(error.stderr||error.message||error).slice(0,800)};
+  } finally { try{fs.rmSync(dir,{recursive:true,force:true});}catch(_){} }
+}
 
 function startWebBridge() {
   const server = new WebSocketServer({
@@ -73,6 +102,7 @@ function startWebBridge() {
       let result;
       if (message.action === "scan") result = await scanPlugins();
       else if (message.action === "test") result = await testPlugin(message.plugin);
+      else if (message.action === "process") result = await processPlugin({plugin:message.plugin,audio:Buffer.from(String(message.audio||""),"base64")});
       else result = { ok: false, error: "Acción no reconocida." };
       if (socket.readyState === 1) socket.send(JSON.stringify({ id, ...result }));
     });
