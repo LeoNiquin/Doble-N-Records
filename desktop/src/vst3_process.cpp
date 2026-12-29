@@ -73,16 +73,17 @@ int main(int argc,char** argv){
  if(outInfo.channelCount<1||outInfo.channelCount>2){std::cerr<<"El plugin requiere una salida mono/stereo compatible.";return 8;}
  HostProcessData data; const int32 block=512;
  if(!data.prepare(*component,block,kSample32)){std::cerr<<"No se pudieron preparar buffers.";return 9;}
+ if(data.numInputs<1||data.numOutputs<1||data.inputs[0].numChannels!=wav.channels||data.outputs[0].numChannels!=outInfo.channelCount){data.unprepare();std::cerr<<"Configuracion de canales no compatible.";return 9;}
  ProcessSetup setup{};setup.processMode=kOffline;setup.symbolicSampleSize=kSample32;setup.maxSamplesPerBlock=block;setup.sampleRate=wav.rate;
  if(processor->setupProcessing(setup)!=kResultOk||component->setActive(true)!=kResultOk||processor->setProcessing(true)!=kResultOk){data.unprepare();std::cerr<<"El plugin rechazo la configuracion de proceso.";return 10;}
  const int outChannels=outInfo.channelCount; Wav result;result.rate=wav.rate;result.channels=outChannels;result.bits=16;
  const size_t frames=wav.samples.size()/wav.channels; result.samples.resize(frames*outChannels);
  for(size_t pos=0;pos<frames;pos+=block){
-  int32 n=(int32)std::min<size_t>(block,frames-pos); data.numSamples=n;
+  int32 n=(int32)std::min<size_t>(block,frames-pos); data.numSamples=n; data.processMode=kOffline; data.symbolicSampleSize=kSample32; data.inputParameterChanges=nullptr; data.outputParameterChanges=nullptr; data.inputEvents=nullptr; data.outputEvents=nullptr;
   for(int c=0;c<wav.channels && c<data.inputs[0].numChannels;c++) for(int32 i=0;i<n;i++) data.inputs[0].channelBuffers32[c][i]=wav.samples[(pos+i)*wav.channels+c];
   for(int c=0;c<data.outputs[0].numChannels;c++) std::fill(data.outputs[0].channelBuffers32[c],data.outputs[0].channelBuffers32[c]+n,0.0f);
   if(processor->process(data)!=kResultOk){processor->setProcessing(false);component->setActive(false);data.unprepare();std::cerr<<"El VST3 fallo al procesar audio.";return 11;}
-  for(int c=0;c<outChannels;c++) for(int32 i=0;i<n;i++) result.samples[(pos+i)*outChannels+c]=data.outputs[0].channelBuffers32[std::min(c,(int)data.outputs[0].numChannels-1)][i];
+  for(int c=0;c<outChannels;c++) for(int32 i=0;i<n;i++) result.samples[(pos+i)*outChannels+c]=data.outputs[0].channelBuffers32[c][i];
  }
  processor->setProcessing(false);component->setActive(false);data.unprepare();
  if(!writeWav(argv[4],result)){std::cerr<<"No se pudo escribir WAV de salida.";return 12;}
