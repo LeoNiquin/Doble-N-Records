@@ -301,6 +301,10 @@ body{background:#101014}
         <button class="studio-tool" id="mixerClose" type="button" aria-label="Cerrar mixer">×</button>
       </div>
     </div>
+    <div class="memory-optimizer" id="memoryOptimizer" style="margin:12px 0;padding:12px 14px;border:1px solid #3d594e;border-radius:12px;background:linear-gradient(110deg,#101d1a,#11131b);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="min-width:210px;flex:1"><strong style="display:block;color:#9de0b8;font-size:11px;letter-spacing:.09em">NIQ MEMORY GUARD · OPTIMIZADOR</strong><span id="memoryUsage" style="display:block;color:#f2f0e9;font-size:13px;margin-top:5px">Calculando memoria de las pistas…</span><small id="memoryAdvice" style="display:block;color:#a8b4ad;font-size:10px;margin-top:4px">Supervisa la RAM estimada y limpia cadenas de audio detenidas.</small></div>
+      <button class="studio-tool" id="optimizeMemory" type="button" style="border-color:#56836b;color:#b8efca;font-weight:800">⚡ OPTIMIZAR MEMORIA</button>
+    </div>
     <div class="master-strip">
       <div class="master-heading"><strong>MASTER · SALIDA GENERAL</strong><output id="masterVolumeVal">90%</output></div>
       <input id="masterVolume" type="range" min="0" max="120" value="90" aria-label="Volumen maestro">
@@ -425,6 +429,7 @@ function processTrackAutoTune(t){
  editorStatus.textContent=amount<=0?'Afinación en tiempo real desactivada en '+t.name+'.':'Afinación en tiempo real · '+amount+'% · '+(t.tuneScale==='chromatic'?'cromática':t.tuneScale==='minor'?'menor':'mayor')+'.';
 }
 function renderTracks(){
+ updateMemoryOptimizer();
  trackList.innerHTML='';
  if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
  tracks.forEach(t=>{
@@ -603,7 +608,12 @@ function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
  });
  return sources;
 }
-function stopMix(){activeSources.forEach(s=>{try{s.stop()}catch(e){}});activeSources=[];isPlaying=false;cancelAnimationFrame(rafId);playBtn.disabled=!tracks.length;stopBtnMix.disabled=true;mixTime.textContent='00:00'}
+function releaseLiveAudioGraph(){liveTrackNodes.forEach(groups=>groups.forEach(group=>Object.values(group).forEach(node=>{try{node?.disconnect?.()}catch(e){}})));liveTrackNodes.clear()}
+function stopMix(){activeSources.forEach(s=>{try{s.stop()}catch(e){}});activeSources=[];releaseLiveAudioGraph();isPlaying=false;cancelAnimationFrame(rafId);playBtn.disabled=!tracks.length;stopBtnMix.disabled=true;mixTime.textContent='00:00'}
+function estimateTrackMemory(){const seen=new Set();let bytes=0;for(const t of tracks){for(const b of [t.buffer,t.originalBuffer,t.vstSourceBuffer]){if(!b||seen.has(b))continue;seen.add(b);bytes+=b.length*b.numberOfChannels*4}}return bytes}
+function formatMemory(bytes){const mb=bytes/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(0)+' MB'}
+function updateMemoryOptimizer(){const usage=document.getElementById('memoryUsage'),advice=document.getElementById('memoryAdvice');if(!usage||!advice)return;const bytes=estimateTrackMemory(),heap=performance.memory?.usedJSHeapSize;usage.textContent='Audio de pistas: '+formatMemory(bytes)+(heap?' · Memoria JS: '+formatMemory(heap):'');const device=navigator.deviceMemory;advice.textContent=tracks.length+' pista(s) · '+(device?'Dispositivo informa '+device+' GB de RAM. ':'')+'Estimación PCM; no incluye interfaz, plugins ni cachés.'}
+document.getElementById('optimizeMemory')?.addEventListener('click',()=>{stopMix();releaseLiveAudioGraph();updateMemoryOptimizer();const advice=document.getElementById('memoryAdvice');if(advice)advice.textContent='Cadenas y nodos de reproducción detenidos liberados. Las pistas cargadas se conservan para no perder tu sesión.';editorStatus.textContent='Optimizador ejecutado: se liberaron recursos de reproducción detenidos; tus pistas y ajustes siguen intactos.'});
 function restartMixPlayback(){if(!isPlaying)return;const at=Math.max(0,playheadSeconds);stopMix();playheadSeconds=at;playMix()}
 function updateMixerMeters(){
  document.querySelectorAll('.mixer-channel').forEach(row=>{
