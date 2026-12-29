@@ -1,8 +1,8 @@
-cmake_minimum_required(VERSION 3.21)
-project(NiqStudioDesktop VERSION 0.1.0 LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.25)
+project(NiqStudioDesktop VERSION 0.3.0 LANGUAGES C CXX)
 
 if(NOT WIN32)
-  message(FATAL_ERROR "NIQ STUDIO AI desktop MVP currently targets Windows 11.")
+  message(FATAL_ERROR "NIQ STUDIO AI desktop currently targets Windows 11.")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -16,15 +16,32 @@ FetchContent_Declare(
   GIT_TAG 0.11.22
   GIT_SHALLOW TRUE
 )
-FetchContent_GetProperties(miniaudio)
-if(NOT miniaudio_POPULATED)
-  FetchContent_Populate(miniaudio)
-endif()
+FetchContent_MakeAvailable(miniaudio)
+
+# VST 3.8.1 SDK. Disable optional UI and example targets to keep this build lean.
+set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  vst3sdk
+  GIT_REPOSITORY https://github.com/steinbergmedia/vst3sdk.git
+  GIT_TAG v3.8.1_build_84
+  GIT_SHALLOW FALSE
+  GIT_SUBMODULES_RECURSE TRUE
+)
+FetchContent_MakeAvailable(vst3sdk)
 
 add_executable(niq-studio-audio src/main.cpp)
-target_include_directories(niq-studio-audio PRIVATE "${miniaudio_SOURCE_DIR}")
+target_include_directories(niq-studio-audio PRIVATE "\${miniaudio_SOURCE_DIR}")
 target_compile_definitions(niq-studio-audio PRIVATE _CRT_SECURE_NO_WARNINGS)
 if(MSVC)
   target_compile_options(niq-studio-audio PRIVATE /W4 /permissive-)
 endif()
 target_link_libraries(niq-studio-audio PRIVATE ole32 winmm)
+
+# Uses the official hosting API to inspect installed VST3 modules and classes.
+add_executable(niq-vst3-scan src/vst3_scan.cpp)
+target_link_libraries(niq-vst3-scan PRIVATE sdk_hosting)
+if(MSVC)
+  target_compile_options(niq-vst3-scan PRIVATE /W4 /permissive-)
+endif()
