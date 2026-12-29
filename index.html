@@ -542,6 +542,13 @@ function restartMixPlayback(){if(!isPlaying)return;const at=Math.max(0,playheadS
 function updateClock(){if(!isPlaying)return;playheadSeconds=Math.max(0,getContext().currentTime-mixStart);mixTime.textContent=fmt(playheadSeconds);drawArrangementPlayhead();rafId=requestAnimationFrame(updateClock)}
 async function playMix(){if(!tracks.length)return;const ctx=getContext();await ctx.resume();try{await ensureNiqTuneWorklet(ctx)}catch(err){niqTuneAvailable=false;editorStatus.textContent='Afinador en tiempo real no disponible: '+err.message+' · reproducción sin corrección.'}if(playheadSeconds>=arrangementLength()-0.1){playheadSeconds=0;drawArrangementPlayhead()}stopMix();mixStart=ctx.currentTime-playheadSeconds;activeSources=createMixGraph(ctx,ctx.destination,ctx.currentTime,playheadSeconds);if(!activeSources.length){playheadSeconds=0;mixTime.textContent='00:00';editorStatus.textContent='No hay clips reproducibles en este punto. La reproducción volvió al inicio.';return}isPlaying=true;playBtn.disabled=true;stopBtnMix.disabled=false;updateClock();setTimeout(()=>{if(isPlaying)stopMix()},Math.max(0,arrangementLength()-playheadSeconds)*1000+3500)}
 playBtn.addEventListener('click',playMix);stopBtnMix.addEventListener('click',stopMix);
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ const target=e.target,tag=target&&target.tagName;
+ if(target&&((target.isContentEditable)||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(tag)))return;
+ e.preventDefault();
+ if(isPlaying)stopMix();else playMix();
+});
 async function exportRenderedMix(){
  if(!tracks.length)return;
  exportBtn.disabled=true;editorStatus.textContent='Renderizando mezcla vocal limpia, sin reverb ni delay…';
