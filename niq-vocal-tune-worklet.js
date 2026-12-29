@@ -39,15 +39,15 @@ function niqNearestScaleNote(midi, root, scaleIndex) {
    grain so the signal remains continuous while the read speed changes. */
 class NiqGrainVoice {
   constructor() {
-    this.size = 256;
-    this.mask = 4095;
-    this.ring = new Float32Array(4096);
+    this.size = 2048;
+    this.mask = 8191;
+    this.ring = new Float32Array(8192);
     this.write = 0;
     this.phaseA = 0;
     this.phaseB = 0.5;
   }
   read(delay) {
-    let position = (this.write - delay + 4096) % 4096;
+    let position = (this.write - delay + 8192) % 8192;
     const index = Math.floor(position) & this.mask;
     const next = (index + 1) & this.mask;
     const fraction = position - Math.floor(position);
@@ -71,14 +71,15 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
     this.channels = [new NiqGrainVoice(), new NiqGrainVoice()];
-    this.frame = new Float32Array(512);
+    this.frame = new Float32Array(2048);
     this.frameWrite = 0;
     this.frameReady = false;
     this.samplesSinceAnalysis = 0;
     this.previousInput = 0;
     this.decimation = 0;
     this.energy = 1e-7;
-    this.difference = new Float32Array(321);
+    this.difference = new Float32Array(401);
+    this.lastMidi = -1;
     this.heldRatio = 1;
     this.currentRatio = 1;
     this.amount = 0;
@@ -102,7 +103,7 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     const frame = this.frame;
     const size = frame.length;
     const minLag = Math.max(12, Math.floor(sampleRate / 2 / 1000));
-    const maxLag = Math.min(320, Math.floor(sampleRate / 2 / 75), size - 2);
+    const maxLag = Math.min(400, Math.floor(sampleRate / 2 / 65), size - 2);
     let totalEnergy = 0;
     for (let i = 0; i < size; i++) totalEnergy += frame[i] * frame[i];
     if (totalEnergy / size < 0.000004) {
@@ -134,14 +135,14 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
 
     let selected = -1;
     for (let lag = minLag; lag < maxLag; lag++) {
-      if (this.difference[lag] < 0.16) {
+      if (this.difference[lag] < 0.14) {
         while (lag + 1 <= maxLag && this.difference[lag + 1] < this.difference[lag]) lag++;
         selected = lag;
         break;
       }
     }
-    if (selected < 0) selected = bestLag;
-    if (selected < minLag || selected >= maxLag || this.difference[selected] > 0.34) {
+    if (selected < 0 && bestLag >= minLag && this.difference[bestLag] < 0.22) selected = bestLag;
+    if (selected < minLag || selected >= maxLag || this.difference[selected] > 0.22) {
       this.heldRatio = 1;
       return;
     }
@@ -159,14 +160,33 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
       return;
     }
 
-    const midi = niqHzToMidi(hz);
-    const target = niqNearestScaleNote(midi, this.keyIdx, this.scaleIdx);
+    let midi = niqHzToMidi(hz);
+    // Reject octave/harmonic jumps when a nearly-as-good periodicity exists near the previous note.
+    if (this.lastMidi >= 0 && Math.abs(midi - this.lastMidi) > 7) {
+      let alternate = -1, alternateScore = Infinity;
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        const candidateHz = (sampleRate / 2) / lag;
+        const candidateMidi = niqHzToMidi(candidateHz);
+        if (Math.abs(candidateMidi - this.lastMidi) > 7) continue;
+        if (this.difference[lag] < alternateScore) { alternateScore = this.difference[lag]; alternate = lag; }
+      }
+      if (alternate >= minLag && alternateScore <= this.difference[selected] + 0.055) {
+        midi = niqHzToMidi((sampleRate / 2) / alternate);
+      }
+    }
+    this.lastMidi += (midi - this.lastMidi) * 0.22;
+    if (this.lastMidi < 0) this.lastMidi = midi;
+    const stableMidi = this.lastMidi;
+    const target = niqNearestScaleNote(stableMidi, this.keyIdx, this.scaleIdx);
     const naturalness = 1 - this.humanize / 100 * 0.72;
     const strength = this.amount / 100 * naturalness;
-    const correction = (target - midi) * strength;
-    this.heldRatio = Math.max(0.5, Math.min(2, Math.pow(2, correction / 12)));
-    this.detectedNote = Math.round(midi);
-    this.correctedNote = Math.round(midi + correction);
+    let correction = (target - stableMidi) * strength;
+    if (Math.abs(target - stableMidi) < 0.12) correction = 0;
+    // Large jumps usually indicate an unvoiced consonant or a pitch-tracking error.
+    if (Math.abs(target - stableMidi) > 5) correction = 0;
+    this.heldRatio = Math.max(0.84, Math.min(1.19, Math.pow(2, correction / 12)));
+    this.detectedNote = Math.round(stableMidi);
+    this.correctedNote = Math.round(stableMidi + correction);
   }
 
   process(inputs, outputs) {
@@ -186,8 +206,8 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
         this.frame[this.frameWrite++] = mono;
         if (this.frameWrite >= this.frame.length) {
           this.frameReady = true;
-          this.frame.copyWithin(0, 64);
-          this.frameWrite = this.frame.length - 64;
+          this.frame.copyWithin(0, 256);
+          this.frameWrite = this.frame.length - 256;
         }
         this.samplesSinceAnalysis += 2;
         if (this.samplesSinceAnalysis >= 256) {
