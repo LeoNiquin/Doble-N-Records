@@ -995,5 +995,47 @@ document.getElementById('vocalGoMixer').addEventListener('click',()=>document.ge
 })();
 </script>
 <script src="./vst-bridge.js"></script>
+
+<style id="niq-fl-mixer">
+/* FL-style vertical channel-strip mixer */
+#mixerWindow{display:flex;flex-direction:column;min-width:0;max-width:100%;background:#121217;border:1px solid #4b4650;box-shadow:0 22px 70px #000b}
+#mixerWindow .mixer-window-bar{flex:0 0 auto;background:linear-gradient(180deg,#29262d,#1a191f);border-bottom:1px solid #514a55}
+#mixerWindow .master-strip{display:flex;align-items:center;gap:20px;margin:10px 12px!important;padding:9px 13px!important;background:linear-gradient(180deg,#25242b,#19191f)!important;border:1px solid #55505b!important}
+#mixerWindow .master-heading{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#mixerWindow #masterVolume{flex:1;min-width:100px;accent-color:#e0b45f}
+#mixerWindow .track-list{display:flex;align-items:stretch;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 12px 15px!important;margin:0!important;min-height:360px;scrollbar-color:#62566a #17161b;scrollbar-width:thin}
+#mixerWindow .mixer-channel{flex:0 0 248px;width:248px;min-width:248px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:10px 9px 12px;border:1px solid #4b4650;border-radius:5px;background:linear-gradient(180deg,#292830 0%,#1d1c23 100%);box-shadow:inset 0 1px #ffffff0a}
+#mixerWindow .mixer-channel-head{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding-bottom:8px;border-bottom:1px solid #45404a}
+#mixerWindow .mixer-channel-identity .track-name{font-size:11px;letter-spacing:.02em;color:#f1d49a}
+#mixerWindow .mixer-channel-identity .track-meta{font-size:8px;line-height:1.4}
+#mixerWindow .mixer-channel-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#mixerWindow .mixer-channel-actions .studio-tool{padding:6px 3px;font-size:8px}
+#mixerWindow .mixer-channel-main{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:9px;min-height:158px;padding:8px 5px;background:#17171d;border:1px solid #38343e;border-radius:4px}
+#mixerWindow .mixer-volume{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;height:145px;color:#d4c5a6;font-size:8px;font-weight:700}
+#mixerWindow .mixer-volume input{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:28px;height:112px;max-width:none;accent-color:#e1b75e;cursor:pointer}
+#mixerWindow .mixer-pan{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;height:145px;color:#d4c5a6;font-size:8px;font-weight:700}
+#mixerWindow .mixer-pan input{width:100%;accent-color:#d4a65f}
+#mixerWindow .channel-fx{width:100%;min-width:0;border:1px solid #46404b;border-radius:4px;padding:7px;background:#19181f}
+#mixerWindow .channel-fx summary{padding:5px 2px;color:#e2bd72;font-size:9px}
+#mixerWindow .channel-fx-grid{display:flex;flex-direction:column;gap:7px;max-height:410px;overflow-y:auto;padding:8px 1px 2px;scrollbar-color:#65576a #19181f}
+#mixerWindow .channel-section{width:100%;box-sizing:border-box;background:linear-gradient(180deg,#24222a,#19181f);border-color:#403b46}
+#mixerWindow .channel-section-title{font-size:8px;letter-spacing:.08em;color:#e1bd78}
+#mixerWindow .channel-section .channel-knob input{accent-color:#dcb35f}
+#mixerWindow .vst-rack{grid-template-columns:1fr}
+#mixerWindow .vst-rack-slot{min-height:28px;background:linear-gradient(180deg,#302c35,#211f26);border-color:#504756}
+#mixerWindow .channel-vst-actions{display:flex;flex-direction:column;gap:5px}
+#mixerWindow .channel-vst-actions>*{width:100%;min-width:0;box-sizing:border-box}
+#mixerWindow .channel-vst-item{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #37313b}
+#mixerWindow .channel-vst-item span{flex:1 0 100%;font-size:8px;color:#eee}
+#mixerWindow .mixer-footer{flex:0 0 auto;background:#1b1a20}
+#mixerWindow .empty-tracks{min-width:260px;align-self:center}
+@media(max-width:600px){
+ #mixerWindow .track-list{min-height:330px;overflow-x:auto;overflow-y:hidden;align-items:stretch}
+ #mixerWindow .mixer-channel{flex-basis:230px;width:230px;min-width:230px}
+ #mixerWindow .mixer-channel-main{grid-template-columns:1fr 1fr}
+ #mixerWindow .channel-fx-grid{grid-template-columns:1fr}
+ #mixerWindow .master-strip{align-items:stretch;flex-direction:column;gap:8px}
+}
+</style>
 </body>
 </html>
