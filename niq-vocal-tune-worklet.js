@@ -78,6 +78,7 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     this.previousInput = 0;
     this.decimation = 0;
     this.energy = 1e-7;
+    this.difference = new Float32Array(321);
     this.heldRatio = 1;
     this.currentRatio = 1;
     this.amount = 0;
@@ -101,34 +102,63 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     const frame = this.frame;
     const size = frame.length;
     const minLag = Math.max(12, Math.floor(sampleRate / 2 / 1000));
-    const maxLag = Math.min(320, Math.floor(sampleRate / 2 / 75));
-    let bestLag = -1;
-    let bestScore = Infinity;
+    const maxLag = Math.min(320, Math.floor(sampleRate / 2 / 75), size - 2);
     let totalEnergy = 0;
     for (let i = 0; i < size; i++) totalEnergy += frame[i] * frame[i];
     if (totalEnergy / size < 0.000004) {
       this.heldRatio = 1;
       return;
     }
-    for (let lag = minLag; lag <= maxLag; lag++) {
+
+    // YIN normalized difference: choose the first credible periodicity
+    // instead of a later harmonic minimum, reducing octave jumps.
+    let cumulative = 0;
+    let bestLag = -1;
+    let bestScore = Infinity;
+    for (let lag = 1; lag <= maxLag; lag++) {
       let difference = 0;
       const limit = size - lag;
       for (let i = 0; i < limit; i++) {
         const delta = frame[i] - frame[i + lag];
         difference += delta * delta;
       }
-      const score = difference / Math.max(1e-9, 2 * totalEnergy);
-      if (score < bestScore) {
-        bestScore = score;
+      if (lag < minLag) continue;
+      cumulative += difference;
+      const normalized = difference * (lag - minLag + 1) / Math.max(1e-9, cumulative);
+      this.difference[lag] = normalized;
+      if (normalized < bestScore) {
+        bestScore = normalized;
         bestLag = lag;
       }
     }
-    if (bestLag < 0 || bestScore > 0.22) {
+
+    let selected = -1;
+    for (let lag = minLag; lag < maxLag; lag++) {
+      if (this.difference[lag] < 0.16) {
+        while (lag + 1 <= maxLag && this.difference[lag + 1] < this.difference[lag]) lag++;
+        selected = lag;
+        break;
+      }
+    }
+    if (selected < 0) selected = bestLag;
+    if (selected < minLag || selected >= maxLag || this.difference[selected] > 0.34) {
       this.heldRatio = 1;
       return;
     }
-    const hz = (sampleRate / 2) / bestLag;
-    if (hz < 75 || hz > 1000) return;
+
+    const before = this.difference[selected - 1] || this.difference[selected];
+    const center = this.difference[selected];
+    const after = this.difference[selected + 1] || center;
+    const denominator = before - 2 * center + after;
+    const offset = Math.abs(denominator) > 1e-9
+      ? Math.max(-0.5, Math.min(0.5, 0.5 * (before - after) / denominator))
+      : 0;
+    const hz = (sampleRate / 2) / (selected + offset);
+    if (!Number.isFinite(hz) || hz < 75 || hz > 1000) {
+      this.heldRatio = 1;
+      return;
+    }
+
     const midi = niqHzToMidi(hz);
     const target = niqNearestScaleNote(midi, this.keyIdx, this.scaleIdx);
     const naturalness = 1 - this.humanize / 100 * 0.72;
