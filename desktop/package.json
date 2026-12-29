@@ -35,6 +35,10 @@
       {
         "from": "build-native/Release/niq-vst3-scan.exe",
         "to": "native/niq-vst3-scan.exe"
+      },
+      {
+        "from": "build-native/Release/niq-vst3-host-test.exe",
+        "to": "native/niq-vst3-host-test.exe"
       }
     ],
     "win": {
