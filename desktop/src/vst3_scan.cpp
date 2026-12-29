@@ -1,4 +1,5 @@
 #include <public.sdk/source/vst/hosting/module.h>
+#include <pluginterfaces/vst/ivstcomponent.h>
 
 #include <iostream>
 #include <string>
@@ -22,6 +23,7 @@ std::string escapeJson(const std::string& value) {
 }
 
 int main() {
+    using namespace Steinberg;
     using VST3::Hosting::Module;
     std::cout << "{\"type\":\"scan-start\"}\n";
     std::size_t modulesSeen = 0;
