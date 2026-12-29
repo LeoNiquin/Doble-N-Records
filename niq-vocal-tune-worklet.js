@@ -122,9 +122,9 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
         const delta = frame[i] - frame[i + lag];
         difference += delta * delta;
       }
-      if (lag < minLag) continue;
       cumulative += difference;
-      const normalized = difference * (lag - minLag + 1) / Math.max(1e-9, cumulative);
+      if (lag < minLag) continue;
+      const normalized = difference * lag / Math.max(1e-9, cumulative);
       this.difference[lag] = normalized;
       if (normalized < bestScore) {
         bestScore = normalized;
