@@ -718,7 +718,7 @@ function applySpectralDenoise(input){
    for(let i=0;i<N;i++){const ix=start+i;if(ix>=0&&ix<frames)re[i]=src[ix]*hann[i]}
    fft(re,im);
    for(let k=0;k<=half;k++){
-    const level=magnitudes[f][k],floor=noise[k]*1.85;
+    const level=Math.hypot(re[k],im[k]),floor=noise[k]*1.85;
     const gain=level>0?Math.max(.10,Math.min(1,(level-floor)/(level+1e-12))):1;
     re[k]*=gain;im[k]*=gain;
     if(k>0&&k<half){re[N-k]=re[k];im[N-k]=-im[k]}
