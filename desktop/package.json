@@ -31,6 +31,22 @@
       {
         "from": "../niq-vocal-tune-worklet.js",
         "to": "web/niq-vocal-tune-worklet.js"
+      },
+      {
+        "from": "build-native/Release/niq-vst3-scan.exe",
+        "to": "native/niq-vst3-scan.exe"
+      },
+      {
+        "from": "build-native/Release/niq-vst3-host-test.exe",
+        "to": "native/niq-vst3-host-test.exe"
+      },
+      {
+        "from": "build-native/Release/niq-vst3-process.exe",
+        "to": "native/niq-vst3-process.exe"
+      },
+      {
+        "from": "../vst-bridge.js",
+        "to": "web/vst-bridge.js"
       }
     ],
     "win": {
@@ -50,5 +66,8 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Doble N Records"
     }
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
   }
 }
