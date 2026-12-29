@@ -108,6 +108,8 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     for (let i = 0; i < size; i++) totalEnergy += frame[i] * frame[i];
     if (totalEnergy / size < 0.000004) {
       this.heldRatio = 1;
+      this.lastMidi = -1;
+      this.detectedNote = -1;
       return;
     }
 
@@ -144,6 +146,8 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     if (selected < 0 && bestLag >= minLag && this.difference[bestLag] < 0.22) selected = bestLag;
     if (selected < minLag || selected >= maxLag || this.difference[selected] > 0.22) {
       this.heldRatio = 1;
+      this.lastMidi = -1;
+      this.detectedNote = -1;
       return;
     }
 
@@ -155,8 +159,10 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
       ? Math.max(-0.5, Math.min(0.5, 0.5 * (before - after) / denominator))
       : 0;
     const hz = (sampleRate / 2) / (selected + offset);
-    if (!Number.isFinite(hz) || hz < 75 || hz > 1000) {
+    if (!Number.isFinite(hz) || hz < 65 || hz > 1000) {
       this.heldRatio = 1;
+      this.lastMidi = -1;
+      this.detectedNote = -1;
       return;
     }
 
