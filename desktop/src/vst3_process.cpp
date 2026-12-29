@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 #include <cstring>
+#include <cmath>
 
 using namespace Steinberg;
 using namespace Steinberg::Vst;
@@ -66,8 +67,9 @@ int main(int argc,char** argv){
  IPtr<IComponent> component=provider->getComponentPtr(); IPtr<IAudioProcessor> processor=U::cast<IAudioProcessor>(component);
  if(!component||!processor||component->getBusCount(kAudio,kInput)<1||component->getBusCount(kAudio,kOutput)<1){std::cerr<<"VST3 sin buses de audio compatibles.";return 7;}
  component->activateBus(kAudio,kInput,0,true); component->activateBus(kAudio,kOutput,0,true);
- const int32 inCh=component->getBusInfo(kAudio,kInput,0,*new BusInfo())==kResultOk?wav.channels:wav.channels;
- BusInfo outInfo{}; component->getBusInfo(kAudio,kOutput,0,outInfo);
+ BusInfo inInfo{}; BusInfo outInfo{};
+ if(component->getBusInfo(kAudio,kInput,0,inInfo)!=kResultOk || component->getBusInfo(kAudio,kOutput,0,outInfo)!=kResultOk){std::cerr<<"No se pudo consultar la configuracion de buses.";return 8;}
+ if(inInfo.channelCount!=wav.channels){std::cerr<<"El plugin espera una cantidad de canales distinta al WAV.";return 8;}
  if(outInfo.channelCount<1||outInfo.channelCount>2){std::cerr<<"El plugin requiere una salida mono/stereo compatible.";return 8;}
  HostProcessData data; const int32 block=512;
  if(!data.prepare(*component,block,kSample32)){std::cerr<<"No se pudieron preparar buffers.";return 9;}
