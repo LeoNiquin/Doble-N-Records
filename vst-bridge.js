@@ -12,16 +12,17 @@
       socket.addEventListener("close",()=>{for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error("Se cerró la conexión con el EXE."));}pending.clear();});
     });
   }
-  async function request(action,plugin,audio){
+  async function request(action,plugin,audio,folderPath){
     await connect();
     return new Promise((resolve,reject)=>{
       const id=String(++seq),timer=setTimeout(()=>{pending.delete(id);reject(new Error("El motor VST3 agotó el tiempo de espera."));},180000);
       pending.set(id,{resolve,reject,timer});
-      socket.send(JSON.stringify({id,action,plugin,audio}));
+      socket.send(JSON.stringify({id,action,plugin,audio,folderPath}));
     });
   }
   window.NiqVstBridge=Object.freeze({
-    scan:()=>request("scan"),
+    scan:(folderPath)=>request("scan",null,null,folderPath),
+    chooseFolder:()=>request("choose-folder"),
     process:async(plugin,arrayBuffer)=>{
       const bytes=new Uint8Array(arrayBuffer);let binary="";const chunk=0x8000;
       for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+chunk,bytes.length)));
