@@ -386,7 +386,7 @@ function processTrackAutoTune(t,button=null){
  if(!t.originalBuffer)t.originalBuffer=t.buffer;
  if(amount<=0){t.buffer=t.originalBuffer;t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();renderTimeline();editorStatus.textContent='Afinación desactivada en '+t.name+'.';return}
  if(button)button.disabled=true;
- editorStatus.textContent='Afinando '+t.name+'… espera a que termine el procesamiento.';
+ editorStatus.textContent='Analizando tono y corrigiendo afinación espectral de '+t.name+'…';
  setTimeout(()=>{
   try{
    const source=t.originalBuffer;
@@ -561,7 +561,7 @@ function createNiqHarmony(input,key,scale,degree){
 function applyAutoTune(input,amount,key,scale,speed=55,humanize=25){
  amount=Math.max(0,Math.min(100,Number(amount)||0));
  if(!amount)return input;
- const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,N=4096,hop=1024,root=((Number(key)||0)%12+12)%12;
+ const sr=input.sampleRate,channels=input.numberOfChannels,frames=input.length,N=4096,hop=2048,root=((Number(key)||0)%12+12)%12;
  const sets={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],chromatic:[0,1,2,3,4,5,6,7,8,9,10,11]};
  const allowed=sets[scale]||sets.major;
  const mono=new Float32Array(frames);
