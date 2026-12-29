@@ -174,8 +174,8 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
         midi = niqHzToMidi((sampleRate / 2) / alternate);
       }
     }
-    this.lastMidi += (midi - this.lastMidi) * 0.22;
     if (this.lastMidi < 0) this.lastMidi = midi;
+    else this.lastMidi += (midi - this.lastMidi) * 0.22;
     const stableMidi = this.lastMidi;
     const target = niqNearestScaleNote(stableMidi, this.keyIdx, this.scaleIdx);
     const naturalness = 1 - this.humanize / 100 * 0.72;
