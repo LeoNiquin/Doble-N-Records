@@ -1,3 +1,6 @@
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
 
@@ -64,8 +67,8 @@ int main() {
         return 1;
     }
 
-    const ma_device_info* playback_devices = nullptr;
-    const ma_device_info* capture_devices = nullptr;
+    ma_device_info* playback_devices = nullptr;
+    ma_device_info* capture_devices = nullptr;
     ma_uint32 playback_count = 0, capture_count = 0;
     if (ma_context_get_devices(&context, &playback_devices, &playback_count,
                                &capture_devices, &capture_count) != MA_SUCCESS) {
@@ -74,7 +77,7 @@ int main() {
         return 1;
     }
 
-    std::cout << "NIQ STUDIO AI - Motor de audio nativo (prototipo)\n";
+    std::cout << "Estudio de Grabaciones Doble N Records - Motor de audio nativo (prototipo)\n";
     const int input_index = choose_device("entrada / microfono", capture_devices, capture_count);
     const int output_index = choose_device("salida / audifonos", playback_devices, playback_count);
     if (input_index < 0 || output_index < 0) {
