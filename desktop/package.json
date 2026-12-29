@@ -58,5 +58,8 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Doble N Records"
     }
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
   }
 }
