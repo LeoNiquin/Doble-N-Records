@@ -18,7 +18,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(miniaudio)
 
-# VST 3.8.1 SDK. Disable optional UI and example targets to keep this build lean.
+# VST 3.8.1 SDK. Disable optional plugin/UI examples to keep the build lean.
 set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
@@ -31,6 +31,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(vst3sdk)
 
+# Fetch the public SDK source explicitly: some FetchContent environments omit
+# the nested public.sdk gitlink even though the core hosting library is built.
+FetchContent_Declare(
+  vst3publicsdk
+  GIT_REPOSITORY https://github.com/steinbergmedia/vst3_public_sdk.git
+  GIT_TAG 586dc5e6c8012c3e4b01c79389375cbe96bdb1da
+  GIT_SHALLOW FALSE
+)
+FetchContent_GetProperties(vst3publicsdk)
+if(NOT vst3publicsdk_POPULATED)
+  FetchContent_Populate(vst3publicsdk)
+endif()
+
 add_executable(niq-studio-audio src/main.cpp)
 target_include_directories(niq-studio-audio PRIVATE "\${miniaudio_SOURCE_DIR}")
 target_compile_definitions(niq-studio-audio PRIVATE _CRT_SECURE_NO_WARNINGS)
@@ -39,12 +52,10 @@ if(MSVC)
 endif()
 target_link_libraries(niq-studio-audio PRIVATE ole32 winmm)
 
-# The SDK's platform-specific module loader is not part of sdk_hosting on
-# Windows; compile it into this scanner so Module::create/getModulePaths link.
 add_executable(
   niq-vst3-scan
   src/vst3_scan.cpp
-  "\${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/hosting/module_win32.cpp"
+  "\${vst3publicsdk_SOURCE_DIR}/source/vst/hosting/module_win32.cpp"
 )
 target_link_libraries(niq-vst3-scan PRIVATE sdk_hosting ole32)
 if(MSVC)
