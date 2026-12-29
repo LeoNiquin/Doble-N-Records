@@ -530,6 +530,7 @@ function createMixGraph(ctx,destination,when=ctx.currentTime,offset=0){
    if(tuneNode)src.connect(tuneNode).connect(gain);else src.connect(gain);
    gain.connect(rumble).connect(low).connect(mid).connect(high);
    const inserts=connectChannelInserts(ctx,t,high,comp,pan,gate,c,scheduleAt,c.sourceStart+skipped,remaining);
+   pan.connect(master);
    liveTrackNodes.get(t.id).push({tuneNode,gain,pan,rumble,low,mid,high,comp,...inserts});
    applyClipEnvelope(gain.gain,t,c,skipped,remaining,scheduleAt);src.start(scheduleAt,c.sourceStart+skipped,remaining);sources.push(src);
   });
