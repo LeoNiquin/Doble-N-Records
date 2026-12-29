@@ -429,7 +429,7 @@ function renderTracks(){
  trackList.innerHTML='';
  if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
  tracks.forEach(t=>{
-  t.vocalPreset??='manual';t.eqLow??=0;t.eqMid??=0;t.eqHigh??=0;t.deEsser??=0;t.saturation??=0;t.gateThreshold??=-42;t.gateReduction??=-35;t.reverbSend??=.22;t.delaySend??=.12;t.fxReverb??=false;t.fxDelay??=false;
+  t.vocalPreset??='manual';t.eqLow??=0;t.eqMid??=0;t.eqHigh??=0;t.deEsser??=0;t.saturation??=0;t.gateThreshold??=-42;t.gateReduction??=-35;t.reverbSend??=.22;t.delaySend??=.12;t.fxBypass??=false;t.fxEq??=true;t.fxDeEsser??=true;t.fxSaturation??=true;t.fxGate??=true;t.fxCompressor??=true;t.fxReverb??=false;t.fxDelay??=false;
   const row=document.createElement('div');row.className='mixer-channel'+(t.muted?' muted':'');row.dataset.trackId=t.id;
   const head=document.createElement('div');head.className='mixer-channel-head';
   const identity=document.createElement('div');identity.className='mixer-channel-identity';
