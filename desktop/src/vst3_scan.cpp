@@ -46,7 +46,7 @@ void addBundlesUnder(const fs::path& root, std::set<std::string>& paths) {
 }
 }
 
-int main() {
+int main(int argc, char** argv) {
     using VST3::Hosting::Module;
     std::cout << "{\"type\":\"scan-start\"}\n";
     std::set<std::string> paths;
@@ -66,6 +66,8 @@ int main() {
         addBundlesUnder(base / "Common" / "VST3", paths);
         addBundlesUnder(base / "Programs" / "Common" / "VST3", paths);
     }
+
+    for (int i = 1; i < argc; ++i) addBundlesUnder(fs::path(argv[i]), paths);
 
     std::size_t modulesSeen = 0;
     std::size_t effectsFound = 0;
