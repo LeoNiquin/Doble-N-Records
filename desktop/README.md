@@ -1,25 +1,18 @@
 # Estudio de Grabaciones Doble N Records — Windows
 
-## Primera entrega del DAW para Windows 11
+## Integración VST3
 
-Esta aplicación empaqueta la interfaz y el motor de producción vocal web existente en una ventana de escritorio independiente mediante Electron. Incluye la interfaz del estudio, importación, reproducción y procesamiento que ya estén implementados en la web, sin exigir abrir un navegador.
+- La aplicación Windows incluye un escáner VST3 x64 basado en el SDK oficial de Steinberg.
+- En cada pista, la sección **Efectos** permite buscar plugins instalados, añadir varios insertos, cambiar su orden, quitarlos y aplicar la cadena al audio de esa pista.
+- El procesamiento actual es **offline por render de pista**; todavía no es procesamiento VST3 en tiempo real ni aloja la ventana gráfica del plugin.
+- Al insertar un Auto-Tune externo reconocido, se desactiva la afinación interna para evitar doble corrección.
+- La versión web usa `vst-bridge.js` y necesita que el EXE actualizado esté abierto en la misma PC Windows. El navegador por sí solo no puede cargar módulos VST3.
+- Los plugins comerciales permanecen instalados en el equipo del usuario; no se incluyen ni redistribuyen.
 
-## Qué incluye esta etapa
+## Instalación y pruebas
 
-- Aplicación Windows x64 con instalador y versión portable.
-- Ventana de escritorio dedicada, sin barra de direcciones del navegador.
-- Carga local de la interfaz del estudio y su AudioWorklet.
-- Contexto aislado: la interfaz no recibe acceso directo a Node.js.
+La compilación de CI genera instalador NSIS y EXE portable x64. Aunque la compilación nativa pasa, la compatibilidad y el sonido de cada plugin (incluidos Antares y Waves) deben probarse en Windows con esos plugins instalados.
 
-## Lo que todavía no incluye
+## Marca
 
-Esta primera EXE de escritorio todavía utiliza el motor Web Audio del DAW actual. **No es aún un host VST3 nativo** y no puede cargar directamente Waves o Antares como plugins de escritorio. El host VST3 nativo será una fase posterior que requiere implementar escaneo, carga, interfaz y procesamiento real de plugins.
-
-## Siguiente fase nativa
-
-1. Motor de audio nativo con selección de entrada/salida, frecuencia y buffer.
-2. Host VST3 x64 y escáner de compatibilidad.
-3. Canal vocal, cadena de efectos y guardado de sesiones.
-4. Instalador firmado y pruebas de compatibilidad en Windows 11.
-
-Los plugins comerciales permanecen instalados en el PC del usuario; no se copian ni se distribuyen con la aplicación.
+LeoNiquin Producciones
