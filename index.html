@@ -734,7 +734,7 @@ document.getElementById('vocalGoMixer').addEventListener('click',()=>document.ge
  stopBtn?.addEventListener('click',()=>byId('stopMix')?.click());
  const refresh=()=>{
   const list=byId('trackList');
-  const tracks=list?list.querySelectorAll('.track').length:0;
+  const tracks=list?list.querySelectorAll('.mixer-channel').length:0;
   const label=byId('workTrackCount');
   if(label)label.textContent=tracks+' '+(tracks===1?'pista cargada':'pistas cargadas');
   const name=byId('projectName')?.value.trim();
