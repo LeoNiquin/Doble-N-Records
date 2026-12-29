@@ -381,6 +381,23 @@ function applyNiqVocalPreset(track,id){
  const {label,...settings}=preset;Object.assign(track,settings,{vocalPreset:id,fxBypass:false});
 }
 
+function processTrackAutoTune(t,button=null){
+ const amount=Number(t.tuneAmount)||0;
+ if(!t.originalBuffer)t.originalBuffer=t.buffer;
+ if(amount<=0){t.buffer=t.originalBuffer;t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();renderTimeline();editorStatus.textContent='Afinación desactivada en '+t.name+'.';return}
+ if(button)button.disabled=true;
+ editorStatus.textContent='Afinando '+t.name+'… espera a que termine el procesamiento.';
+ setTimeout(()=>{
+  try{
+   const source=t.originalBuffer;
+   const tuned=applyAutoTune(source,amount,t.tuneKey??0,t.tuneScale||'major',t.tuneSpeed??55,t.tuneHumanize??25);
+   t.buffer=tuned;
+   t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));
+   renderTracks();renderTimeline();
+   editorStatus.textContent='Auto-Tune aplicado a '+t.name+' · '+amount+'% · '+(t.tuneScale==='chromatic'?'cromática':t.tuneScale==='minor'?'menor':'mayor')+'. Reproduce para escuchar el resultado.';
+  }catch(err){editorStatus.textContent='No se pudo afinar '+t.name+': '+err.message;if(button)button.disabled=false}
+ },30);
+}
 function renderTracks(){
  trackList.innerHTML='';
  if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
@@ -413,16 +430,16 @@ function renderTracks(){
   const manualOption=document.createElement('option');manualOption.value='manual';manualOption.textContent='Manual · mis ajustes';presetSelect.append(manualOption);
   Object.entries(NIQ_VOCAL_PRESETS).forEach(([id,preset])=>{const option=document.createElement('option');option.value=id;option.textContent=preset.label;presetSelect.append(option)});
   presetSelect.value=t.vocalPreset||'manual';
-  presetSelect.addEventListener('change',()=>{applyNiqVocalPreset(t,presetSelect.value);restartFxPlayback();editorStatus.textContent='Preset '+NIQ_VOCAL_PRESETS[presetSelect.value].label+' preparado en '+t.name+'. Si incluye afinación, pulsa «Aplicar afinación» para procesarla.';renderTracks()});
+  presetSelect.addEventListener('change',()=>{applyNiqVocalPreset(t,presetSelect.value);restartFxPlayback();editorStatus.textContent='Preset '+NIQ_VOCAL_PRESETS[presetSelect.value].label+' preparado en '+t.name+'.';renderTracks();if(Number(t.tuneAmount)>0)processTrackAutoTune(t)});
   const presetLabel=document.createElement('label');presetLabel.className='channel-knob vocal-preset-label';presetLabel.textContent='ESTILO VOCAL';presetLabel.append(presetSelect);insert.append(presetLabel);
   const makeToggle=(label,key)=>{const b=document.createElement('button');b.type='button';b.className='studio-tool fx-toggle';const paint=()=>{const on=t[key]!==false;b.textContent=(on?'● ':'○ ')+label;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))};paint();b.addEventListener('click',()=>{t[key]=t[key]===false;paint();if(key==='fxGate')restartFxPlayback();else updateTrackLive(t)});return b};
   const ab=document.createElement('button');ab.type='button';ab.className='studio-tool fx-ab';const paintAB=()=>{ab.textContent=t.fxBypass?'A/B · ORIGINAL':'A/B · PROCESADO';ab.classList.toggle('active',!t.fxBypass);ab.setAttribute('aria-pressed',String(!t.fxBypass))};paintAB();ab.addEventListener('click',()=>{t.fxBypass=!t.fxBypass;paintAB();updateTrackLive(t)});insert.append(ab,makeToggle('EQ','fxEq'),makeToggle('De-esser','fxDeEsser'),makeToggle('Saturación','fxSaturation'),makeToggle('Puerta','fxGate'),makeToggle('Compresor','fxCompressor'));
   insert.append(makeSlider('EQ graves','eqLow',-12,12,.5,t.eqLow),makeSlider('EQ medios','eqMid',-12,12,.5,t.eqMid),makeSlider('EQ agudos','eqHigh',-12,12,.5,t.eqHigh),makeSlider('De-esser','deEsser',0,100,1,t.deEsser),makeSlider('Saturación','saturation',0,100,1,t.saturation),makeSlider('Puerta · umbral','gateThreshold',-60,-20,1,t.gateThreshold),makeSlider('Puerta · reducción','gateReduction',-60,-12,1,t.gateReduction),makeSlider('Compresión','compression',0,100,1,t.compression));
   const sends=section('EFECTOS DE TIEMPO');sends.append(makeToggle('Reverb','fxReverb'),makeToggle('Delay','fxDelay'),makeSlider('Reverb','reverbSend',0,1,.01,t.reverbSend??0),makeSlider('Delay','delaySend',0,1,.01,t.delaySend??0));
-  const tuning=section('AFINACIÓN');tuning.append(makeSlider('Intensidad Auto-Tune','tuneAmount',0,100,1,t.tuneAmount??0));
+  const tuning=section('AFINACIÓN');const tuneControl=makeSlider('Intensidad Auto-Tune · se aplica al soltar','tuneAmount',0,100,1,t.tuneAmount??0);tuneControl.querySelector('input').addEventListener('change',()=>processTrackAutoTune(t));tuning.append(tuneControl);
   const key=document.createElement('select');key.className='track-role';key.setAttribute('aria-label','Tonalidad de afinación');['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'].forEach((name,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=name;key.append(opt)});key.value=String(t.tuneKey??0);key.addEventListener('change',()=>t.tuneKey=Number(key.value));
   const scale=document.createElement('select');scale.className='track-role';[['major','Mayor'],['minor','Menor'],['chromatic','Cromática']].forEach(([value,label])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;scale.append(opt)});scale.value=t.tuneScale||'major';scale.addEventListener('change',()=>t.tuneScale=scale.value);
-  const apply=document.createElement('button');apply.className='studio-tool';apply.textContent='Aplicar afinación';apply.addEventListener('click',()=>{const amount=Number(t.tuneAmount)||0;if(!t.originalBuffer)t.originalBuffer=t.buffer;if(amount<=0){t.buffer=t.originalBuffer;renderTracks();renderTimeline();return}apply.disabled=true;editorStatus.textContent='Afinando '+t.name+'…';setTimeout(()=>{try{t.buffer=applyAutoTune(t.originalBuffer,amount,t.tuneKey??0,t.tuneScale||'major',t.tuneSpeed??55,t.tuneHumanize??25);t.clips.forEach(c=>c.sourceEnd=Math.min(c.sourceEnd,t.buffer.duration));renderTracks();renderTimeline();editorStatus.textContent='Afinación aplicada a '+t.name}catch(err){editorStatus.textContent='No se pudo afinar: '+err.message;apply.disabled=false}},20)});
+  const apply=document.createElement('button');apply.className='studio-tool';apply.textContent='Aplicar afinación ahora';apply.addEventListener('click',()=>processTrackAutoTune(t,apply));
   const speed=document.createElement('input');speed.type='range';speed.min=1;speed.max=100;speed.step=1;speed.value=t.tuneSpeed??55;speed.addEventListener('input',()=>t.tuneSpeed=Number(speed.value));const speedWrap=document.createElement('label');speedWrap.className='channel-knob';const speedLabel=document.createElement('span');speedLabel.textContent='Velocidad de afinación';speedWrap.append(speedLabel,speed);
   const human=document.createElement('input');human.type='range';human.min=0;human.max=100;human.step=1;human.value=t.tuneHumanize??25;human.addEventListener('input',()=>t.tuneHumanize=Number(human.value));const humanWrap=document.createElement('label');humanWrap.className='channel-knob';const humanLabel=document.createElement('span');humanLabel.textContent='Humanizar';humanWrap.append(humanLabel,human);
   const harmonySelect=document.createElement('select');harmonySelect.className='track-role';harmonySelect.setAttribute('aria-label','Intervalo de armonía');
