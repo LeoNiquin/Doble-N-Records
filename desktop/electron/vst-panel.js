@@ -22,7 +22,7 @@
   <div id="niq-vst-body"><div id="niq-vst-actions"><button id="niq-vst-scan">Buscar VST3 instalados</button><button id="niq-vst-toggle">Ocultar</button></div>
   <div id="niq-vst-status">Busca plugins VST3 instalados en Windows.</div><div id="niq-vst-results"></div>
   <h4 style="margin:14px 0 7px;color:#f1d28f">Cadena de voz · orden de efectos</h4><div id="niq-vst-chain">Arrastra aquí los efectos detectados para ordenar la cadena.</div>
-  <div id="niq-vst-note">Esta primera integración detecta y permite ordenar plugins. La carga de instancias, la ventana nativa y el procesamiento de audio aún no están conectados; no se simulan como si funcionaran.</div></div>`;
+  <div id="niq-vst-note">El botón Probar abre el módulo, crea una instancia VST3 y ejecuta una llamada real de procesamiento sobre un bloque de prueba. La conexión de estos plugins a la señal en vivo de la voz y la ventana gráfica nativa todavía se están integrando.</div></div>`;
   document.body.appendChild(dock);
   const status = dock.querySelector("#niq-vst-status"), results = dock.querySelector("#niq-vst-results"), chain = dock.querySelector("#niq-vst-chain"), body = dock.querySelector("#niq-vst-body");
   let dragged = null;
@@ -30,7 +30,13 @@
     const el = document.createElement("div"); el.className = "niq-vst-item"; el.draggable = true;
     const name = document.createElement("span"); name.className = "niq-vst-name"; name.textContent = plugin.name + (plugin.vendor ? " · " + plugin.vendor : "");
     el.appendChild(name);
-    if (!isChain) { const add=document.createElement("button"); add.textContent="Añadir"; add.addEventListener("click",()=>chain.appendChild(makeItem(plugin,true)));el.appendChild(add); }
+    if (!isChain) {
+      const controls=document.createElement("span"); controls.style.display="flex"; controls.style.gap="5px";
+      const add=document.createElement("button"); add.textContent="Añadir"; add.addEventListener("click",()=>chain.appendChild(makeItem(plugin,true)));
+      const test=document.createElement("button"); test.textContent="Probar"; test.title="Inicializa el VST3 y ejecuta un bloque de audio de prueba";
+      test.addEventListener("click",async()=>{test.disabled=true;status.textContent="Cargando e inicializando "+plugin.name+"…";try{const r=await window.niqVst.test({path:plugin.path,classId:plugin.classId});status.textContent=r.ok?("VST3 cargado y procesó "+r.processedFrames+" muestras · "+r.inputBuses+" entrada(s) / "+r.outputBuses+" salida(s)."):("No se pudo procesar: "+(r.error||"error desconocido"));}catch(err){status.textContent="Error al probar VST3: "+String(err);}finally{test.disabled=false;}});
+      controls.append(add,test);el.appendChild(controls);
+    }
     el.addEventListener("dragstart",()=>{dragged=el;});
     el.addEventListener("dragover",e=>e.preventDefault());
     el.addEventListener("drop",e=>{e.preventDefault();if(dragged&&dragged!==el)el.parentNode.insertBefore(dragged,el);});
