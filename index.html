@@ -563,6 +563,7 @@ async function exportRenderedMix(){
     high.type='highshelf';high.frequency.value=7000;high.gain.value=(t.fxBypass||t.fxEq===false)?0:(t.eqHigh??0);
     src.connect(gain).connect(rumble).connect(low).connect(mid).connect(high);
     connectChannelInserts(offline,t,high,comp,pan,gate,c,c.start,c.sourceStart,dur);
+    pan.connect(master);
     applyClipEnvelope(gain.gain,t,c,0,dur,c.start);src.start(c.start,c.sourceStart,dur);
    });
   });
