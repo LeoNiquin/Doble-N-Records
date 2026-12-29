@@ -258,6 +258,14 @@ body{background:#101014}
   </section>
 
   <section class="studio-workspace" id="mezcla" aria-label="Estudio vocal integrado">
+  <div class="instrumental-analyzer" aria-label="Analizador de instrumental" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;padding:9px 12px;border:1px solid #5a4b35;border-radius:10px;background:rgba(12,13,20,.72)">
+    <strong style="font-size:11px;letter-spacing:.08em;color:#e8bd68">ANÁLISIS DE BASE</strong>
+    <select id="instrumentalTrackSelect" aria-label="Pista instrumental" style="max-width:190px;min-width:130px"><option value="">Seleccionar instrumental</option></select>
+    <button class="studio-tool" id="analyzeInstrumental" type="button">Analizar tono</button>
+    <button class="studio-tool" id="useDetectedKey" type="button" disabled>Aplicar a voces</button>
+    <span id="instrumentalKeyResult" style="font-size:12px;color:#f1f0eb">Analiza la instrumental para obtener su tonalidad.</span>
+    <span id="instrumentalNotes" style="flex-basis:100%;font-size:11px;color:#aaa"></span>
+  </div>
   <div class="studio-actions">
     <div class="studio-actions-main">
       <span class="audio-import-control"><button class="studio-action studio-action-primary" type="button" id="workImport" tabindex="-1" aria-hidden="true">＋ IMPORTAR AUDIO</button><input id="multiFiles" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.flac,.webm,.aiff" multiple aria-label="Seleccionar archivos de audio"></span><small id="importStatus" role="status" aria-live="polite" style="display:block;max-width:340px;color:#e8bd68;font-size:11px;align-self:center">Esperando archivo de audio…</small>
@@ -317,7 +325,7 @@ body{background:#101014}
     <select id="vocalImportRole"><option>Voz principal</option></select><button id="vocalOpenTracks" type="button"></button><button id="vocalGoMixer" type="button"></button>
     <button id="saveProject" type="button"></button><input id="projectName" type="text" value="Nueva sesión vocal"><select id="savedProjects"><option value=""></option></select><button id="loadProject" type="button"></button><button id="deleteProject" type="button"></button><span id="projectStatus"></span>
     <button id="nudgeClipLeft" type="button"></button><button id="nudgeClipRight" type="button"></button><input id="clipFadeIn" type="range" value="0"><span id="clipFadeInVal"></span><input id="clipFadeOut" type="range" value="0"><span id="clipFadeOutVal"></span><input id="clipGain" type="range" value="100"><span id="clipGainVal"></span><input id="automationValue" type="range" value="100"><span id="automationValueVal"></span><button id="addAutomationPoint" type="button"></button><button id="clearAutomation" type="button"></button><span id="automationStatus"></span>
-    <select id="instrumentalTrackSelect"><option value=""></option></select><button id="analyzeInstrumental" type="button"></button><button id="useDetectedKey" type="button"></button><span id="instrumentalKeyResult"></span><span id="instrumentalNotes"></span>
+    
   </div>
 </section>
 
@@ -445,7 +453,7 @@ function renderTracks(){
   const harmonySelect=document.createElement('select');harmonySelect.className='track-role';harmonySelect.setAttribute('aria-label','Intervalo de armonía');
   [['2','Tercera superior'],['4','Quinta superior'],['7','Octava superior']].forEach(([value,label])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;harmonySelect.append(opt)});
   const harmonyBtn=document.createElement('button');harmonyBtn.className='studio-tool';harmonyBtn.textContent='＋ Crear armonía';harmonyBtn.addEventListener('click',()=>{harmonyBtn.disabled=true;editorStatus.textContent='Generando armonía para '+t.name+'…';setTimeout(()=>{try{const base=t.originalBuffer||t.buffer,interval=Number(harmonySelect.value),buffer=createNiqHarmony(base,t.tuneKey??0,t.tuneScale||'major',interval),id=crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),role=interval===7?'Armonía octava':interval===4?'Armonía quinta':'Armonía tercera';tracks.push({id,name:t.name+' · '+role,role,buffer,originalBuffer:buffer,volume:.48,pan:interval===7?.12:interval===4?-.12:.08,muted:false,solo:false,compression:28,deEsser:18,saturation:5,gateThreshold:-48,gateReduction:-25,fxBypass:false,fxEq:true,fxDeEsser:true,fxSaturation:true,fxGate:true,fxCompressor:true,fxReverb:false,fxDelay:false,eqLow:0,eqMid:-1,eqHigh:1,reverbSend:0,delaySend:0,tuneAmount:0,tuneKey:t.tuneKey??0,tuneScale:t.tuneScale||'major',tuneSpeed:55,tuneHumanize:30,vocalPreset:'manual',harmonySourceId:t.id,harmonyInterval:interval,clips:(t.clips||[{id:'clip-'+id+'-1',start:0,sourceStart:0,sourceEnd:buffer.duration}]).map((c,i)=>({...c,id:'clip-'+id+'-'+i})),automation:[]});renderTracks();renderTimeline();editorStatus.textContent='Armonía creada: '+role+'. Ya aparece como pista independiente en el Mixer.'}catch(err){editorStatus.textContent='No se pudo crear la armonía: '+err.message;harmonyBtn.disabled=false}},30)});
-  const detectedBox=document.createElement('div');detectedBox.className='channel-section';detectedBox.style.gridColumn='1 / -1';const detectedTitle=document.createElement('div');detectedTitle.className='channel-section-title';detectedTitle.textContent='ANALIZAR TONO Y ESCALA DE LA INSTRUMENTAL';const instrumentalPicker=document.createElement('select');instrumentalPicker.className='track-role';instrumentalPicker.setAttribute('aria-label','Seleccionar pista instrumental para analizar');const instrumentalTracks=tracks.filter(x=>x.role==='Instrumental'||/instrumental|karaoke|pista musical|base/i.test(x.name||''));if(!instrumentalTracks.length){const empty=document.createElement('option');empty.value='';empty.textContent='Primero importa la base y asígnale el rol Instrumental';instrumentalPicker.append(empty)}else instrumentalTracks.forEach(x=>{const option=document.createElement('option');option.value=x.id;option.textContent=x.name;instrumentalPicker.append(option)});instrumentalPicker.value=instrumentalTracks.some(x=>x.id===window.detectedInstrumentTrackId)?window.detectedInstrumentTrackId:(instrumentalTracks[0]?.id||'');const analyzeVisible=document.createElement('button');analyzeVisible.type='button';analyzeVisible.className='studio-tool';analyzeVisible.textContent='Analizar pista: detectar tono y escala';analyzeVisible.disabled=!instrumentalTracks.length;const detectedValue=document.createElement('div');detectedValue.className='track-meta';detectedValue.style.fontSize='13px';detectedValue.style.marginTop='6px';const detectedNotes=document.createElement('div');detectedNotes.className='track-meta';detectedNotes.style.fontSize='12px';detectedNotes.style.marginTop='5px';const ref=window.detectedInstrumentKey;detectedValue.textContent=ref?'Tono detectado: '+keyNames[ref.root]+' '+(ref.mode==='major'?'mayor':'menor')+' · coincidencia orientativa '+ref.confidence+'%':'Selecciona la pista musical y pulsa «Analizar pista» para conocer su tono y escala.';detectedNotes.textContent=ref?'Notas predominantes: '+ref.notes.map(n=>n.name).join(' · '):'El análisis se realiza sobre la instrumental, no sobre la voz.';const applyDetected=document.createElement('button');applyDetected.type='button';applyDetected.className='studio-tool';applyDetected.textContent='Adaptar esta voz a la instrumental';applyDetected.disabled=!ref||t.role==='Instrumental';analyzeVisible.addEventListener('click',()=>{const source=tracks.find(x=>x.id===instrumentalPicker.value);if(!source){detectedValue.textContent='Selecciona una pista instrumental válida.';return}analyzeVisible.disabled=true;analyzeVisible.textContent='Analizando instrumental…';try{const result=estimateInstrumentKey(source.buffer);if(!result){detectedValue.textContent='No se pudo detectar el tono. Prueba con una base más clara o más larga.';window.detectedInstrumentKey=null;window.detectedInstrumentTrackId=null;applyDetected.disabled=true;detectedNotes.textContent='';return}window.detectedInstrumentKey=result;window.detectedInstrumentTrackId=source.id;detectedValue.textContent='Tono detectado: '+keyNames[result.root]+' '+(result.mode==='major'?'mayor':'menor')+' · coincidencia orientativa '+result.confidence+'%';detectedNotes.textContent='Notas predominantes: '+result.notes.map(n=>n.name).join(' · ')+' · Escala: '+result.scaleNotes.join(' · ');applyDetected.disabled=t.role==='Instrumental';editorStatus.textContent='Instrumental analizada: '+source.name+' · '+keyNames[result.root]+' '+(result.mode==='major'?'mayor':'menor')+'.'}catch(err){detectedValue.textContent='No se pudo analizar la instrumental en este dispositivo.'}finally{analyzeVisible.disabled=false;analyzeVisible.textContent='Analizar pista: detectar tono y escala'}});applyDetected.addEventListener('click',()=>{const keyRef=window.detectedInstrumentKey;if(!keyRef)return;t.tuneKey=keyRef.root;t.tuneScale=keyRef.mode;if(Number(t.tuneAmount||0)<1){t.tuneAmount=78;const amountInput=tuneControl.querySelector('input');if(amountInput)amountInput.value='78'}t.tuneSpeed=60;speed.value='60';t.tuneHumanize=12;human.value='12';key.value=String(t.tuneKey);scale.value=t.tuneScale;scheduleTrackAutoTune(t);editorStatus.textContent='Voz adaptada a la instrumental: '+keyNames[t.tuneKey]+' '+(t.tuneScale==='major'?'mayor':'menor')+'. Afinación precisa activada; ajusta la intensidad y velocidad escuchando.'});detectedBox.append(detectedTitle,instrumentalPicker,analyzeVisible,detectedValue,detectedNotes,applyDetected);detectedBox.style.marginTop='10px';detectedBox.style.padding='12px';detectedBox.style.border='1px solid #5a4b35';detectedBox.style.borderRadius='10px';tuning.append(key,scale,speedWrap,humanWrap,harmonySelect,harmonyBtn);fx.append(insert,sends,tuning);details.append(fx);row.append(head,main,details,detectedBox);trackList.append(row);
+  fx.append(insert,sends,tuning);details.append(fx);row.append(head,main,details);trackList.append(row);
  });
  const ready=tracks.length>0;document.getElementById('masterVolumeVal').textContent=document.getElementById('masterVolume').value+'%';playBtn.disabled=!ready;exportBtn.disabled=!ready;stopBtnMix.disabled=!isPlaying;
  const sel=document.getElementById('instrumentalTrackSelect'),previous=sel.value;sel.innerHTML='';
@@ -757,60 +765,6 @@ document.getElementById('resetVoice').addEventListener('click',()=>{const d={eqL
 const voicePresets={neutral:{eqLow:0,eqMid:0,eqHigh:0,presence:0,comp:-18,outGain:0},warm:{eqLow:2,eqMid:-1,eqHigh:-1,presence:1,comp:-20,outGain:0},bright:{eqLow:-1,eqMid:0,eqHigh:2,presence:3,comp:-20,outGain:0},cumbia:{eqLow:1,eqMid:-1,eqHigh:2,presence:2,comp:-22,outGain:0},huayno:{eqLow:1,eqMid:1,eqHigh:1,presence:2,comp:-21,outGain:0},christian:{eqLow:0,eqMid:1,eqHigh:1,presence:1,comp:-19,outGain:0}};
 document.getElementById('voicePreset').addEventListener('change',e=>{const preset=voicePresets[e.target.value];if(!preset)return;Object.entries(preset).forEach(([id,value])=>{const control=document.getElementById(id);control.value=value;document.getElementById(id+'Val').textContent=value+' dB'});document.getElementById('processorStatus').textContent='Perfil aplicado. Puedes ajustar los controles y pulsar «Procesar voz».'});
 
-
-
-const pitchNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-// Detector YIN simplificado: diferencia normalizada acumulada y ajuste parabólico.
-function detectPitch(frame,sampleRate){
-  let mean=0;for(let i=0;i<frame.length;i++)mean+=frame[i];mean/=frame.length;
-  let energy=0;for(let i=0;i<frame.length;i++){frame[i]-=mean;energy+=frame[i]*frame[i]}
-  if(energy/frame.length<0.000025)return null;
-  const minLag=Math.max(2,Math.floor(sampleRate/1000));
-  const maxLag=Math.min(Math.floor(sampleRate/70),Math.floor(frame.length/2));
-  const diff=new Float64Array(maxLag+1),cmnd=new Float64Array(maxLag+1);
-  for(let lag=1;lag<=maxLag;lag++){
-    let sum=0,count=0;
-    for(let i=0;i<frame.length-maxLag;i+=2){const d=frame[i]-frame[i+lag];sum+=d*d;count++}
-    diff[lag]=sum/(count||1);
-  }
-  let running=0;cmnd[0]=1;
-  for(let lag=1;lag<=maxLag;lag++){running+=diff[lag];cmnd[lag]=running>0?diff[lag]*lag/running:1}
-  let bestLag=-1,threshold=0.16;
-  for(let lag=minLag;lag<=maxLag;lag++){
-    if(cmnd[lag]<threshold){while(lag+1<=maxLag&&cmnd[lag+1]<cmnd[lag])lag++;bestLag=lag;break}
-  }
-  if(bestLag<0){let best=1;for(let lag=minLag;lag<=maxLag;lag++){if(cmnd[lag]<best){best=cmnd[lag];bestLag=lag}}if(best>0.32)return null}
-  const a=cmnd[Math.max(1,bestLag-1)],b=cmnd[bestLag],c=cmnd[Math.min(maxLag,bestLag+1)];
-  const denominator=2*(2*b-a-c),shift=Math.abs(denominator)>1e-9?(a-c)/denominator:0;
-  const refined=bestLag+Math.max(-0.5,Math.min(0.5,shift));
-  return refined>0?{frequency:sampleRate/refined,confidence:Math.max(0,Math.min(1,1-b))}:null;
-}
-document.getElementById('analyzePitch').addEventListener('click',async()=>{
-  const btn=document.getElementById('analyzePitch'),status=document.getElementById('tunerStatus'),summary=document.getElementById('pitchSummary');
-  if(!currentFile){status.textContent='Primero importa o graba tu voz en el módulo 01.';return}
-  btn.disabled=true;status.textContent='Analizando la voz con el detector mejorado…';
-  try{
-    const decoded=await getContext().decodeAudioData(await currentFile.arrayBuffer()),sr=decoded.sampleRate,total=Math.min(decoded.length,Math.floor(sr*60)),mono=new Float32Array(total);
-    for(let c=0;c<decoded.numberOfChannels;c++){const data=decoded.getChannelData(c);for(let i=0;i<total;i++)mono[i]+=data[i]/decoded.numberOfChannels}
-    const frameSize=2048,hop=Math.floor(sr*.22),measurements=[];
-    for(let start=0;start+frameSize<=total;start+=hop){const result=detectPitch(mono.slice(start,start+frameSize),sr);if(result&&result.frequency>=70&&result.frequency<=1000)measurements.push(result)}
-    if(!measurements.length){
-      document.getElementById('tunerNote').textContent='—';document.getElementById('tunerFrequency').textContent='No se detectó una nota estable';document.getElementById('tunerCents').textContent='';document.getElementById('tunerNeedle').style.left='50%';
-      status.textContent='Prueba con una voz sostenida, clara y sin música de fondo.';summary.textContent='No hubo suficientes fragmentos con tono estable para estimar notas.';return;
-    }
-    const freqs=measurements.map(x=>x.frequency).sort((a,b)=>a-b),median=freqs[Math.floor(freqs.length/2)];
-    const midi=Math.round(69+12*Math.log2(median/440)),target=440*Math.pow(2,(midi-69)/12),cents=Math.round(1200*Math.log2(median/target)),note=pitchNames[((midi%12)+12)%12],octave=Math.floor(midi/12)-1;
-    const confidence=measurements.reduce((sum,x)=>sum+x.confidence,0)/measurements.length;
-    document.getElementById('tunerNote').textContent=note+octave;
-    document.getElementById('tunerFrequency').textContent=median.toFixed(1)+' Hz · referencia '+target.toFixed(1)+' Hz';
-    document.getElementById('tunerCents').textContent=(cents>0?'+':'')+cents+' cents '+(Math.abs(cents)<=5?'· afinada':cents>0?'· algo alta':'· algo baja');
-    document.getElementById('tunerNeedle').style.left=(50+Math.max(-45,Math.min(45,cents)))+'%';
-    status.textContent=measurements.length+' fragmentos analizados · confianza media '+Math.round(confidence*100)+'%.';
-    summary.textContent='Estimación global: '+note+octave+'. Se usa YIN simplificado con ajuste fino de frecuencia. Es una medición orientativa: vibrato, consonantes, reverberación y acompañamiento pueden afectar el resultado.';
-  }catch(err){status.textContent='No se pudo analizar este archivo. Intenta con MP3 o WAV compatible.'}
-  finally{btn.disabled=false}
-});
-document.getElementById('clearPitch').addEventListener('click',()=>{document.getElementById('tunerNote').textContent='—';document.getElementById('tunerFrequency').textContent='Esperando análisis';document.getElementById('tunerCents').textContent='0 cents';document.getElementById('tunerNeedle').style.left='50%';document.getElementById('tunerStatus').textContent='Importa o graba una voz en el módulo 01.';document.getElementById('pitchSummary').textContent='El análisis detecta tono monofónico aproximado.'});
 
 
 // Estimación de tonalidad a partir del espectro/chroma de la pista instrumental.
