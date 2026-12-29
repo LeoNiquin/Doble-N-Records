@@ -459,7 +459,7 @@ function renderTracks(){
   presetSelect.value=t.vocalPreset||'manual';
   presetSelect.addEventListener('change',()=>{applyNiqVocalPreset(t,presetSelect.value);restartFxPlayback();editorStatus.textContent='Preset '+(NIQ_VOCAL_PRESETS[presetSelect.value]?.label||'Manual')+' preparado en '+t.name+'.';renderTracks();if(Number(t.tuneAmount)>0)scheduleTrackAutoTune(t)});
   const presetLabel=document.createElement('label');presetLabel.className='channel-knob vocal-preset-label';presetLabel.textContent='ESTILO VOCAL';presetLabel.append(presetSelect);insert.append(presetLabel);
-  const makeToggle=(label,key)=>{const b=document.createElement('button');b.type='button';b.className='studio-tool fx-toggle';const paint=()=>{const on=t[key]!==false;b.textContent=(on?'● ':'○ ')+label;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))};paint();b.addEventListener('click',()=>{t[key]=t[key]===false;paint();if(key==='fxGate')restartFxPlayback();else updateTrackLive(t)});return b};
+  const makeToggle=(label,key)=>{const b=document.createElement('button');b.type='button';b.className='studio-tool fx-toggle';const paint=()=>{const on=t[key]!==false;b.textContent=(on?'● ':'○ ')+label;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))};paint();b.addEventListener('click',()=>{t[key]=t[key]===false;paint();if(['fxGate','fxReverb','fxDelay'].includes(key))restartFxPlayback();else updateTrackLive(t)});return b};
   const ab=document.createElement('button');ab.type='button';ab.className='studio-tool fx-ab';const paintAB=()=>{ab.textContent=t.fxBypass?'A/B · ORIGINAL':'A/B · PROCESADO';ab.classList.toggle('active',!t.fxBypass);ab.setAttribute('aria-pressed',String(!t.fxBypass))};paintAB();ab.addEventListener('click',()=>{t.fxBypass=!t.fxBypass;paintAB();updateTrackLive(t)});insert.append(ab,makeToggle('EQ · limpieza','fxEq'),makeToggle('De-esser','fxDeEsser'),makeToggle('Saturación','fxSaturation'),makeToggle('Reducción de ruido · puerta','fxGate'),makeToggle('Compresor','fxCompressor'),makeToggle('Reverb · Studio Plate','fxReverb'),makeToggle('Delay · Stereo Echo','fxDelay'));
   insert.append(makeSlider('EQ graves','eqLow',-12,12,.5,t.eqLow),makeSlider('EQ medios','eqMid',-12,12,.5,t.eqMid),makeSlider('EQ agudos','eqHigh',-12,12,.5,t.eqHigh),makeSlider('De-esser','deEsser',0,100,1,t.deEsser),makeSlider('Saturación','saturation',0,100,1,t.saturation),makeSlider('Puerta · umbral','gateThreshold',-60,-20,1,t.gateThreshold),makeSlider('Puerta · reducción','gateReduction',-60,-12,1,t.gateReduction),makeSlider('Compresión','compression',0,100,1,t.compression),makeSlider('Cantidad de reverb','reverbSend',0,.55,.01,t.reverbSend??.22),makeSlider('Cantidad de delay','delaySend',0,.4,.01,t.delaySend??.12));
   const sends=section('CADENA VOCAL · SIN EFECTOS DE TIEMPO');sends.append(makeToggle('EQ de claridad','fxEq'),makeToggle('Control de sibilancia','fxDeEsser'),makeToggle('Compresión','fxCompressor'));
@@ -529,12 +529,12 @@ function createSaturationCurve(amount){
  return curve;
 }
 function scheduleNoiseGate(ctx,t,gate,clip,at,sourceOffset,duration){
- const buffer=t.buffer,sr=buffer.sampleRate,step=Math.max(128,Math.floor(sr*.01)),start=Math.max(0,Math.floor(sourceOffset*sr)),end=Math.min(buffer.length,start+Math.ceil(duration*sr));
+ const buffer=t.buffer,sr=buffer.sampleRate,step=Math.max(256,Math.floor(sr*.03)),start=Math.max(0,Math.floor(sourceOffset*sr)),end=Math.min(buffer.length,start+Math.ceil(duration*sr));
  const threshold=Number(t.gateThreshold??-42),closed=Math.pow(10,Number(t.gateReduction??-35)/20);
  gate.gain.setValueAtTime(1,at);
  for(let p=start;p<end;p+=step){
   const q=Math.min(end,p+step);let sum=0,count=0;
-  for(let ch=0;ch<buffer.numberOfChannels;ch++){const data=buffer.getChannelData(ch);for(let i=p;i<q;i+=2){const v=data[i];sum+=v*v;count++}}
+  for(let ch=0;ch<buffer.numberOfChannels;ch++){const data=buffer.getChannelData(ch);for(let i=p;i<q;i+=4){const v=data[i];sum+=v*v;count++}}
   const db=20*Math.log10(Math.sqrt(sum/Math.max(1,count))+1e-8),target=db>=threshold?1:closed;
   gate.gain.setTargetAtTime(target,at+(p-start)/sr,target===1?.008:.045);
  }
@@ -547,12 +547,16 @@ function connectChannelInserts(ctx,t,eqOutput,comp,pan,gate,clip,at,sourceOffset
  shaper.curve=createSaturationCurve(t.fxBypass||t.fxSaturation===false?0:(t.saturation||0));shaper.oversample='2x';
  eqOutput.connect(deEsser).connect(shaper);
  if(t.fxBypass||t.fxGate===false)shaper.connect(comp);else{shaper.connect(gate);scheduleNoiseGate(ctx,t,gate,clip,at,sourceOffset,duration);gate.connect(comp)}
- const reverb=ctx.createConvolver(),reverbWet=ctx.createGain(),reverbTone=ctx.createBiquadFilter();
- reverb.buffer=getNiqReverbImpulse(ctx);reverbTone.type='lowpass';reverbTone.frequency.value=10500;reverbWet.gain.value=(t.fxBypass||t.fxReverb!==true)?0:Number(t.reverbSend??.22);
- comp.connect(reverb).connect(reverbTone).connect(reverbWet).connect(pan);live.reverbWet=reverbWet;
- const delay=ctx.createDelay(1.5),feedback=ctx.createGain(),delayTone=ctx.createBiquadFilter(),delayWet=ctx.createGain();
- delay.delayTime.value=.32;feedback.gain.value=.28;delayTone.type='lowpass';delayTone.frequency.value=7800;delayWet.gain.value=(t.fxBypass||t.fxDelay!==true)?0:Number(t.delaySend??.12);
- comp.connect(delay);delay.connect(delayTone).connect(delayWet).connect(pan);delayTone.connect(feedback).connect(delay);live.delayWet=delayWet;
+ if(!t.fxBypass&&t.fxReverb===true){
+  const reverb=ctx.createConvolver(),reverbWet=ctx.createGain(),reverbTone=ctx.createBiquadFilter();
+  reverb.buffer=getNiqReverbImpulse(ctx);reverbTone.type='lowpass';reverbTone.frequency.value=10500;reverbWet.gain.value=Number(t.reverbSend??.22);
+  comp.connect(reverb).connect(reverbTone).connect(reverbWet).connect(pan);live.reverbWet=reverbWet;
+ }
+ if(!t.fxBypass&&t.fxDelay===true){
+  const delay=ctx.createDelay(1.5),feedback=ctx.createGain(),delayTone=ctx.createBiquadFilter(),delayWet=ctx.createGain();
+  delay.delayTime.value=.32;feedback.gain.value=.28;delayTone.type='lowpass';delayTone.frequency.value=7800;delayWet.gain.value=Number(t.delaySend??.12);
+  comp.connect(delay);delay.connect(delayTone).connect(delayWet).connect(pan);delayTone.connect(feedback).connect(delay);live.delayWet=delayWet;
+ }
  comp.connect(pan);
  return live;
 }
@@ -609,7 +613,8 @@ function updateMixerMeters(){
   const db=peak>0?Math.max(-60,20*Math.log10(peak)):-Infinity,out=row.querySelector('.channel-meter-wrap small');if(out)out.textContent=Number.isFinite(db)?db.toFixed(1)+' dB':'−∞ dB';
  });
 }
-function updateClock(){if(!isPlaying)return;playheadSeconds=Math.max(0,getContext().currentTime-mixStart);mixTime.textContent=fmt(playheadSeconds);drawArrangementPlayhead();updateMixerMeters();rafId=requestAnimationFrame(updateClock)}
+let lastMixerMeterPaint=0;
+function updateClock(){if(!isPlaying)return;const now=performance.now();playheadSeconds=Math.max(0,getContext().currentTime-mixStart);mixTime.textContent=fmt(playheadSeconds);drawArrangementPlayhead();if(now-lastMixerMeterPaint>=66){updateMixerMeters();lastMixerMeterPaint=now}rafId=requestAnimationFrame(updateClock)}
 async function playMix(){if(!tracks.length)return;const ctx=getContext();await ctx.resume();try{await ensureNiqTuneWorklet(ctx)}catch(err){niqTuneAvailable=false;editorStatus.textContent='Afinador en tiempo real no disponible: '+err.message+' · reproducción sin corrección.'}if(playheadSeconds>=arrangementLength()-0.1){playheadSeconds=0;drawArrangementPlayhead()}stopMix();mixStart=ctx.currentTime-playheadSeconds;activeSources=createMixGraph(ctx,ctx.destination,ctx.currentTime,playheadSeconds);if(!activeSources.length){playheadSeconds=0;mixTime.textContent='00:00';editorStatus.textContent='No hay clips reproducibles en este punto. La reproducción volvió al inicio.';return}isPlaying=true;playBtn.disabled=true;stopBtnMix.disabled=false;updateClock();setTimeout(()=>{if(isPlaying)stopMix()},Math.max(0,arrangementLength()-playheadSeconds)*1000+3500)}
 playBtn.addEventListener('click',playMix);stopBtnMix.addEventListener('click',stopMix);
 document.addEventListener('keydown',e=>{
