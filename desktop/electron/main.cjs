@@ -23,6 +23,32 @@ ipcMain.handle("niq-vst3:scan", async () => {
   }
 });
 
+function hostTestPath() {
+  return app.isPackaged
+    ? path.join(process.resourcesPath, "native", "niq-vst3-host-test.exe")
+    : path.resolve(__dirname, "../build-native/Release/niq-vst3-host-test.exe");
+}
+
+ipcMain.handle("niq-vst3:test", async (_event, request) => {
+  const exe = hostTestPath();
+  const pluginPath = typeof request?.path === "string" ? request.path : "";
+  const classId = typeof request?.classId === "string" ? request.classId : "";
+  if (!pluginPath.toLowerCase().endsWith(".vst3") || !classId || classId.length > 128) {
+    return { ok: false, error: "Datos del plugin no válidos." };
+  }
+  if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el motor de prueba VST3." };
+  try {
+    const { stdout, stderr } = await runFile(exe, [pluginPath, classId], {
+      windowsHide: true, timeout: 30000, maxBuffer: 1024 * 1024
+    });
+    const line = stdout.split(/\\r?\\n/).find(value => value.trim().startsWith("{"));
+    if (!line) return { ok: false, error: stderr.trim() || "El plugin no devolvió confirmación de procesamiento." };
+    return JSON.parse(line);
+  } catch (error) {
+    return { ok: false, error: String(error.stderr || error.message || error).slice(0, 600) };
+  }
+});
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1500, height: 940, minWidth: 1050, minHeight: 700,
