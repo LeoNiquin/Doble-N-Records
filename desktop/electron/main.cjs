@@ -2,7 +2,7 @@ const { app, BrowserWindow, shell, ipcMain } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const { execFile } = require("node:child_process");
-const { promisify } = require("node:util");
+const { promisify } = require("node:util");\nconst { WebSocketServer } = require("ws");
 const runFile = promisify(execFile);
 
 function scannerPath() {
@@ -29,12 +29,33 @@ function hostTestPath() {
     : path.resolve(__dirname, "../build-native/Release/niq-vst3-host-test.exe");
 }
 
-ipcMain.handle("niq-vst3:test", async (_event, request) => {
+ipcMain.handle("niq-vst3:test", (_event, request) => testPlugin(request));
+
+const allowedWebOrigin = "https://leoniquin.github.io";
+const approvedPlugins = new Set();
+
+async function scanPlugins() {
+  const exe = scannerPath();
+  if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el escáner VST3." };
+  try {
+    const { stdout } = await runFile(exe, [], { windowsHide: true, timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
+    const rows = stdout.split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+    const plugins = rows.filter(row => row.type === "plugin");
+    approvedPlugins.clear();
+    for (const plugin of plugins) approvedPlugins.add(plugin.path + "|" + plugin.classId);
+    return { ok: true, plugins, summary: rows.find(row => row.type === "scan-complete") || {} };
+  } catch (error) {
+    return { ok: false, error: String(error.message || error).slice(0, 500) };
+  }
+}
+
+async function testPlugin(request) {
   const exe = hostTestPath();
   const pluginPath = typeof request?.path === "string" ? request.path : "";
   const classId = typeof request?.classId === "string" ? request.classId : "";
-  if (!pluginPath.toLowerCase().endsWith(".vst3") || !classId || classId.length > 128) {
-    return { ok: false, error: "Datos del plugin no válidos." };
+  if (!pluginPath.toLowerCase().endsWith(".vst3") || !classId || classId.length > 128 ||
+      !approvedPlugins.has(pluginPath + "|" + classId)) {
+    return { ok: false, error: "Plugin no autorizado: vuelve a escanear los VST3 instalados." };
   }
   if (!fs.existsSync(exe)) return { ok: false, error: "No se encontró el motor de prueba VST3." };
   try {
@@ -42,12 +63,34 @@ ipcMain.handle("niq-vst3:test", async (_event, request) => {
       windowsHide: true, timeout: 30000, maxBuffer: 1024 * 1024
     });
     const line = stdout.split(/\\r?\\n/).find(value => value.trim().startsWith("{"));
-    if (!line) return { ok: false, error: stderr.trim() || "El plugin no devolvió confirmación de procesamiento." };
+    if (!line) return { ok: false, error: stderr.trim() || "El plugin no confirmó el procesamiento." };
     return JSON.parse(line);
   } catch (error) {
     return { ok: false, error: String(error.stderr || error.message || error).slice(0, 600) };
   }
-});
+}
+
+function startWebBridge() {
+  const server = new WebSocketServer({
+    host: "127.0.0.1",
+    port: 17343,
+    verifyClient: ({ origin }) => origin === allowedWebOrigin
+  });
+  server.on("connection", socket => {
+    socket.on("message", async raw => {
+      let message;
+      try { message = JSON.parse(raw.toString()); } catch (_) { return; }
+      const id = typeof message.id === "string" ? message.id : "";
+      let result;
+      if (message.action === "scan") result = await scanPlugins();
+      else if (message.action === "test") result = await testPlugin(message.plugin);
+      else result = { ok: false, error: "Acción no reconocida." };
+      if (socket.readyState === 1) socket.send(JSON.stringify({ id, ...result }));
+    });
+  });
+  server.on("error", error => console.error("VST3 web bridge:", error.message));
+  return server;
+}
 
 function createWindow() {
   const win = new BrowserWindow({
