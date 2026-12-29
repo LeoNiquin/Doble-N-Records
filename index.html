@@ -115,7 +115,7 @@ html{scroll-behavior:smooth;scroll-padding-top:22px}
 .transport-group{display:flex;gap:8px;flex-wrap:wrap}.transport-btn{border:1px solid #514a3e!important;border-radius:8px!important;background:#26232a!important;color:#eee!important;padding:12px 15px!important;font-size:11px!important;font-weight:700!important}.transport-btn.transport-main{background:linear-gradient(120deg,#f0cf8b,#c99b4e)!important;color:#17120a!important;border:0!important}
 .transport-readout{display:flex!important;flex-direction:column!important;gap:4px!important;text-align:right}.transport-readout span,.transport-readout small{font-size:9px!important;color:#999!important;letter-spacing:.1em}.transport-readout strong{font-size:12px!important;color:#f1d28f!important}
 .studio-workspace{display:grid;gap:14px;margin:0 0 24px}.studio-actions-main{position:relative}
-#multiFiles{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.audio-import-control{position:relative;display:inline-flex;align-items:center;justify-content:center}.audio-import-control #multiFiles{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;z-index:5;display:block;clip:auto;overflow:hidden}
 .studio-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#202025;border:1px solid #3b3940;border-radius:10px}
 .studio-actions-main,.studio-actions-transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.studio-action,.studio-tool{border:1px solid #4a4850;background:#303037;color:#eee;border-radius:6px;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}.studio-action-primary{background:linear-gradient(120deg,#f0cf8b,#c99b4e);color:#17120a;border:0}.studio-action:disabled,.studio-tool:disabled{opacity:.4;cursor:not-allowed}
 .studio-session-readout{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:125px}.studio-session-readout strong{font-size:11px;color:#f1d28f}.studio-session-readout span{font-size:9px;color:#999}
@@ -260,10 +260,9 @@ body{background:#101014}
   <section class="studio-workspace" id="mezcla" aria-label="Estudio vocal integrado">
   <div class="studio-actions">
     <div class="studio-actions-main">
-      <button class="studio-action studio-action-primary" type="button" id="workImport">＋ IMPORTAR AUDIO</button>
+      <span class="audio-import-control"><button class="studio-action studio-action-primary" type="button" id="workImport" tabindex="-1" aria-hidden="true">＋ IMPORTAR AUDIO</button><input id="multiFiles" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.flac,.webm,.aiff" multiple aria-label="Seleccionar archivos de audio"></span>
       <button class="studio-action" type="button" id="workRecord">● GRABAR VOZ</button>
       <button class="studio-action" type="button" id="openMixer">▤ MIX</button>
-      <input id="multiFiles" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.flac,.webm" multiple aria-label="Seleccionar archivos de audio" tabindex="-1">
     </div>
     <div class="studio-actions-transport">
       <button class="studio-action" type="button" id="workPlay">▶</button>
