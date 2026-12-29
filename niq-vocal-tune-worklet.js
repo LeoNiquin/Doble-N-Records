@@ -73,6 +73,7 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     this.channels = [new NiqGrainVoice(), new NiqGrainVoice()];
     this.frame = new Float32Array(512);
     this.frameWrite = 0;
+    this.frameReady = false;
     this.samplesSinceAnalysis = 0;
     this.previousInput = 0;
     this.decimation = 0;
@@ -100,7 +101,7 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
     const frame = this.frame;
     const size = frame.length;
     const minLag = Math.max(12, Math.floor(sampleRate / 2 / 1000));
-    const maxLag = Math.min(300, Math.floor(sampleRate / 2 / 75));
+    const maxLag = Math.min(320, Math.floor(sampleRate / 2 / 75));
     let bestLag = -1;
     let bestScore = Infinity;
     let totalEnergy = 0;
@@ -154,13 +155,14 @@ class NiqVocalTuneProcessor extends AudioWorkletProcessor {
       if (this.decimation === 0) {
         this.frame[this.frameWrite++] = mono;
         if (this.frameWrite >= this.frame.length) {
+          this.frameReady = true;
           this.frame.copyWithin(0, 64);
           this.frameWrite = this.frame.length - 64;
         }
         this.samplesSinceAnalysis += 2;
         if (this.samplesSinceAnalysis >= 256) {
           this.samplesSinceAnalysis = 0;
-          this.analyzePitch();
+          if (this.frameReady) this.analyzePitch();
         }
       }
       this.currentRatio += (this.heldRatio - this.currentRatio) * chase;
