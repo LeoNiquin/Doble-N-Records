@@ -1,0 +1,46 @@
+name: Web syntax check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "niq-vocal-tune-worklet.js"
+      - ".github/workflows/web-check.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "niq-vocal-tune-worklet.js"
+      - ".github/workflows/web-check.yml"
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract and validate inline scripts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script\\s*>", html, re.I | re.S)
+          if not scripts:
+              raise SystemExit("No se encontraron scripts inline en index.html")
+          for i, script in enumerate(scripts, 1):
+              Path(f"/tmp/web-inline-{i}.js").write_text(script, encoding="utf-8")
+          print(f"Se encontraron {len(scripts)} scripts inline.")
+          PY
+          for file in /tmp/web-inline-*.js; do
+            echo "Validando $file"
+            node --check "$file"
+          done
+      - name: Validate vocal tuning worklet syntax
+        run: node --check niq-vocal-tune-worklet.js
