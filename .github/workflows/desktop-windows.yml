@@ -31,7 +31,7 @@ jobs:
         shell: pwsh
         run: |
           cmake -S . -B build-native -A x64 -DCMAKE_BUILD_TYPE=Release
-          cmake --build build-native --config Release --target niq-vst3-scan niq-vst3-host-test
+          cmake --build build-native --config Release --target niq-vst3-scan niq-vst3-host-test niq-vst3-process
 
       - name: Install desktop dependencies
         run: npm install
