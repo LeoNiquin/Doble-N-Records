@@ -108,21 +108,11 @@ int main(int argc, char** argv) {
         return 13;
     }
 
-    std::vector<std::vector<Sample32>> inputs;
-    std::vector<std::vector<Sample32>> outputs;
     for (int32 b = 0; b < data.numInputs; ++b) {
         for (int32 c = 0; c < data.inputs[b].numChannels; ++c) {
-            inputs.emplace_back(128, 0.0f);
-            auto& buffer = inputs.back();
-            for (std::size_t n = 0; n < buffer.size(); ++n)
+            auto* buffer = data.inputs[b].channelBuffers32[c];
+            for (int32 n = 0; n < 128; ++n)
                 buffer[n] = 0.08f * std::sin(2.0 * 3.141592653589793 * 440.0 * static_cast<double>(n) / 48000.0);
-            data.inputs[b].channelBuffers32[c] = buffer.data();
-        }
-    }
-    for (int32 b = 0; b < data.numOutputs; ++b) {
-        for (int32 c = 0; c < data.outputs[b].numChannels; ++c) {
-            outputs.emplace_back(128, 0.0f);
-            data.outputs[b].channelBuffers32[c] = outputs.back().data();
         }
     }
 
