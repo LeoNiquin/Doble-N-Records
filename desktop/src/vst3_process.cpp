@@ -47,12 +47,19 @@ static bool readWav(const std::string& path, Wav& w) {
 }
 static bool writeWav(const std::string& path,const Wav& w) {
  std::ofstream f(path,std::ios::binary); if(!f)return false;
- const uint32_t bytes=(uint32_t)(w.samples.size()*2), rate=(uint32_t)w.rate;
+ // Mantener la salida del VST3 en PCM de 24 bits: evita reducir a 16 bits
+ // cada inserto de la cadena y conserva mejor el margen dinámico de la voz.
+ constexpr uint32_t bytesPerSample=3;
+ const uint32_t bytes=(uint32_t)(w.samples.size()*bytesPerSample), rate=(uint32_t)w.rate;
  f.write("RIFF",4); uint32_t size=36+bytes; f.write((char*)&size,4); f.write("WAVEfmt ",8);
- uint32_t fmtSize=16; uint16_t format=1,ch=(uint16_t)w.channels,bits=16,align=ch*2; uint32_t byteRate=rate*align;
+ uint32_t fmtSize=16; uint16_t format=1,ch=(uint16_t)w.channels,bits=24,align=ch*bytesPerSample; uint32_t byteRate=rate*align;
  f.write((char*)&fmtSize,4); f.write((char*)&format,2); f.write((char*)&ch,2); f.write((char*)&rate,4); f.write((char*)&byteRate,4); f.write((char*)&align,2); f.write((char*)&bits,2);
  f.write("data",4); f.write((char*)&bytes,4);
- for(float x:w.samples){ int v=(int)std::lrint(std::clamp(x,-1.0f,0.999969f)*32768.0f); int16_t s=(int16_t)v; f.write((char*)&s,2); }
+ for(float x:w.samples){
+  const int32_t v=(int32_t)std::lrint((double)std::clamp(x,-1.0f,0.99999988f)*8388608.0);
+  const unsigned char packed[3]={static_cast<unsigned char>(v&0xff),static_cast<unsigned char>((v>>8)&0xff),static_cast<unsigned char>((v>>16)&0xff)};
+  f.write(reinterpret_cast<const char*>(packed),3);
+ }
  return bool(f);
 }
 int main(int argc,char** argv){
