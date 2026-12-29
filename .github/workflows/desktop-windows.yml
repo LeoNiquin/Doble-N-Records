@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configure native dependencies and build VST3 scanner
+        shell: pwsh
+        run: |
+          cmake -S . -B build-native -A x64 -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-native --config Release --target niq-vst3-scan
+
       - name: Install desktop dependencies
         run: npm install
 
