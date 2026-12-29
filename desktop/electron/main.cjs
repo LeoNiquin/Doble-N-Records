@@ -20,6 +20,9 @@ function createWindow() {
   const packagedPage = path.join(process.resourcesPath, "web", "index.html");
   const devPage = path.resolve(__dirname, "../../index.html");
   win.loadFile(app.isPackaged ? packagedPage : devPage);
+  win.webContents.on("dom-ready", () => {
+    win.webContents.executeJavaScript("document.documentElement.classList.add(\u0027niq-desktop-app\u0027)").catch(() => {});
+  });
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith("https:")) shell.openExternal(url);
