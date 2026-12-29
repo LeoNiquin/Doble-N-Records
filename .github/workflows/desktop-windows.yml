@@ -7,6 +7,9 @@ on:
       - "desktop/**"
       - ".github/workflows/desktop-windows.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -20,10 +23,24 @@ jobs:
       - name: Build
         run: cmake --build desktop/build --config Release
 
-      - name: Upload prototype
+      - name: Upload prototype artifact
         uses: actions/upload-artifact@v4
         with:
           name: niq-studio-audio-windows-x64
           path: desktop/build/Release/niq-studio-audio.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish downloadable Windows test EXE
+        if: contains(github.event.head_commit.message, '[publicar-exe]')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-prueba
+          name: NIQ Studio - EXE de prueba
+          body: |
+            Compilación de prueba para Windows x64.
+            Esta versión es un prototipo de audio nativo; todavía no es el DAW completo ni incluye alojamiento de plugins VST3.
+          files: desktop/build/Release/niq-studio-audio.exe
+          overwrite_files: true
+          prerelease: true
+          make_latest: false
