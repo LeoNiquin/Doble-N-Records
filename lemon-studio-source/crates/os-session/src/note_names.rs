@@ -11,15 +11,15 @@
 use crate::prefs; // This code is a part of L e m o n S t u d i o.
 
 /// The white keys C D E F G A B in each Note names scheme (English, Germanic, Solfege).
-const WHITE: [&str; 7] = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"];
+const WHITE: [[&str; 7]; 3] = [["C", "D", "E", "F", "G", "A", "B"], ["C", "D", "E", "F", "G", "A", "H"], ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]];
 
 /// Pitch class -> its white key, or the white key below a black one.
 const BELOW: [usize; 12] = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
 
 /// The name of `key`'s pitch class (no octave) in scheme `scheme` (index of a Note names choice), with flats or sharps.
-pub fn pitch_name(key: i32, _scheme: usize, flats: bool) -> String {
+pub fn pitch_name(key: i32, scheme: usize, flats: bool) -> String {
     let pc = key.rem_euclid(12) as usize;
-    let white = &WHITE;
+    let white = &WHITE[scheme.min(WHITE.len() - 1)];
     match (matches!(pc, 1 | 3 | 6 | 8 | 10), flats) {
         (false, _) => white[BELOW[pc]].to_string(),
         (true, false) => format!("{}#", white[BELOW[pc]]),
