@@ -162,3 +162,36 @@ mod tests {
         assert_eq!(stats.rms, 0.0);
     }
 }
+
+
+/// Selected Lemon Studio DSP modules reused under their original GPL-3.0-or-later notices.
+pub mod lemon_dsp {
+    pub mod glide;
+    pub mod level;
+    pub mod mixer;
+}
+
+/// Apply Lemon Studio's stereo mixer fader matrix to an interleaved stereo channel.
+/// Volume uses the original 0..16000 scale (12800 = unity); pan uses -6400..6400.
+pub fn apply_lemon_channel_fader(
+    samples: &mut [f32],
+    volume: i32,
+    pan: i32,
+    stereo_separation: i32,
+    enabled: bool,
+) -> Result<(), AudioError> {
+    validate_layout(samples.len(), 2)?;
+    let [ll, rl, rr, lr] = lemon_dsp::mixer::fader_matrix(
+        volume,
+        pan,
+        stereo_separation,
+        enabled,
+    );
+    for frame in samples.chunks_exact_mut(2) {
+        let left = frame[0];
+        let right = frame[1];
+        frame[0] = ll * left + rl * right;
+        frame[1] = rr * right + lr * left;
+    }
+    Ok(())
+}
