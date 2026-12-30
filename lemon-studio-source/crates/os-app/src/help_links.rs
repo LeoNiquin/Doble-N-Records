@@ -17,11 +17,11 @@ pub const SOURCE_CODE_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records"
 
 /// HELP ▸ Tutorials ▸, as (entry, page): the wiki's pages for starting out, in the order it gives them.
 pub const TUTORIALS: [(&str, &str); 5] = [
-    ("Start here", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/"),
-    ("Set up your audio", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/audio-setup/"),
-    ("A tour of the window", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/tour/"),
-    ("Your first song", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/first-song/"),
-    ("Command-line rendering", "https://github.com/LeoNiquin/Doble-N-Recordsreference/command-line-rendering/"),
+    ("Start here", "https://github.com/LeoNiquin/Doble-N-Records"),
+    ("Set up your audio", "https://github.com/LeoNiquin/Doble-N-Recordsaudio-setup/"),
+    ("A tour of the window", "https://github.com/LeoNiquin/Doble-N-Recordstour/"),
+    ("Your first song", "https://github.com/LeoNiquin/Doble-N-Recordsfirst-song/"),
+    ("Command-line rendering", "https://github.com/LeoNiquin/Doble-N-Records"),
 ];
 
 /// The wiki's overview of Lemon Studio's own plugins.
@@ -63,11 +63,8 @@ const PLUGIN_PAGES: [(&str, &str); 29] = [
 
 /// A plugin menu's Help for Lemon Studio's own plugin `name`: its page in the wiki, or the wiki's overview of them if
 /// it has none.
-pub fn plugin_page(name: &str) -> String {
-    match PLUGIN_PAGES.iter().find(|&&(plugin, _)| plugin == name) {
-        Some((_, page)) => format!("{PLUGINS_URL}{page}/"),
-        None => PLUGINS_URL.to_owned(),
-    }
+pub fn plugin_page(_name: &str) -> String {
+    PLUGINS_URL.to_owned()
 }
 
 /// HELP ▸ Tutorials ▸'s entries.
