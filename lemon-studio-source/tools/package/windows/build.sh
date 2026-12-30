@@ -27,8 +27,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
 
 case "$channel" in
-  stable) base=LemonStudio icon="$root/crates/os-app/assets/lemonstudio.ico" ;;
-  nightly) base=LemonStudioNightly icon="$root/crates/os-app/assets/lemonstudio-nightly.ico" ;;
+  stable) base=DobleNRecords icon="$root/crates/os-app/assets/lemonstudio.ico" ;;
+  nightly) base=DobleNRecordsNightly icon="$root/crates/os-app/assets/lemonstudio-nightly.ico" ;;
   *) echo "channel must be stable or nightly, not $channel" >&2; exit 2 ;;
 esac
 
@@ -69,7 +69,7 @@ art="$here/art/$channel"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# The program goes in under its own name, LemonStudio(Nightly).exe; Package.wxs names it.
+# The program goes in under its Doble N Records executable name; Package.wxs names it.
 wix build -arch x64 -ext WixToolset.Util.wixext \
   -d Channel="$channel" -d Version="$version" -d MsiVersion="$msiversion" \
   -d ProgramFile="$(win "$program")" -d Plugins="$(win "$plugins")" -d Probe="$probe" -d Art="$(win "$art")" -d Icon="$(win "$icon")" \
