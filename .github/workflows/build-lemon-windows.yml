@@ -32,6 +32,12 @@ jobs:
       - name: Checkout imported Lemon Studio source
         uses: actions/checkout@v4
 
+      - name: Generate Doble N Records application icons
+        working-directory: lemon-studio-source
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python tools/logo/gen.py --brand-icon
+
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
 

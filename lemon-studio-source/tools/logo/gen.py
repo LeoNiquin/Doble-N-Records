@@ -119,7 +119,39 @@ def write_icons(bitmap, name):
     imgs[0].save(os.path.join(ASSETS, name + ".png"))
 
 
+def write_brand_icons():
+    """Build the Doble N app icon for the executable, taskbar and desktop entry."""
+    from PIL import Image, ImageDraw
+
+    side = 1024
+    im = Image.new("RGBA", (side, side), (7, 10, 15, 255))
+    d = ImageDraw.Draw(im)
+    d.ellipse((28, 28, 996, 996), fill=(13, 19, 26, 255), outline=(55, 68, 78, 255), width=22)
+    d.ellipse((70, 70, 954, 954), outline=(17, 132, 79, 255), width=10)
+    # The two angular N strokes from the approved Doble N Records monogram.
+    paths = [
+        [(245, 650), (245, 270), (445, 650), (445, 270)],
+        [(555, 650), (555, 270), (755, 650), (755, 270)],
+    ]
+    for points in paths:
+        d.line(points, fill=(3, 65, 40, 255), width=94, joint="curve")
+        d.line(points, fill=(19, 177, 102, 255), width=66, joint="curve")
+        d.line([(x - 5, y - 5) for x, y in points], fill=(139, 255, 193, 255), width=8, joint="curve")
+    d.line((465, 720, 535, 720), fill=(138, 255, 193, 255), width=9)
+    for x, y0, y1 in [(350, 755, 789), (390, 740, 804), (431, 750, 794),
+                      (472, 728, 816), (513, 746, 798), (554, 735, 809), (595, 755, 789)]:
+        d.rounded_rectangle((x, y0, x + 18, y1), radius=9, fill=(138, 255, 193, 255))
+    sizes = (256, 128, 64, 48, 40, 32, 24, 20, 16)
+    imgs = [im.resize((s, s), Image.Resampling.LANCZOS) for s in sizes]
+    for name in ("lemonstudio", "lemonstudio-nightly"):
+        imgs[0].save(os.path.join(ASSETS, name + ".ico"), sizes=[(s, s) for s in sizes], append_images=imgs[1:])
+        imgs[0].save(os.path.join(ASSETS, name + ".png"))
+
+
 def main():
+    if "--brand-icon" in sys.argv[1:]:
+        write_brand_icons()
+        return
     write_rs()
     if "--rs" not in sys.argv[1:]:
         write_icons("icon-lemon.png", "lemonstudio")

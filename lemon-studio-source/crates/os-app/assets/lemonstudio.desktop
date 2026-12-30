@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Lemon Studio
-GenericName=Digital Audio Workstation
-Comment=Pattern-based music production
+Name=Doble N Records
+GenericName=Estudio de grabación digital
+Comment=Estudio de grabación y producción musical
 Exec=lemonstudio %f
 Icon=lemonstudio
 Terminal=false
