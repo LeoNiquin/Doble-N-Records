@@ -325,7 +325,7 @@ fn update_lines() -> Vec<Row> {
 /// MIDI: lists the devices again (`App::midi_refresh`); Update MIDI scripts stays greyed with its reason.
 pub const REFRESH_MIDI: &str = "Actualizar lista de dispositivos";
 pub const UPDATE_SCRIPTS: &str = "Actualizar scripts MIDI";
-const NO_SCRIPTS: &str = "Lemon Studio has no MIDI scripts";
+const NO_SCRIPTS: &str = "Doble N Records no tiene scripts MIDI";
 /// MIDI: Performance mode MIDI channel stays greyed with its reason.
 
 /// `LIVE`, and the checks declared in `crate::prefs`.
@@ -350,7 +350,7 @@ pub const BUFFER_LENGTH: &str = "Tamaño del búfer";
 pub const MODE: &str = "Modo";
 pub const MODE_SHARED: &str = "Compartido (otros programas también reproducen)";
 #[cfg(not(target_os = "linux"))]
-pub const MODE_EXCLUSIVE: &str = "Exclusive (Lemon Studio alone, smaller buffers)";
+pub const MODE_EXCLUSIVE: &str = "Exclusivo (solo Doble N Records, búfer más pequeño)";
 #[cfg(target_os = "linux")]
 pub const MODE_EXCLUSIVE: &str = "Exclusive (ALSA directly, past the sound server)";
 /// Linux: as a client of the JACK server (`audio_cfg::AudioCfg::jack`).
@@ -654,15 +654,15 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                         let device = st.audio.device.as_deref().unwrap_or("the default device");
                         let alone = exclusive.then(|| {
                             let line = if cfg!(windows) {
-                                format!("Other programs can't play on {device} while Lemon Studio has it open.")
+                                format!("Otros programas no pueden reproducir en {device} mientras Doble N Records lo tenga abierto.")
                             } else {
-                                format!("Other programs can't play on {device} while Lemon Studio has it open through ALSA (it lets go once nothing plays).")
+                                format!("Otros programas no pueden reproducir en {device} mientras Doble N Records lo tenga abierto mediante ALSA (lo libera cuando no reproduce nada).")
                             };
                             Text(line, true)
                         });
                         // JACK: its server sets the rate and buffer length; the ports connect to the system's own.
                         let jack = st.audio.jack().then(|| {
-                            Text("Lemon Studio plays as a JACK client at the server's rate and buffer length (set them in the server, e.g. qjackctl); its ports connect to the system playback and capture ports. With no JACK server running it plays as in shared mode.".into(), true)
+                            Text("Doble N Records funciona como cliente JACK con la frecuencia y el búfer del servidor (configúralos allí, por ejemplo con qjackctl); sus puertos se conectan a las entradas y salidas del sistema. Sin un servidor JACK, funciona en modo compartido.".into(), true)
                         });
                         std::iter::once(mode).chain(alone).chain(jack).collect()
                     } else {
@@ -963,7 +963,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
         }
         DEBUG => {
             let mut lines = vec![
-                format!("Lemon Studio {}", crate::version::text()),
+                format!("Doble N Records {}", crate::version::text()),
                 format!("Project: {}", s.session.path.as_ref().map_or("(new project)".into(), |p| p.display().to_string())),
                 format!("Saved by: {}", s.session.project.saved_by),
                 format!("PPQ {}, tempo {:.3}", s.session.project.ppq, s.tempo()),
@@ -1011,12 +1011,12 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
             .flatten()
             .collect()),
             g("Licence", vec![
-                Big("Lemon Studio needs no account.".into()),
-                txt("It is free software: you can redistribute it and/or modify it under the terms"),
-                txt("of the GNU General Public License, version 3 or (at your option) any later version."),
-                txt("It comes with ABSOLUTELY NO WARRANTY. Licence: https://www.gnu.org/licenses/"),
-                txt("No registration and no usage data. Release builds ask GitHub for updates"),
-                txt("(Settings > General > Updates); a build from source never goes online."),
+                Big("Doble N Records no requiere una cuenta.".into()),
+                txt("Es software libre: puedes redistribuirlo o modificarlo conforme a los términos"),
+                txt("de la Licencia Pública General GNU, versión 3 o, si lo prefieres, cualquier versión posterior."),
+                txt("Se distribuye SIN NINGUNA GARANTÍA. Licencia: https://www.gnu.org/licenses/"),
+                txt("No requiere registro ni recopila datos de uso. Las versiones publicadas consultan GitHub para buscar actualizaciones"),
+                txt("(Ajustes > General > Actualizaciones); las compilaciones desde el código fuente no se conectan."),
             ]),
         ],
     }
