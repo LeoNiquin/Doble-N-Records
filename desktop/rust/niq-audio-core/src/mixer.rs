@@ -89,7 +89,7 @@ impl MixerChannel {
     /// Runs each active insert in order, using Lemon Studio's dry/wet slot blend,
     /// then applies Lemon Studio's stereo fader matrix to the channel output.
     /// The callback must process the supplied wet buffer in place for the given insert ID.
-    pub fn process<F>(&self, samples: &mut [f32], mut process_insert: F) -> Result<(), MixerError>
+    pub fn process<F>(&mut self, samples: &mut [f32], mut process_insert: F) -> Result<(), MixerError>
     where
         F: FnMut(&str, &mut [f32]),
     {
