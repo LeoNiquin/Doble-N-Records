@@ -105,12 +105,19 @@ pub fn scan_in_child(path: &Path, format: Format) -> Scanned {
             }
         });
     }
-    let line = match rx.recv_timeout(TIMEOUT) {
+    // Waves WaveShell enumerates a large set of licensed plug-in classes and can take
+    // substantially longer than a regular VST3 module to finish its scan.
+    let timeout = if path.file_name().is_some_and(|n| n.to_string_lossy().to_ascii_lowercase().contains("waveshell")) {
+        Duration::from_secs(120)
+    } else {
+        TIMEOUT
+    };
+    let line = match rx.recv_timeout(timeout) {
         Ok(l) => Some(l),
         Err(mpsc::RecvTimeoutError::Timeout) => {
             let _ = child.kill();
             let _ = child.wait();
-            return Scanned::failed(Status::Timeout, format!("still loading after {} s", TIMEOUT.as_secs()));
+            return Scanned::failed(Status::Timeout, format!("still loading after {} s", timeout.as_secs()));
         }
         Err(mpsc::RecvTimeoutError::Disconnected) => None,
     };
