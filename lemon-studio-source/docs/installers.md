@@ -18,7 +18,7 @@ Linux launchers from being lost.
 | Linux | `LemonStudio.AppImage` | The updater replaces the AppImage |
 | macOS | `LemonStudio.dmg`, dragged to Applications | The updater replaces `Lemon Studio.app` (from the release's zip) |
 
-A nightly is a separate program with its own name everywhere: `LemonStudioNightly.msi`,
+A nightly is a separate program with its own name everywhere: `DobleNRecordsNightly.msi`,
 `LemonStudioNightly.AppImage`, `LemonStudioNightly.dmg`, installed beside Lemon Studio rather than over it. The two can
 be installed at the same time: each has its own folder, shortcuts, taskbar identity, install record and update
 downloads, and installing, updating or uninstalling one never touches the other's. The only thing they share is the
@@ -32,8 +32,8 @@ downloads them itself, so they carry no downloaded-from-the-internet mark.
 
 | | Program | Shortcuts and menu entries | Update downloads |
 |---|---|---|---|
-| Windows | `%LOCALAPPDATA%\Programs\Doble N Records\DobleNRecords.exe` | `Doble N Records.lnk` in the Start menu (no folder), and on the desktop if chosen | `%LOCALAPPDATA%\Lemon Studio\Updates\<channel>` |
-| Windows, nightly | `%LOCALAPPDATA%\Programs\Lemon Studio Nightly\LemonStudioNightly.exe` | `Lemon Studio Nightly.lnk` | as above |
+| Windows | `%LOCALAPPDATA%\Programs\Doble N Records\DobleNRecords.exe` | `Doble N Records.lnk` in the Start menu (no folder), and on the desktop if chosen | `%LOCALAPPDATA%\Doble N Records\Updates\<channel>` |
+| Windows, nightly | `%LOCALAPPDATA%\Programs\Doble N Records Nightly\DobleNRecordsNightly.exe` | `Doble N Records Nightly.lnk` | as above |
 | macOS | `/Applications/Lemon Studio.app`, or wherever the user put it | The Dock | `~/Library/Caches/Lemon Studio/Updates/<channel>` |
 | Linux | `~/Applications/LemonStudio.AppImage`, or wherever the user put it | `~/.local/share/applications/lemonstudio.desktop` | `~/.cache/Lemon Studio/Updates/<channel>` |
 
@@ -163,7 +163,7 @@ A nightly's are set apart at a glance, so nobody takes one for a normal install:
 
 - Their windows are the night sky of the Nightly logo: its gradient, its moon and craters, and its stars, with night
   blue cards and blue-grey quieter text, which reads better on it than Pith's greys.
-- "Lemon Studio Nightly" is written with Nightly in lemon.
+- "Doble N Records Nightly" is written with Nightly in lemon.
 - The first page opens with "A nightly build: the newest changes, and the least tested." in lemon.
 - The program in Add and Remove Programs and the `.dmg`'s volume have the moon icon.
 
