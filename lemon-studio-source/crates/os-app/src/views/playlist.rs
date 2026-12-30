@@ -89,7 +89,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
         let room = Rect::new(r.x, r.y, super::title_room(r, true).max(0.0), 23.0);
         let hit = Rect::new(x0 - 2.0, r.y, w + arrow_w * 0.7, 22.0).intersect(&room);
         ui.c.push_clip(room);
-        if ui.hit(hit, Action::PlArrangement, "Arrangements (switch, add, clone, rename, delete)") {
+        if ui.hit(hit, Action::PlArrangement, "Arreglos (cambiar, añadir, duplicar, renombrar, eliminar)") {
             let bg = ui.t.window_title;
             ui.c.fill_rect(Rect::new(x0 - 1.0, r.y + 1.0, w + arrow_w * 0.7, 20.0), bg);
             let hot = ui.t.h(0xf7a94c);
@@ -103,7 +103,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
     // Title-bar tools: ▸ options, snap magnet, then the nine tools (§1, §3).
     let ty = r.y + 2.0;
     let b = Rect::new(r.x + 13.0 - 9.0, ty, 18.0, 18.0);
-    let hov = ui.hit(b, Action::PlOptions, "Arranger options");
+    let hov = ui.hit(b, Action::PlOptions, "Opciones del organizador");
     icons::draw(ui.c, Icon::ArrowRight, b, if hov { t.glyph } else { t.text });
     let b = Rect::new(r.x + 33.0 - 9.0, ty, 18.0, 18.0);
     let hov = ui.hit(b, Action::PlSnap, format!("Snap: {}", s.playlist.snap.label()));
@@ -118,7 +118,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
     // Stretch mode (Shift+M, §9b): |<->| after the tools, lit while on.
     {
         let b = Rect::new(r.x + 254.0 - 9.0, ty, 18.0, 18.0);
-        let hov = ui.hit(b, Action::PlStretch, if s.playlist.stretch { "Stretch mode: on (Shift+M)" } else { "Stretch mode: off (Shift+M)" });
+        let hov = ui.hit(b, Action::PlStretch, if s.playlist.stretch { "Modo de estiramiento: activado (Shift+M)" } else { "Modo de estiramiento: desactivado (Shift+M)" });
         let on = s.playlist.stretch;
         let col = tool_face(ui, b, on, hov);
         let (cx, cy) = (b.cx(), b.cy());
@@ -194,7 +194,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
     }
 
     // Grid background and lines; rows follow the track layout (collapsed groups' members are strips, §6a).
-    ui.hit(grid, Action::PlaylistArea, "Arranger");
+    ui.hit(grid, Action::PlaylistArea, "Organizador");
     let mut visible = Vec::new();
     let mut row = g.track_at(grid.y);
     while row < TRACKS && g.y_of(row) < grid.bottom() {
@@ -324,7 +324,7 @@ pub fn ruler_rect(s: &State, grid: Rect) -> Rect {
 }
 
 /// Thickness of the overview bar (the horizontal scroll bar) and of the vertical scroll bar: 18 px, or 9 and 10 px
-/// with "Small scrollbars in editors" (FL measured 17 → 9 and about 19 → 10 px; spec: ui/settings-choices.md
+/// with "Barras de desplazamiento pequeñas en editores" (FL measured 17 → 9 and about 19 → 10 px; spec: ui/settings-choices.md
 /// "Miscellaneous").
 fn bar_sizes() -> (f32, f32) {
     if super::small_scrollbars() { (9.0, 10.0) } else { (18.0, 18.0) }
@@ -391,7 +391,7 @@ fn source_icon(s: &State, src: ClipSource, kind: PickKind) -> Icon {
 fn picker(ui: &mut Ui, s: &State, p: Rect) {
     let t = ui.t;
     ui.c.fill_rect(p, t.picker);
-    for (i, (kind, hint)) in [(PickKind::Pattern, "Patterns"), (PickKind::Audio, "Audio clips"), (PickKind::Automation, "Automation clips")].into_iter().enumerate() {
+    for (i, (kind, hint)) in [(PickKind::Pattern, "Patrones"), (PickKind::Audio, "Clips de audio"), (PickKind::Automation, "Clips de automatización")].into_iter().enumerate() {
         let icon = kind_icon(kind);
         let cx = p.x + 23.0 + 47.0 * i as f32;
         let b = Rect::new(cx - 14.0, p.y + 11.0, 28.0, 28.0);
@@ -430,7 +430,7 @@ fn picker(ui: &mut Ui, s: &State, p: Rect) {
         let tall = pitch > PICK_ROW;
         let title = if tall { Rect::new(row.x, row.y, row.w, PICK_TITLE) } else { row };
         let body = if tall { Rect::span(row.x + 3.0, row.right() - 3.0, title.bottom(), row.bottom() - 3.0) } else { row.inset(3.0) };
-        let hov = ui.hit_in(list, row, Action::PlPick(src), "Select clip source (right-click for its menu)");
+        let hov = ui.hit_in(list, row, Action::PlPick(src), "Seleccionar origen del clip (clic derecho para ver el menú)");
         let filled = pick_used(s, src);
         let k = if hov { 0.05 } else { 0.0 };
         let lemon = super::lemon(ui);
@@ -492,7 +492,7 @@ fn picker(ui: &mut Ui, s: &State, p: Rect) {
     }
     // Footer "+": new pattern (find first empty).
     let foot = Rect::new(p.x, bottom, bx.w, FOOT_H);
-    let hov = ui.hit(foot, Action::PlPickAdd, "New pattern (find first empty)");
+    let hov = ui.hit(foot, Action::PlPickAdd, "Nuevo patrón (buscar el primero vacío)");
     let pc = if hov { ui.t.tx(0xa0a4a6) } else { ui.t.s(0x545657) };
     let (cx, cy) = ((list.x + list.right()) / 2.0, foot.y + FOOT_H / 2.0);
     ui.c.fill_rect(Rect::new(cx - 3.5, cy - 0.5, 8.0, 2.0), pc);
@@ -661,7 +661,7 @@ fn start_bar(bars: &pl::Bars, start: Option<u32>) -> i32 {
 fn ruler_paint(ui: &mut Ui, s: &State, g: &PGeom, ruler: Rect, f: &FrameInfo) {
     let t = ui.t;
     ui.c.fill_rect(ruler, t.ruler);
-    ui.hit(ruler, Action::PlRuler, "Song position (right-drag: time selection)");
+    ui.hit(ruler, Action::PlRuler, "Posición de la canción (arrastrar con clic derecho: seleccionar tiempo)");
     ui.c.push_clip(ruler);
     if let Some((a, b)) = s.playlist.range {
         ui.c.fill_rect(Rect::span(g.x_of(a as f32), g.x_of(b as f32), ruler.y, ruler.bottom()), t.playhead.with_alpha(60));
@@ -713,7 +713,7 @@ fn label_step(bar_w: f32) -> i32 {
 fn markers_paint(ui: &mut Ui, s: &State, g: &PGeom, lane: Rect) {
     let t = ui.t;
     ui.c.fill_rect(lane, t.ruler.shade(0.03));
-    ui.hit(lane, Action::PlMarkers, "Time marker (click: song position, drag moves, right-click: menu)");
+    ui.hit(lane, Action::PlMarkers, "Marcador de tiempo (clic: posición; arrastrar: mover; clic derecho: menú)");
     ui.c.push_clip(lane);
     // A tab per marker (§7a): flat left edge on its position, rounded top-right corner, slanted right edge; its action's
     // icon, then its name.
@@ -1533,7 +1533,7 @@ fn header(ui: &mut Ui, s: &State, g: &PGeom, row: u16, heads: Rect) {
         let left = if lead { hr.x + k } else { hr.x };
         ui.c.fill_rect(Rect::new(left, hr.bottom() - k, hr.right() - left, k), bottom);
     }
-    ui.hit_in(heads, hr, Action::PlHeader(row), "Track (double-click: rename, right-click: menu, Shift+wheel: move)");
+    ui.hit_in(heads, hr, Action::PlHeader(row), "Pista (doble clic: renombrar; clic derecho: menú; Shift+rueda: mover)");
     if strip {
         return;
     }
@@ -1541,7 +1541,7 @@ fn header(ui: &mut Ui, s: &State, g: &PGeom, row: u16, heads: Rect) {
     // rows drop the "…" and keep the name clear of the LED.
     let short = g.rows.row_h < pl::ROW_H - 8.0;
     let led = Rect::new(hr.right() - 19.0, (h - gap - 15.0).max(1.0) + hr.y, 14.0, 14.0);
-    ui.hit_in(heads, led, Action::PlLed(row), "Mute track (right-click / Ctrl+click: solo; with Alt: the whole group)");
+    ui.hit_in(heads, led, Action::PlLed(row), "Silenciar pista (clic derecho / Ctrl+clic: Solo; con Alt: todo el grupo)");
     // An audio or instrument track (§6c): a light disc with "A" / "I" before its name, which is drawn bright.
     let link = crate::track_links::link(&s.session, row);
     let badge = match link.kind {
@@ -1579,7 +1579,7 @@ fn header(ui: &mut Ui, s: &State, g: &PGeom, row: u16, heads: Rect) {
     if lead {
         // Collapse arrow left of the LED: up while open, down while collapsed.
         let a = Rect::new(led.x - 18.0, led.y, 14.0, 14.0);
-        let hov = ui.hit_in(heads, a, Action::PlGroupArrow(row), "Collapse / expand the group");
+        let hov = ui.hit_in(heads, a, Action::PlGroupArrow(row), "Contraer / expandir grupo");
         let col = if hov { ui.t.tx(0xffffff) } else { text };
         let (cx, cy) = (a.cx(), a.cy());
         if info.is_some_and(|i| i.collapsed) {
@@ -1651,7 +1651,7 @@ pub fn paint_overlays(ui: &mut Ui, s: &State) {
             pl::EditTarget::MixerGroup(_) => "Group name: type, Enter creates the group, Esc cancels",
             pl::EditTarget::MixerSubmix(_) => "Submix name: type, Enter names the routed tracks and this one, Esc keeps their names",
             pl::EditTarget::Chords => "Chords, one a bar (C G Am F, or I V vi IV; \"Am:\" first sets the key): Enter writes them into the piano roll, Esc cancels",
-            _ => "Type, Enter accepts, Esc cancels",
+            _ => "Escribe y pulsa Entrar para aceptar o Esc para cancelar",
         };
         ui.hit(r, Action::Swallow, hint);
         ui.c.fill_rect(r, ui.t.s(0x0e1214));
