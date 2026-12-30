@@ -106,6 +106,8 @@ pub enum MHit {
     SlotName(u8),
     SlotArrow(u8),
     SlotLed(u8),
+    /// Activa o pone en bypass todos los efectos de una pista del mezclador.
+    FxEnable(u16),
     /// The level scale column.
     Scale,
     /// The current track's equaliser graph: a press grabs the band nearest the cursor's frequency.
@@ -601,6 +603,17 @@ pub fn hit(app: &mut App, h: MHit) -> Option<String> {
             track_ids(s);
             let on = !track(&s.session, t)?.slot_on[usize::from(i)];
             apply(s, SLOT, vec![Command::SetSlot { track: id_of(s, t)?, slot: i, enabled: Some(on), mix: None, name: None, color: None, sidechain: None, auto_bypass: None, threaded: None }])
+        }
+        MHit::FxEnable(n) => {
+            track_ids(s);
+            let (id, any_enabled, occupied) = {
+                let m = track(&s.session, n)?;
+                (id_of(s, n)?, m.slots.iter().enumerate().any(|(i, slot)| slot.is_some() && m.slot_on[i]), m.slots.iter().enumerate().filter_map(|(i, slot)| slot.as_ref().map(|_| i as u8)).collect::<Vec<_>>())
+            };
+            if occupied.is_empty() { return None; }
+            let enabled = !any_enabled;
+            let commands = occupied.into_iter().map(|slot| Command::SetSlot { track: id, slot, enabled: Some(enabled), mix: None, name: None, color: None, sidechain: None, auto_bypass: None, threaded: None }).collect();
+            apply(s, SLOT, commands)
         }
         MHit::Input => {
             s.playlist.popup = input_menu(s, at.0, at.1 + 10.0);
