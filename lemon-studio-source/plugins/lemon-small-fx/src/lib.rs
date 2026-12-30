@@ -371,7 +371,7 @@ mod tests {
                     assert_eq!((s.text)(k, back), t, "{} {} {v}", s.name, set.id);
                 }
             }
-            assert!(s.name.starts_with("Lemon "));
+            assert!(!s.name.starts_with("Lemon "));
         }
         let ids = [
             <soft_clipper::LemonSoftClipper as ClapPlugin>::CLAP_ID,
