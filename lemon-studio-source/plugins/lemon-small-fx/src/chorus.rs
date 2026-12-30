@@ -62,7 +62,7 @@ const CONTROLS: [Control; 12] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    name: "Chorus",
+    name: "Lemon Chorus",
     word: "CHORUS",
     about: "Doble N Records chorus",
     settings: &SETTINGS,
@@ -209,7 +209,7 @@ pub struct ChorusKind;
 impl Kind for ChorusKind {
     const SPEC: &'static Spec = SPEC;
     const CLAP_ID: &'static str = "org.lemonstudio.lemon-chorus";
-    const CLAP_DESCRIPTION: &'static str = "Doble N Records chorus";
+    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's chorus";
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Chorus, ClapFeature::Stereo];
     const VST3_CLASS_ID: [u8; 16] = *b"LemonStudioChrus";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[Vst3SubCategory::Fx, Vst3SubCategory::Modulation];
