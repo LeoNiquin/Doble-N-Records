@@ -1,0 +1,91 @@
+name: Build Lemon Studio for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - lemon-full-source-preview
+    paths:
+      - "lemon-studio-source/**"
+      - ".github/workflows/build-lemon-windows.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lemon-windows-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  LEMON_CHANNEL: stable
+  LEMON_VERSION: 0.0.1
+
+jobs:
+  build-windows:
+    name: Compile Windows app and MSI installer
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout imported Lemon Studio source
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: lemon-studio-source -> lemon-studio-source/target
+
+      - name: Build updater
+        working-directory: lemon-studio-source
+        run: |
+          cargo build --release --locked -p updater
+          echo "LEMON_UPDATER=$GITHUB_WORKSPACE/lemon-studio-source/target/release/lemonstudio-updater.exe" >> "$GITHUB_ENV"
+
+      - name: Build 32-bit VST2 bridge
+        working-directory: lemon-studio-source
+        run: |
+          rustup target add i686-pc-windows-msvc
+          cargo build --release --locked -p os-vst2-bridge --bin lemonstudio-bridge32 --target i686-pc-windows-msvc
+          echo "LEMON_BRIDGE32=$GITHUB_WORKSPACE/lemon-studio-source/target/i686-pc-windows-msvc/release/lemonstudio-bridge32.exe" >> "$GITHUB_ENV"
+
+      - name: Build Lemon Studio desktop application
+        working-directory: lemon-studio-source
+        run: cargo build --release --locked -p lemonstudio
+
+      - name: Build bundled VST3 and CLAP plugins
+        working-directory: lemon-studio-source
+        run: cargo run --release --locked -p bundle-plugins
+
+      - name: Install WiX 6.0.2
+        run: |
+          dotnet tool install --global wix --version 6.0.2
+          cygpath -w "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          wix extension add -g WixToolset.Util.wixext/6.0.2
+
+      - name: Assemble Windows installer
+        working-directory: lemon-studio-source
+        run: |
+          set -euo pipefail
+          mkdir -p dist plugins/LemonStudio-Plugins-$LEMON_VERSION/VST3 plugins/LemonStudio-Plugins-$LEMON_VERSION/CLAP
+          cp target/release/lemonstudio.exe dist/LemonStudio.exe
+          for plugin in target/bundled/*.vst3; do cp -R "$plugin" "plugins/LemonStudio-Plugins-$LEMON_VERSION/VST3/"; done
+          for plugin in target/bundled/*.clap; do cp -R "$plugin" "plugins/LemonStudio-Plugins-$LEMON_VERSION/CLAP/"; done
+          cp tools/package/plugins-readme.txt "plugins/LemonStudio-Plugins-$LEMON_VERSION/README.txt"
+          cp LICENSE THIRD-PARTY-NOTICES.txt "plugins/LemonStudio-Plugins-$LEMON_VERSION/"
+          bash tools/package/windows/build.sh "dist/LemonStudio.exe" "$LEMON_VERSION" "$LEMON_CHANNEL" "plugins/LemonStudio-Plugins-$LEMON_VERSION" dist
+          ls -lh dist
+
+      - name: Upload Windows installer and app
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIQ-Lemon-Studio-Windows
+          path: |
+            lemon-studio-source/dist/LemonStudio.msi
+            lemon-studio-source/dist/LemonStudio.exe
+          if-no-files-found: error
+          retention-days: 30
