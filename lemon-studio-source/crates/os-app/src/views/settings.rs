@@ -80,7 +80,7 @@ pub enum SAct {
     FolderCell(usize, crate::search_folders::Col),
 }
 
-/// The Info page's text boxes: the project's credits (spec: ui/settings.md "Info", flp/events/project-info.md).
+/// The Info page's text boxes: the project's credits (spec: ui/settings.md "Información", flp/events/project-info.md).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InfoField {
     Title,
@@ -118,11 +118,11 @@ impl InfoField {
 
     fn hint(self) -> &'static str {
         match self {
-            InfoField::Title => "Project title: the window caption shows it instead of the file name",
-            InfoField::Author => "Project author",
-            InfoField::Genre => "Project genre",
-            InfoField::Comments => "Project comments",
-            InfoField::Url => "Project web link",
+            InfoField::Title => "Título del proyecto: aparece en la barra de título en lugar del nombre del archivo",
+            InfoField::Author => "Autor del proyecto",
+            InfoField::Genre => "Género del proyecto",
+            InfoField::Comments => "Comentarios del proyecto",
+            InfoField::Url => "Enlace web del proyecto",
         }
     }
 }
@@ -209,9 +209,9 @@ pub struct SettingsUi {
     pub folder_edit: Option<crate::search_folders::CellEdit>,
     /// The Plugins page shows the experimental native host toggles: `os_session::native::settings_shown()` at startup.
     pub native: bool,
-    /// Project ▸ Time settings: the last bar (beats per bar, steps per beat) of each "Set as" mode, indexed by
+    /// Project ▸ Time settings: the last bar (beats per bar, steps per beat) of each "Establecer como" mode, indexed by
     /// `signature as usize` (0 = time division), kept while the program runs; `None` = 4/4 (spec:
-    /// ui/settings-choices.md "Set as time division").
+    /// ui/settings-choices.md "Establecer como división de tiempo").
     pub bar_memory: [Option<(u16, u16)>; 2],
     /// General ▸ System: `.flp` files open with this program, as Windows said when the page last opened or was
     /// clicked (`crate::file_assoc`); always false on macOS and Linux, where the check is greyed.
@@ -223,21 +223,21 @@ pub struct SettingsUi {
 /// Tabs: label, page title, group (0 system / 1 project / 2 info) (spec §2). Plugins takes the place of FL's Account
 /// tab (spec: ui/plugin-manager.md §2); tabs are laid out from their text widths (`tab_rects`).
 pub const TABS: [(&str, &str, u8); 11] = [
-    ("MIDI", "MIDI input / output devices", 0),
-    ("Audio", "Audio devices / mixer", 0),
-    ("Recording", "Recording options", 0),
-    ("General", "System / miscellaneous", 0),
-    ("File", "Files & folders", 0),
-    ("Plugins", "Plugin manager", 0),
-    ("Theme", "Look and feel", 0),
-    ("Project", "Current project", 1),
-    ("Info", "Project credits", 1),
-    ("Debug", "Debugging log", 2),
+    ("MIDI", "Dispositivos de entrada y salida MIDI", 0),
+    ("Audio", "Dispositivos de audio y mezclador", 0),
+    ("Grabación", "Opciones de grabación", 0),
+    ("General", "Sistema y varios", 0),
+    ("Archivo", "Archivos y carpetas", 0),
+    ("Plugins", "Administrador de complementos", 0),
+    ("Theme", "Apariencia", 0),
+    ("Proyecto", "Proyecto actual", 1),
+    ("Información", "Créditos del proyecto", 1),
+    ("Diagnóstico", "Registro de diagnóstico", 2),
     ("About", "About", 2),
 ];
 pub const MIDI: usize = 0;
 pub const AUDIO: usize = 1;
-/// Lemon Studio's own page (FL has none): the recording settings, spec ui/settings.md "Recording".
+/// Lemon Studio's own page (FL has none): the recording settings, spec ui/settings.md "Grabación".
 pub const RECORDING: usize = 2;
 pub const GENERAL: usize = 3;
 pub const FILE: usize = 4;
@@ -248,12 +248,12 @@ pub const PLUGINS: usize = 5;
 /// acts on them.
 pub const NATIVE_HOST_CHECK: &str = "Experimental: host installed native plugins";
 /// Shown only while the native host is on: an opened project's native plugins are played by the installed plugins,
-/// never by the built-in Lemon recreations (spec plugins/fruity-abi.md "Opened projects").
+/// never by the built-in Lemon recreations (spec plugins/fruity-abi.md "Proyectos abiertos").
 pub const NATIVE_FIRST_CHECK: &str = "Experimental: real native plugins instead of Lemon recreations";
 /// Plugin manager checks (spec: ui/plugin-manager.md §2).
-pub const STARTUP_CHECK: &str = "Scan for new plugins at startup";
-pub const ERRORS_CHECK: &str = "Rescan plugins with errors";
-pub const COMBINE_CHECK: &str = "Combine formats of the same plugin";
+pub const STARTUP_CHECK: &str = "Buscar complementos al iniciar";
+pub const ERRORS_CHECK: &str = "Volver a buscar complementos con errores";
+pub const COMBINE_CHECK: &str = "Combinar formatos del mismo complemento";
 
 /// Whether `key` is one of the plugin manager's own checks (handled by `App::plugin_check`).
 pub fn plugin_check(key: &str) -> bool {
@@ -263,8 +263,8 @@ pub fn plugin_check(key: &str) -> bool {
 /// General ▸ System: whether `.flp` files open with this program. Not a stored setting: on Windows the check shows what
 /// the registry says (`SettingsUi::assoc`, `crate::file_assoc`); on macOS and Linux it is greyed. Spec:
 /// ui/settings-choices.md "System: Associate project files with application (2026-10-16)".
-pub const ASSOCIATE_CHECK: &str = "Associate project files with application";
-/// Its hint where the system's own "Open with" settings decide (spec).
+pub const ASSOCIATE_CHECK: &str = "Asociar archivos de proyecto con la aplicación";
+/// Its hint where the system's own "Abrir con" settings decide (spec).
 #[cfg(target_os = "macos")]
 const ASSOCIATE_ELSEWHERE: &str = "The app bundle declares .flp files; the system's Open with settings decide";
 #[cfg(all(not(windows), not(target_os = "macos")))]
@@ -289,14 +289,14 @@ pub const LIVE: &[&str] = &[
     FIX_TEXT,
     RESET_WORK_TIME,
     MANAGE_SHORTCUTS,
-    "Manage plugins",
-    "Manage messages",
+    "Administrar complementos",
+    "Administrar mensajes",
     REFRESH_MIDI,
-    "Add folder...",
-    "Scan for new plugins",
-    "Rescan all",
-    "Load theme...",
-    "Reset",
+    "Añadir carpeta...",
+    "Buscar complementos",
+    "Volver a buscar todos",
+    "Cargar tema...",
+    "Restablecer",
     ASSOCIATE_CHECK,
     SHOW_ASIO_PANEL,
     CHECK_UPDATES,
@@ -306,11 +306,11 @@ pub const LIVE: &[&str] = &[
 ];
 
 /// About: checks the build's channel for a newer build (`App::check_updates_now`, as HELP ▸ Check for updates).
-pub const CHECK_UPDATES: &str = "Check for updates";
+pub const CHECK_UPDATES: &str = "Buscar actualizaciones";
 /// About: open the project's pages (`crate::help_links`).
-pub const WEBSITE: &str = "Website";
+pub const WEBSITE: &str = "Sitio web";
 pub const WIKI: &str = "Wiki";
-pub const SOURCE_CODE: &str = "Source code";
+pub const SOURCE_CODE: &str = "Código fuente";
 
 /// About: which build this is and how it is kept up to date (`crate::update`).
 fn update_lines() -> Vec<Row> {
@@ -323,8 +323,8 @@ fn update_lines() -> Vec<Row> {
 }
 
 /// MIDI: lists the devices again (`App::midi_refresh`); Update MIDI scripts stays greyed with its reason.
-pub const REFRESH_MIDI: &str = "Refresh device list";
-pub const UPDATE_SCRIPTS: &str = "Update MIDI scripts";
+pub const REFRESH_MIDI: &str = "Actualizar lista de dispositivos";
+pub const UPDATE_SCRIPTS: &str = "Actualizar scripts MIDI";
 const NO_SCRIPTS: &str = "Lemon Studio has no MIDI scripts";
 /// MIDI: Performance mode MIDI channel stays greyed with its reason.
 
@@ -336,19 +336,19 @@ fn live(key: &str) -> bool {
 /// The combos that work (they open a menu of choices, `App::audio_menu`).
 pub const LIVE_COMBOS: [&str; 6] = [OUTPUT_DEVICE, INPUT_DEVICE, MODE, SAMPLE_RATE, BUFFER_LENGTH, ANIMATIONS];
 /// General ▸ Display: the level of every animation (`crate::anim`): Playful, Polished, Subtle or Off.
-pub const ANIMATIONS: &str = "Animations";
-pub const OUTPUT_DEVICE: &str = "Output device";
+pub const ANIMATIONS: &str = "Animaciones";
+pub const OUTPUT_DEVICE: &str = "Dispositivo de salida";
 /// The device the mixer tracks' inputs and one-click recording take in from (not under an ASIO driver, whose inputs
 /// are its own).
-pub const INPUT_DEVICE: &str = "Input device";
-pub const SAMPLE_RATE: &str = "Sample rate (Hz)";
-pub const BUFFER_LENGTH: &str = "Buffer length";
+pub const INPUT_DEVICE: &str = "Dispositivo de entrada";
+pub const SAMPLE_RATE: &str = "Frecuencia de muestreo (Hz)";
+pub const BUFFER_LENGTH: &str = "Tamaño del búfer";
 /// Windows devices: shared mode, or exclusive mode with the device to Lemon Studio alone (spec:
 /// audio/wasapi-low-latency.md 4.2); its menu's two choices; its hint under an ASIO driver, which has no such mode.
 /// Linux: shared mode plays through the sound server (PulseAudio or PipeWire), exclusive mode opens an ALSA device
 /// itself (`audio_cfg::host`).
-pub const MODE: &str = "Mode";
-pub const MODE_SHARED: &str = "Shared (other programs play too)";
+pub const MODE: &str = "Modo";
+pub const MODE_SHARED: &str = "Compartido (otros programas también reproducen)";
 #[cfg(not(target_os = "linux"))]
 pub const MODE_EXCLUSIVE: &str = "Exclusive (Lemon Studio alone, smaller buffers)";
 #[cfg(target_os = "linux")]
@@ -357,30 +357,30 @@ pub const MODE_EXCLUSIVE: &str = "Exclusive (ALSA directly, past the sound serve
 pub const MODE_JACK: &str = "JACK (the JACK server's rate and buffer length)";
 const MODE_ASIO: &str = "Mode: for Windows devices (an ASIO driver plays on its own terms)";
 /// With an ASIO driver: its own settings window, where its buffer length is set.
-pub const SHOW_ASIO_PANEL: &str = "Show ASIO panel";
+pub const SHOW_ASIO_PANEL: &str = "Mostrar panel ASIO";
 /// Show ASIO panel's hint while no ASIO driver is open.
 const PANEL_WAITS: &str = "Show ASIO panel: the ASIO driver's own settings, while one is open";
 /// The Audio page's line under Show ASIO panel on Windows while no ASIO driver is installed (the page is filled again
 /// each time Settings opens, so a driver installed meanwhile is listed then).
 pub const NO_ASIO_DRIVER: &str = "No ASIO driver is installed. For lower latency, install one (ASIO4ALL is free), then reopen Settings.";
 
-/// Project ▸ Time settings (spec: ui/settings-choices.md "Project"): the timebase, the "Set as" mode (event 35; the
+/// Project ▸ Time settings (spec: ui/settings-choices.md "Proyecto"): the timebase, the "Establecer como" mode (event 35; the
 /// combo has no label beside it), and the bar (events 17, 18) as a time signature (Numerator / Denominator, FL's
 /// choices) or as a time division (Beats per bar / Steps per beat value boxes).
-pub const TIMEBASE: &str = "Timebase (PPQ)";
+pub const TIMEBASE: &str = "Base de tiempo (PPQ)";
 pub const TIMEBASES: &[u16] = &[24, 48, 72, 96, 120, 144, 168, 192, 384, 768, 960];
-pub const SET_AS: &str = "Set as";
-pub const SET_AS_SIGNATURE: &str = "Set as time signature";
-pub const SET_AS_DIVISION: &str = "Set as time division";
-pub const NUMERATOR: &str = "Numerator";
-pub const DENOMINATOR: &str = "Denominator";
+pub const SET_AS: &str = "Establecer como";
+pub const SET_AS_SIGNATURE: &str = "Establecer como compás";
+pub const SET_AS_DIVISION: &str = "Establecer como división de tiempo";
+pub const NUMERATOR: &str = "Numerador";
+pub const DENOMINATOR: &str = "Denominador";
 pub const NUMERATORS: &[u16] = &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 pub const DENOMINATORS: &[u16] = &[2, 4, 8, 16];
-pub const BEATS_PER_BAR: &str = "Beats per bar";
-pub const STEPS_PER_BEAT: &str = "Steps per beat";
-/// Project ▸ Advanced ▸ Panning law (event 23; spec: ui/settings-choices.md "Project", audio/gain-laws.md "Panning
+pub const BEATS_PER_BAR: &str = "Pulsos por compás";
+pub const STEPS_PER_BEAT: &str = "Pasos por pulso";
+/// Project ▸ Advanced ▸ Panning law (event 23; spec: ui/settings-choices.md "Proyecto", audio/gain-laws.md "Panning
 /// law: Triangular"): FL's choices and their values.
-pub const PANNING_LAW: &str = "Panning law";
+pub const PANNING_LAW: &str = "Ley de panoramización";
 pub const PANNING_LAWS: [(&str, u8); 2] = [("Circular", 0), ("Triangular", 2)];
 /// The Project page's combos that work (their menus: `App::audio_menu`).
 pub const PROJECT_COMBOS: [&str; 5] = [TIMEBASE, SET_AS, NUMERATOR, DENOMINATOR, PANNING_LAW];
@@ -393,35 +393,35 @@ pub fn number_range(label: &str) -> Option<(u16, u16)> {
     LIVE_NUMBERS.iter().find(|n| n.0 == label).map(|n| (n.1, n.2)).or_else(|| crate::prefs::find_number(label).map(|n| (n.min, n.max)))
 }
 
-/// The Denominator box's text for `steps` per beat: 16 / steps (spec: flp/engine-events.md "Project"); steps that make
+/// The Denominator box's text for `steps` per beat: 16 / steps (spec: flp/engine-events.md "Proyecto"); steps that make
 /// no signature (3) show the quotient to two decimals.
 pub fn denominator_text(steps: u16) -> String {
     let steps = steps.max(1);
     if 16 % steps == 0 { (16 / steps).to_string() } else { format!("{:.2}", 16.0 / f64::from(steps)) }
 }
-/// Project ▸ Advanced: "play truncated notes" (event 30; spec: audio/song-structure.md "Play truncated notes").
-pub const TRUNCATED_CHECK: &str = "Play truncated notes in clips";
-/// Project ▸ Playlist: "Automatic crossfades" (event 44; spec: ui/settings-choices.md "Project"). Its neighbour,
-/// "Enable automatic crossfades in new projects", is a program setting (`prefs::AUTO_CROSSFADES_NEW`).
-pub const CROSSFADES_CHECK: &str = "Automatic crossfades";
-/// Info: "Show info on opening" (event 10) and the button that zeroes the time spent (event 237; spec:
-/// ui/settings-choices.md "Info", flp/events/project-info.md).
-pub const SHOW_INFO_CHECK: &str = "Show info on opening";
+/// Project ▸ Advanced: "play truncated notes" (event 30; spec: audio/song-structure.md "Reproducir notas truncadas").
+pub const TRUNCATED_CHECK: &str = "Reproducir notas truncadas en clips";
+/// Project ▸ Playlist: "Fundidos cruzados automáticos" (event 44; spec: ui/settings-choices.md "Proyecto"). Its neighbour,
+/// "Activar fundidos cruzados automáticos en proyectos nuevos", is a program setting (`prefs::AUTO_CROSSFADES_NEW`).
+pub const CROSSFADES_CHECK: &str = "Fundidos cruzados automáticos";
+/// Info: "Mostrar información al abrir" (event 10) and the button that zeroes the time spent (event 237; spec:
+/// ui/settings-choices.md "Información", flp/events/project-info.md).
+pub const SHOW_INFO_CHECK: &str = "Mostrar información al abrir";
 /// Theme ▸ Options: the applied theme's `OverrideClips` (`App::toggle_theme_option`; spec: ui/settings-choices.md
-/// "Light mode and clip note colours"). There is no Light mode option (removed 2026-10-18; themes draw as with it on).
-pub const NOTE_COLORS_CHECK: &str = "Audio and automation clips use note colors";
+/// "Modo claro y colores de notas de clips"). There is no Light mode option (removed 2026-10-18; themes draw as with it on).
+pub const NOTE_COLORS_CHECK: &str = "Los clips de audio y automatización usan colores de notas";
 /// Theme: save the applied theme under a name, undo / redo theme changes, and the readability warning's fix
 /// (`crate::theme_library`).
-pub const SAVE_PRESET: &str = "Save preset...";
-pub const THEME_UNDO: &str = "Undo";
-pub const THEME_REDO: &str = "Redo";
-pub const FIX_TEXT: &str = "Fix text";
-pub const RESET_WORK_TIME: &str = "Reset time spent on project";
+pub const SAVE_PRESET: &str = "Guardar preajuste...";
+pub const THEME_UNDO: &str = "Deshacer";
+pub const THEME_REDO: &str = "Rehacer";
+pub const FIX_TEXT: &str = "Corregir texto";
+pub const RESET_WORK_TIME: &str = "Restablecer tiempo dedicado al proyecto";
 /// General ▸ Input: opens the Manage shortcuts window (`App::open_shortcuts`).
-pub const MANAGE_SHORTCUTS: &str = "Manage shortcuts";
+pub const MANAGE_SHORTCUTS: &str = "Administrar atajos";
 
 /// General ▸ Miscellaneous: FILE ▸ New's template; its tree is found at run time (`crate::templates`).
-pub const DEFAULT_TEMPLATE: &str = "Default template";
+pub const DEFAULT_TEMPLATE: &str = "Plantilla predeterminada";
 
 /// Whether the combo labelled `label` works (opens a menu of choices).
 fn live_combo(label: &str) -> bool {
@@ -531,7 +531,7 @@ pub enum Row {
     AsioLogo,
 }
 
-/// The two tile lists of Settings > Theme (spec: ui/theme-presets.md "Settings").
+/// The two tile lists of Settings > Theme (spec: ui/theme-presets.md "Ajustes").
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TileList {
     /// The skins (`os_theme::Design::ALL`), each previewed under the applied theme.
@@ -594,12 +594,12 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
             use crate::midi_cfg::{CurveOf, Offset};
             use crate::prefs::{self as p, number_text};
             vec![
-                g("Output", vec![
+                g("Salida", vec![
                     Midi(MRow::Outputs),
                     Midi(MRow::OutOptions),
                     pair(Midi(MRow::Offset(Offset::MasterSync)), combo(p::choice(&p::SYNC_TYPE), 168.0, p::SYNC_TYPE.label)),
                 ]),
-                g("Input", vec![
+                g("Entrada", vec![
                     Midi(MRow::Inputs),
                     Midi(MRow::InOptions),
                     combo(p::choice(&p::CONTROLLER_TYPE), 250.0, p::CONTROLLER_TYPE.label),
@@ -609,14 +609,14 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                     pair(Check(p::AUTO_ACCEPT.label, true), ValueR(p::MUTING_CHANNEL.label, number_text(&p::MUTING_CHANNEL))),
                     pair(Check(p::FOOT_PEDAL.label, true), Check(p::TOGGLE_ON_RELEASE.label, false)),
                 ]),
-                g("External sync", vec![pair(Midi(MRow::ExtSync), Midi(MRow::Offset(Offset::External))), Midi(MRow::Status)]),
+                g("Sincronización externa", vec![pair(Midi(MRow::ExtSync), Midi(MRow::Offset(Offset::External))), Midi(MRow::Status)]),
                 g("", vec![Buttons(vec![(REFRESH_MIDI, 136.0), (UPDATE_SCRIPTS, 136.0)])]),
             ]
         }
         AUDIO => {
             // Device, rate and buffer length work (spec: ui/settings.md "Audio"); a choice of "the device's own" shows
             // what that is.
-            // Under an ASIO driver its own rate and buffer length are the "Driver" ones (spec: audio/devices.md).
+            // Under an ASIO driver its own rate and buffer length are the "Controlador" ones (spec: audio/devices.md).
             let rate = st.rate.unwrap_or(44100);
             let asio = st.audio.asio_driver().is_some();
             let rate_text = match st.audio.rate {
@@ -635,22 +635,22 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 Some(b) => buffer_text(b, rate),
                 None if asio => match st.driver.as_ref().and_then(|d| d.fixed.map(|b| buffer_text(b, d.rate))) {
                     Some(b) => format!("Driver ({b})"),
-                    None => "Driver".into(),
+                    None => "Controlador".into(),
                 },
                 None => match periods {
                     Some(p) => format!("Device ({})", buffer_text(p.own(exclusive, rate), rate)),
-                    None => "Device default".into(),
+                    None => "Predeterminado del dispositivo".into(),
                 },
             };
             let listed = st.devices.iter().cloned().chain(st.asio_drivers.iter().map(|d| format!("{d} (ASIO)")));
             vec![
-                g("Input / output", [
+                g("Entrada / salida", [
                     vec![combo(&st.device, 360.0, OUTPUT_DEVICE)],
                     if asio { Vec::new() } else { vec![combo(&st.input, 360.0, INPUT_DEVICE)] },
                     // Windows devices play shared or exclusive (greyed under an ASIO driver, `MODE_ASIO`); so do Linux
                     // ones, through the sound server or ALSA.
                     if cfg!(windows) || cfg!(target_os = "linux") {
-                        let mode = combo(if st.audio.jack() { "JACK" } else if st.audio.exclusive { "Exclusive" } else { "Shared" }, 120.0, MODE);
+                        let mode = combo(if st.audio.jack() { "JACK" } else if st.audio.exclusive { "Exclusivo" } else { "Compartido" }, 120.0, MODE);
                         let device = st.audio.device.as_deref().unwrap_or("the default device");
                         let alone = exclusive.then(|| {
                             let line = if cfg!(windows) {
@@ -671,7 +671,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                     vec![
                         combo(&rate_text, 120.0, SAMPLE_RATE),
                         combo(&buffer, 190.0, BUFFER_LENGTH),
-                        Check("Auto close", false),
+                        Check("Cierre automático", false),
                     ],
                     st.instead.iter().map(|i| Text(i.clone(), true)).collect(),
                     vec![Text(st.status[0].clone(), true), Text(st.status[1].clone(), true)],
@@ -685,47 +685,47 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                         Vec::new()
                     },
                     vec![
-                        List(vec![("Output devices", 0.0)], listed.map(|d| vec![d]).collect(), 4),
-                        Check2("Mix at buffer boundaries", false, "Triple buffer", false),
-                        combo("Highest", 96.0, "Priority"),
-                        Check("Avoid dropouts under load", true),
-                        combo("Mixer", 96.0, "Playback tracking"),
+                        List(vec![("Dispositivos de salida", 0.0)], listed.map(|d| vec![d]).collect(), 4),
+                        Check2("Mezclar en los límites del búfer", false, "Triple búfer", false),
+                        combo("Máxima", 96.0, "Prioridad"),
+                        Check("Evitar cortes bajo carga", true),
+                        combo("Mezclador", 96.0, "Seguimiento de reproducción"),
                     ],
                 ]
                 .into_iter()
                 .flatten()
                 .collect()),
                 g("CPU", vec![
-                    Check2("Multithreaded instrument processing", true, "Auto-bypass when silent", true),
-                    Check2("Multithreaded mixer processing", true, "Align tick lengths", false),
-                    Check("Extra cores only when needed", true),
+                    Check2("Procesamiento multinúcleo de instrumentos", true, "Omitir automáticamente cuando haya silencio", true),
+                    Check2("Procesamiento multinúcleo del mezclador", true, "Alinear duración de pulsos", false),
+                    Check("Usar núcleos adicionales solo cuando sea necesario", true),
                 ]),
-                g("Mixer", vec![
-                    combo("24-point sinc", 122.0, "Resampling quality"),
-                    Value(crate::prefs::number_text(&crate::prefs::BROWSER_PREVIEW_TRACK), "Browser preview track"),
-                    Value(crate::prefs::number_text(&crate::prefs::METRONOME_TRACK), "Metronome track"),
-                    Check("Play truncated notes on transport", true),
-                    Check("Reset plugins on transport", false),
+                g("Mezclador", vec![
+                    combo("24-point sinc", 122.0, "Calidad de remuestreo"),
+                    Value(crate::prefs::number_text(&crate::prefs::BROWSER_PREVIEW_TRACK), "Pista de vista previa del explorador"),
+                    Value(crate::prefs::number_text(&crate::prefs::METRONOME_TRACK), "Pista del metrónomo"),
+                    Check("Reproducir notas truncadas durante la reproducción", true),
+                    Check("Restablecer complementos al iniciar reproducción", false),
                 ]),
             ]
         }
-        // Lemon Studio's own page (spec: ui/settings.md "Recording"): every control is a `crate::prefs` declaration that
+        // Lemon Studio's own page (spec: ui/settings.md "Grabación"): every control is a `crate::prefs` declaration that
         // the Record button's menus, the toolbar's option buttons and the mixer's Disk recording menu share.
         RECORDING => {
             use crate::prefs as p;
             // Where takes go now: the project's data folder's Recorded folder, else the user folder's.
             let folder = crate::track_rec::folder(&s.session).display().to_string();
             vec![
-                g("Recording filter", vec![Check2(p::REC_NOTES.label, true, p::REC_AUTOMATION.label, true), Check(p::REC_AUDIO.label, false)]),
-                g("Options", vec![
+                g("Filtro de grabación", vec![Check2(p::REC_NOTES.label, true, p::REC_AUTOMATION.label, true), Check(p::REC_AUDIO.label, false)]),
+                g("Opciones", vec![
                     Check2(p::REC_ASK.label, true, p::REC_LOOP.label, false),
                     Check2(p::REC_STARTS_PLAYBACK.label, false, p::REC_BLEND.label, false),
                     Check(p::REC_DISARM_ON_STOP.label, false),
                 ]),
-                g("Quantize", vec![Check2(p::REC_QUANTIZE_START.label, true, p::REC_QUANTIZE_END.label, true)]),
-                g("Start on input", vec![Check(p::REC_WAIT.label, false), Check2(p::REC_WAIT_FILTER.label, true, p::REC_WAIT_ARMED.label, false)]),
-                g("Count-in", vec![Check(p::REC_COUNT_IN.label, false), combo(p::choice(&p::COUNT_IN_LENGTH), 80.0, p::COUNT_IN_LENGTH.label)]),
-                g("Audio recording", vec![
+                g("Cuantizar", vec![Check2(p::REC_QUANTIZE_START.label, true, p::REC_QUANTIZE_END.label, true)]),
+                g("Iniciar al recibir señal", vec![Check(p::REC_WAIT.label, false), Check2(p::REC_WAIT_FILTER.label, true, p::REC_WAIT_ARMED.label, false)]),
+                g("Cuenta previa", vec![Check(p::REC_COUNT_IN.label, false), combo(p::choice(&p::COUNT_IN_LENGTH), 80.0, p::COUNT_IN_LENGTH.label)]),
+                g("Grabación de audio", vec![
                     Check(p::AUTO_AUDIO_CLIPS.label, true),
                     combo(p::choice(&p::EXTERNAL_INPUT), 230.0, p::EXTERNAL_INPUT.label),
                     Text("Recordings go to the project's data folder's Recorded folder, else the user folder's:".into(), true),
@@ -733,7 +733,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                     Text("The input device is chosen on the Audio page.".into(), true),
                 ]),
                 // The mixer menu's Disk recording options (spec: audio/disk-recording.md §2).
-                g("Disk recording", vec![
+                g("Grabación en disco", vec![
                     Check2(p::AUTO_UNARM.label, true, p::REC_LATENCY_COMP.label, true),
                     Check2(p::AUTO_NAME_TRACKS.label, true, p::GROUP_LOOP_TAKES.label, true),
                     combo(p::choice(&p::REC_DEPTH), 100.0, p::REC_DEPTH.label),
@@ -743,112 +743,112 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
         GENERAL => vec![
             // Display and Language apply at once, so they leave off FL's "(requires a restart to take effect)" (spec:
             // ui/settings.md "General").
-            gf("Display", false, vec![
-                combo("System", 64.0, "Main GUI scaling"),
+            gf("Pantalla", false, vec![
+                combo("Sistema", 64.0, "Escala principal de la interfaz"),
                 // spec: ui/settings-choices.md "Display: PPI ruler, Force refreshes, Thick lines, High visibility
                 // (2026-10-16)".
                 txt("Define 1 inch / 2.54 cm or set display's PPI"),
                 Text(crate::ppi::label(crate::ppi::ppi(s.display_scale), s.display_scale), true),
                 Ppi,
-                combo("Main", 64.0, "Pop-ups scaling"),
-                combo("Main", 64.0, "Toolbars scaling"),
-                combo("Off", 64.0, "Transparent windows"),
+                combo("Principal", 64.0, "Escala de ventanas emergentes"),
+                combo("Principal", 64.0, "Escala de barras de herramientas"),
+                combo("Desactivado", 64.0, "Ventanas transparentes"),
                 combo(crate::anim::level().name(), 126.0, ANIMATIONS),
-                Slider("Smoothing", 0.2),
-                combo("Ultrasmooth", 126.0, "Animation refresh rate"),
-                Check2("Force refreshes", true, "Transparent menus", true),
-                Check("Thick lines", false),
-                Check("High visibility", false),
-                combo("Off", 146.0, "Colorful waveforms"),
+                Slider("Suavizado", 0.2),
+                combo("Suavizado avanzado", 126.0, "Frecuencia de actualización de animaciones"),
+                Check2("Forzar actualizaciones", true, "Menús transparentes", true),
+                Check("Líneas gruesas", false),
+                Check("Alta visibilidad", false),
+                combo("Desactivado", 146.0, "Formas de onda a color"),
             ]),
             gf("Idioma", false, vec![
                 txt("Idioma oficial de Doble N Records: Español"),
                 combo("Español (Do, Re, Mi, Fa, Sol, La, Si)", 176.0, "Nombres de notas"),
                 combo("Sostenidos - #", 96.0, "Alteraciones"),
             ]),
-            gf("Input", false, vec![
-                combo("Multi-button mouse", 136.0, "Optimize for"),
+            gf("Entrada", false, vec![
+                combo("Ratón con varios botones", 136.0, "Optimizar para"),
                 Buttons(vec![(MANAGE_SHORTCUTS, 212.0)]),
-                Check("Click-and-hold gestures", false),
-                Check("Right button clears steps", false),
-                Slider("Vertical scrolling speed", 0.5),
-                Slider("Horizontal scrolling speed", 0.5),
-                Check("Swap mouse buttons for drawing", false),
+                Check("Gestos de clic sostenido", false),
+                Check("El botón derecho borra pasos", false),
+                Slider("Velocidad de desplazamiento vertical", 0.5),
+                Slider("Velocidad de desplazamiento horizontal", 0.5),
+                Check("Intercambiar botones del ratón al dibujar", false),
             ]),
             // spec: ui/settings-choices.md "Undo history: the four checks (2026-10-16)" (`crate::history`).
-            gf("Undo history", false, vec![
-                Value(crate::prefs::number(&crate::prefs::MAX_UNDO_LEVELS).to_string(), "Maximum undo levels"),
-                Check("Undo knob tweaks", true),
-                Check("Alternate undo mode", true),
-                Check("Move undone recordings to the trash", true),
-                Check("Show undo history in the browser when undoing changes", false),
-                Check("Show recent changes at the top", false),
+            gf("Historial de deshacer", false, vec![
+                Value(crate::prefs::number(&crate::prefs::MAX_UNDO_LEVELS).to_string(), "Máximo de niveles de deshacer"),
+                Check("Deshacer ajustes de perillas", true),
+                Check("Modo alternativo de deshacer", true),
+                Check("Enviar grabaciones deshechas a la papelera", true),
+                Check("Mostrar historial de deshacer en el explorador", false),
+                Check("Mostrar cambios recientes primero", false),
             ]),
-            gf("Hints and warnings", false, vec![
-                Buttons(vec![("Manage messages", 138.0)]),
-                combo("100MB (default)", 110.0, "Project data size warning"),
+            gf("Avisos y advertencias", false, vec![
+                Buttons(vec![("Administrar mensajes", 138.0)]),
+                combo("100MB (default)", 110.0, "Aviso del tamaño de datos del proyecto"),
             ]),
-            gf("System", false, vec![Check(ASSOCIATE_CHECK, s.settings.assoc)]),
-            // FL's "Updates and privacy" without Send usage data and its More information button: Lemon Studio collects
+            gf("Sistema", false, vec![Check(ASSOCIATE_CHECK, s.settings.assoc)]),
+            // FL's "Actualizaciones y privacidad" without Send usage data and its More information button: Lemon Studio collects
             // nothing. The checks are `prefs::AUTO_CHECK_UPDATES` and `AUTO_DOWNLOAD_UPDATES` (`crate::update`; a
             // build from source does not update itself) (spec: ui/settings.md "General").
-            gf("Updates", false, vec![
-                Check("Automatically check for updates", true),
-                Check("Automatically download program updates", true),
+            gf("Actualizaciones", false, vec![
+                Check("Buscar actualizaciones automáticamente", true),
+                Check("Descargar actualizaciones automáticamente", true),
             ]),
             gf("Miscellaneous", false, vec![
-                Check("Name channels after their sample or plugin", true),
-                Check("Name effect slots after their plugin", false),
-                Check("Auto-collapse empty channels", false),
-                Check("Select linked controls automatically", true),
-                Check("Auto zoom in piano roll", false),
-                Check("Small scrollbars in editors", false),
-                Check2("Open new plugin windows floating", false, "Open detached plugins with the main window", false),
-                Check("Disable computer keyboard priority by default", false),
-                Check("Alternate meter scale", false),
-                Check("Show startup splash screen", true),
-                Check("Restore previous state after solo", false),
-                Check("Hide plugin window strip by default", true),
-                Check("Silent startup", false),
-                Check("Monophonic painting in piano roll", false),
-                Check("Create automation clips at the playback position", true),
-                Check("Select first channel with notes when the pattern changes", false),
-                Check("Limit the number of open plugin editors", true),
+                Check("Nombrar canales según su muestra o complemento", true),
+                Check("Nombrar espacios de efectos según su complemento", false),
+                Check("Contraer canales vacíos automáticamente", false),
+                Check("Seleccionar controles vinculados automáticamente", true),
+                Check("Zoom automático en el editor de piano", false),
+                Check("Barras de desplazamiento pequeñas en editores", false),
+                Check2("Abrir nuevas ventanas de complementos flotantes", false, "Abrir complementos separados junto con la ventana principal", false),
+                Check("Desactivar prioridad del teclado del ordenador por defecto", false),
+                Check("Escala alternativa de medidores", false),
+                Check("Mostrar pantalla de inicio", true),
+                Check("Restaurar estado anterior después de Solo", false),
+                Check("Ocultar tira de ventanas de complementos por defecto", true),
+                Check("Inicio silencioso", false),
+                Check("Dibujo monofónico en editor de piano", false),
+                Check("Crear clips de automatización en la posición de reproducción", true),
+                Check("Seleccionar primer canal con notas al cambiar de patrón", false),
+                Check("Limitar cantidad de editores de complementos abiertos", true),
                 combo(&crate::templates::name(), 160.0, DEFAULT_TEMPLATE),
-                combo("Default template", 160.0, "Startup project"),
+                combo("Plantilla predeterminada", 160.0, "Proyecto de inicio"),
             ]),
-            gf("Advanced", false, vec![
-                Check("Don't limit windows to screen", false),
-                Check("Fast sample preview", true),
-                Check("Auto keep long audio on disk", true),
-                Check2("Read sample tempo information", true, "Read sample root note", true),
-                Check("Set start values automatically", true),
-                Check("Use the high-performance power plan", true),
-                Check("Threaded project sample loading", false),
-                combo("System", 64.0, "Cursors scaling"),
-                combo("Main", 64.0, "Legacy scaling"),
-                combo("Show help in a web browser", 160.0, ""),
+            gf("Avanzado", false, vec![
+                Check("No limitar ventanas a la pantalla", false),
+                Check("Vista previa rápida de muestras", true),
+                Check("Mantener automáticamente audios largos en disco", true),
+                Check2("Leer información de tempo de las muestras", true, "Leer nota raíz de las muestras", true),
+                Check("Establecer valores iniciales automáticamente", true),
+                Check("Usar plan de energía de alto rendimiento", true),
+                Check("Carga de muestras del proyecto en varios hilos", false),
+                combo("Sistema", 64.0, "Escala de cursores"),
+                combo("Principal", 64.0, "Escala heredada"),
+                combo("Mostrar ayuda en el navegador", 160.0, ""),
             ]),
         ],
         FILE => {
             let user = os_paths::user_dir().map(|d| format!("{}{}", d.display(), std::path::MAIN_SEPARATOR)).unwrap_or_default();
             vec![
-                g("Backup", vec![
-                    pair(combo("Occasionally (every 10 minutes)", 336.0, "Autosave"), ValueR(crate::prefs::BACKUP_MAXIMUM.label, crate::prefs::number_text(&crate::prefs::BACKUP_MAXIMUM))),
-                    combo("Save to the project data folder if there is one", 336.0, "Location"),
+                g("Copia de seguridad", vec![
+                    pair(combo("Ocasionalmente (cada 10 minutos)", 336.0, "Guardado automático"), ValueR(crate::prefs::BACKUP_MAXIMUM.label, crate::prefs::number_text(&crate::prefs::BACKUP_MAXIMUM))),
+                    combo("Guardar en la carpeta de datos del proyecto si existe", 336.0, "Ubicación"),
                 ]),
                 g("Plugins", vec![
-                    Buttons(vec![("Manage plugins", 124.0)]),
+                    Buttons(vec![("Administrar complementos", 124.0)]),
                     Text(format!("{} instruments, {} effects", s.plugdb.lists.gens.len(), s.plugdb.lists.fx.len()), true),
                 ]),
-                g("User data folder", vec![txt(user)]),
+                g("Carpeta de datos del usuario", vec![txt(user)]),
                 g(crate::factory_folder::GROUP, vec![FactoryFolder]),
-                g("Browser extra search folders", vec![SearchFolders(crate::search_folders::shown_rows(s))]),
-                g("External tools", vec![
-                    dim("External tools", List(vec![("File", 30.0), ("Name", 320.0)], vec![], 4)),
-                    dim("External tools", txt("Script editor   C:\\Windows\\System32\\Notepad.exe")),
+                g("Carpetas adicionales de búsqueda del explorador", vec![SearchFolders(crate::search_folders::shown_rows(s))]),
+                g("Herramientas externas", vec![
+                    dim("Herramientas externas", List(vec![("Archivo", 30.0), ("Name", 320.0)], vec![], 4)),
+                    dim("Herramientas externas", txt("Script editor   C:\\Windows\\System32\\Notepad.exe")),
                 ]),
-                gf("Troubleshooting", true, vec![Buttons(vec![("Repair optional features", 124.0), ("Reset browser cache", 124.0)])]),
+                gf("Solución de problemas", true, vec![Buttons(vec![("Repair optional features", 124.0), ("Reset browser cache", 124.0)])]),
             ]
         }
         PLUGINS => {
@@ -869,31 +869,31 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                     scanning.push(Check(NATIVE_FIRST_CHECK, os_session::native::prefer_native()));
                 }
             }
-            scanning.push(Buttons(vec![("Scan for new plugins", 130.0), ("Rescan all", 100.0)]));
+            scanning.push(Buttons(vec![("Buscar complementos", 130.0), ("Volver a buscar todos", 100.0)]));
             scanning.push(Text(d.status_line(), true));
             vec![
-                g("Search folders", vec![Folders(folders), Buttons(vec![("Add folder...", 110.0)])]),
-                g("Scanning", scanning),
+                g("Carpetas de búsqueda", vec![Folders(folders), Buttons(vec![("Añadir carpeta...", 110.0)])]),
+                g("Búsqueda", scanning),
                 g("Plugins", vec![Table]),
             ]
         }
         THEME => {
             // Skins (shapes and base colours) and themes (`.flstheme` colours for either skin), spec:
-            // ui/theme-presets.md "Settings".
+            // ui/theme-presets.md "Ajustes".
             let skins = os_theme::Design::ALL.iter().map(|d| d.name().to_string()).collect();
             let themes = st.themes.iter().map(|(n, _)| n.clone()).collect();
             vec![
-                g("Skins", vec![Tiles(TileList::Skins, skins, st.skin)]),
-                g("Themes", vec![Tiles(TileList::Themes, themes, st.preset)]),
+                g("Estilos visuales", vec![Tiles(TileList::Skins, skins, st.skin)]),
+                g("Temas", vec![Tiles(TileList::Themes, themes, st.preset)]),
             ]
             .into_iter()
             .chain(st.unreadable.map(|_| g("", vec![ThemeWarn])))
             .chain([
-                gf("Adjustments", false, vec![ThemeKnobs]),
-                g("Options", vec![Check(NOTE_COLORS_CHECK, s.fl_theme().override_clips)]),
+                gf("Ajustes visuales", false, vec![ThemeKnobs]),
+                g("Opciones", vec![Check(NOTE_COLORS_CHECK, s.fl_theme().override_clips)]),
                 g(
                     "",
-                    vec![Buttons(vec![("Load theme...", 110.0), ("Reset", 64.0), (SAVE_PRESET, 100.0), (THEME_UNDO, 64.0), (THEME_REDO, 64.0)])],
+                    vec![Buttons(vec![("Cargar tema...", 110.0), ("Restablecer", 64.0), (SAVE_PRESET, 100.0), (THEME_UNDO, 64.0), (THEME_REDO, 64.0)])],
                 ),
             ])
             .collect()
@@ -907,9 +907,9 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 combo(crate::prefs::choice(&crate::prefs::ASK_DATA_FOLDER), 444.0, crate::prefs::ASK_DATA_FOLDER.label),
                 Check(crate::prefs::COPY_USED_SAMPLES.label, false),
             ]),
-            g("Time settings", {
+            g("Ajustes de tiempo", {
                 // The bar as the project holds it (4/4 when the file has none), in the mode of event 35: a time
-                // signature's two combos or a time division's two value boxes (spec: ui/settings-choices.md "Project").
+                // signature's two combos or a time division's two value boxes (spec: ui/settings-choices.md "Proyecto").
                 let (beats, steps) = s.session.project.bar();
                 let sig = s.session.project.bar_is_signature();
                 let mut rows = vec![
@@ -926,38 +926,38 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 rows
             }),
             // The panning law (event 23) and the check show what the engine plays. Fast declick shows the project's
-            // value, greyed: its sound is not played yet (event 40; spec: flp/engine-events.md "Project").
-            gf("Advanced", true, vec![
+            // value, greyed: its sound is not played yet (event 40; spec: flp/engine-events.md "Proyecto").
+            gf("Avanzado", true, vec![
                 combo(&panning_text(s.session.project.panning_law), 82.0, PANNING_LAW),
                 Check(TRUNCATED_CHECK, s.session.project.play_truncated),
-                Check("Fast fade for choke groups", s.session.project.fast_declick.unwrap_or(false)),
+                Check("Fundido rápido para grupos de corte", s.session.project.fast_declick.unwrap_or(false)),
             ]),
             // The project's automatic crossfades (event 44; off when the file has none) and the program setting new
             // projects take it from (`prefs::AUTO_CROSSFADES_NEW`, which the check shows).
-            gf("Arranger", false, vec![Check2(
+            gf("Organizador", false, vec![Check2(
                 CROSSFADES_CHECK,
                 s.session.project.auto_crossfades.unwrap_or(false),
                 crate::prefs::AUTO_CROSSFADES_NEW.label,
                 true,
             )]),
         ],
-        // The credits are edited in place (spec: ui/settings.md "Info"; events 194 / 207 / 206 / 195 / 197,
-        // flp/events/project-info.md); the genre button opens FL's genre list (spec: ui/settings-choices.md "Info").
-        // "Show info on opening" is event 10; the footer and Reset working time are `crate::project_info`.
+        // The credits are edited in place (spec: ui/settings.md "Información"; events 194 / 207 / 206 / 195 / 197,
+        // flp/events/project-info.md); the genre button opens FL's genre list (spec: ui/settings-choices.md "Información").
+        // "Mostrar información al abrir" is event 10; the footer and Reset working time are `crate::project_info`.
         INFO => {
-            vec![g("Project credits", vec![
-                Text("Title".into(), true),
+            vec![g("Créditos del proyecto", vec![
+                Text("Título".into(), true),
                 pair(Edit(InfoField::Title, 288.0), Check(SHOW_INFO_CHECK, s.session.project.show_info.unwrap_or(false))),
-                Text("Author".into(), true),
+                Text("Autor".into(), true),
                 Edit(InfoField::Author, 0.0),
-                Text("Genre".into(), true),
+                Text("Género".into(), true),
                 Edit(InfoField::Genre, 288.0),
-                Text("Comments".into(), true),
+                Text("Comentarios".into(), true),
                 Edit(InfoField::Comments, 0.0),
-                Text("Web link".into(), true),
+                Text("Enlace web".into(), true),
                 Edit(InfoField::Url, 0.0),
                 Gap(8.0),
-                // FL's footer (spec: ui/settings-choices.md "Info").
+                // FL's footer (spec: ui/settings-choices.md "Información").
                 InfoFooter(crate::project_info_ui::footer(s, std::time::Instant::now())),
             ])]
         }
@@ -1095,7 +1095,7 @@ pub fn paint(ui: &mut Ui, s: &State) {
     let (_, title, _) = TABS[st.tab.min(TABS.len() - 1)];
     ui.c.text_mid(Font::new(13), r.x + 28.0, r.y + 15.0, t.text, &format!("Settings - {title}"));
     let x = Rect::new(r.right() - 26.0, r.y + 5.0, 20.0, 20.0);
-    let hov = super::close_button(ui, x, x, Action::Settings(SAct::Close), "Close");
+    let hov = super::close_button(ui, x, x, Action::Settings(SAct::Close), "Cerrar");
     ui.c.icon(&os_ui::tabler::X, x.inset(3.0), if hov { t.tx(0xffffff) } else { t.text });
     // Tabs (spec §2): active text coloured by group.
     let font = Font::new(13);
@@ -1203,7 +1203,7 @@ fn name_panel(ui: &mut Ui, s: &State, e: &crate::theme_library::NameEdit, win: R
     }
     for (b, act, label, hint) in [
         (ok, SAct::NameOk, e.target.ok(), "Enter"),
-        (cancel, SAct::NameCancel, "Cancel", "Esc"),
+        (cancel, SAct::NameCancel, "Cancelar", "Esc"),
     ] {
         let hov = ui.hit(b, Action::Settings(act), hint);
         if lemon {
@@ -1256,7 +1256,7 @@ fn picker(ui: &mut Ui, s: &State, p: &crate::theme_adjust::Picker, win: Rect) {
     let hov = super::close_button(ui, rr.close, rr.close, Action::Settings(SAct::PickClose), "Close (Esc)");
     ui.c.icon(&os_ui::tabler::X, rr.close.inset(3.0), if hov { t.tx(0xffffff) } else { t.text });
     for (k, (b, part)) in rr.chips.iter().zip(&parts).enumerate() {
-        let hov = ui.hit(*b, Action::Settings(SAct::PickPart(k as u8)), "Pick this colour");
+        let hov = ui.hit(*b, Action::Settings(SAct::PickPart(k as u8)), "Elegir este color");
         let frame = if k == p.part {
             if lemon { t.brand_sel(os_theme::design::lemon::MAIN) } else { t.a(0x2d7cd0) }
         } else if hov {
@@ -1289,7 +1289,7 @@ fn picker(ui: &mut Ui, s: &State, p: &crate::theme_adjust::Picker, win: Rect) {
             u32::from(c.r) << 16 | u32::from(c.g) << 8 | u32::from(c.b)
         })
         .collect();
-    ui.hit(rr.hue, Action::Settings(SAct::PickHue), "Hue");
+    ui.hit(rr.hue, Action::Settings(SAct::PickHue), "Tono");
     ui.c.image(rr.hue, 1, 64, &hue);
     let hy = (rr.hue.y + p.hsv[0] / 360.0 * rr.hue.h).round();
     ui.c.fill_rect(Rect::new(rr.hue.x - 2.0, hy - 2.0, rr.hue.w + 4.0, 4.0), Color::rgb(0));
@@ -1311,7 +1311,7 @@ fn picker(ui: &mut Ui, s: &State, p: &crate::theme_adjust::Picker, win: Rect) {
     } else {
         kit::bordered(ui.c, b, 2.0, t.s(0x161819), kit::face(t.s(0x212425), kit::State::hover(hov)));
     }
-    ui.c.text_center(Font::new(13), b, if hov { t.glyph } else { t.text }, "Revert");
+    ui.c.text_center(Font::new(13), b, if hov { t.glyph } else { t.text }, "Revertir");
 }
 
 /// Tab rects in window `r`: text width + 10 px each side, 11 px apart, 15 px more between groups. When that is wider
@@ -1371,7 +1371,7 @@ fn paint_group(ui: &mut Ui, s: &State, gr: &Group, r: Rect, open: bool, clip: Re
         if gr.fold {
             let bar = Rect::new(r.x, r.y, r.w, 26.0);
             if clip.contains(bar.cx(), bar.cy()) {
-                ui.hit(bar, Action::Settings(SAct::Group(gr.title)), if open { "Fold" } else { "Unfold" });
+                ui.hit(bar, Action::Settings(SAct::Group(gr.title)), if open { "Contraer" } else { "Expandir" });
             }
             kit::chevron(ui.c, r.right() - 10.0, r.y + 13.0, 4.0, if open { Dir::Up } else { Dir::Down }, t.text_dim);
         }
@@ -1409,7 +1409,7 @@ fn check(ui: &mut Ui, key: &'static str, on: bool, x: f32, cy: f32, enabled: boo
     }
 }
 
-/// A declared check that can't be changed now, for a reason other than "not available yet": it shows its state
+/// A declared check that can't be changed now, for a reason other than "Aún no disponible": it shows its state
 /// greyed out, and its hit only shows `hint` (a click and the wheel act as on the page's body).
 fn check_greyed(ui: &mut Ui, key: &'static str, x: f32, cy: f32, hint: &'static str) {
     let on = crate::prefs::find_check(key).is_some_and(crate::prefs::check);
@@ -1492,7 +1492,7 @@ fn paint_row_at(ui: &mut Ui, s: &State, group: &'static str, row: &Row, g: Rect,
         Row::Check(k, _) if *k == crate::prefs::THICK_LINES.label && !thick_lines_live(ui.c.scale) => {
             check_greyed(ui, k, x0 + 10.0, cy, "Thick lines: from 200 % scaling")
         }
-        // General ▸ System's association: the system's own "Open with" settings decide on macOS and Linux (spec:
+        // General ▸ System's association: the system's own "Abrir con" settings decide on macOS and Linux (spec:
         // ui/settings-choices.md "System: Associate project files with application").
         #[cfg(not(windows))]
         Row::Check(k, _) if *k == ASSOCIATE_CHECK => check_greyed(ui, k, x0 + 10.0, cy, ASSOCIATE_ELSEWHERE),
@@ -1521,7 +1521,7 @@ fn paint_row_at(ui: &mut Ui, s: &State, group: &'static str, row: &Row, g: Rect,
             let b = Rect::new(x0, y + 3.0, *w, 21.0);
             let hov = ui.hit(b, Action::Settings(SAct::Combo(label, b.x, b.bottom())), "");
             kit::combo(ui.c, t, b, v, f, kit::State::hover(hov));
-            // Project's "Set as" combo has no label beside it.
+            // Project's "Establecer como" combo has no label beside it.
             if *label != SET_AS {
                 ui.c.text(f, b.right() + 8.0, ty, if hov { t.glyph } else { t.text }, label);
             }
@@ -1761,7 +1761,7 @@ fn paint_row_at(ui: &mut Ui, s: &State, group: &'static str, row: &Row, g: Rect,
             let w = if *w > 0.0 { *w } else { g.right() - 8.0 - (x0 - 4.0) };
             let b = Rect::new(x0 - 4.0, y + 2.0, w, h - 4.0);
             info_box(ui, s, *field, b);
-            // The genre button (▸ at the box's right end) opens the genre menu (spec: ui/settings-choices.md "Info").
+            // The genre button (▸ at the box's right end) opens the genre menu (spec: ui/settings-choices.md "Información").
             if *field == InfoField::Genre {
                 let a = Rect::new(b.right() + 4.0, b.y, 22.0, b.h);
                 let hov = ui.hit(a, Action::Settings(SAct::Genres(a.x, a.bottom())), "MP3 music genres");
@@ -1769,7 +1769,7 @@ fn paint_row_at(ui: &mut Ui, s: &State, group: &'static str, row: &Row, g: Rect,
             }
         }
         // Four lines of small grey text at the bottom left, beside the Reset working time button (spec:
-        // ui/settings-choices.md "Info"), which sits at the bottom right and is drawn as a `Row::Buttons` there.
+        // ui/settings-choices.md "Información"), which sits at the bottom right and is drawn as a `Row::Buttons` there.
         Row::InfoFooter(lines) => {
             let bx = g.right() - 8.0 - 150.0;
             let by = y + h - 36.0;
@@ -1946,7 +1946,7 @@ fn search_folders(ui: &mut Ui, s: &State, b: Rect) {
     let t = ui.t;
     list_frame(ui, b);
     let f = Font::new(13);
-    for (c, cx) in [("Folder", SF_FOLDER_X), ("Browser name", SF_NAME_X)] {
+    for (c, cx) in [("Carpeta", SF_FOLDER_X), ("Nombre en el explorador", SF_NAME_X)] {
         ui.c.text(f, b.x + 6.0 + cx, b.y + 2.0, t.text_dim, c);
     }
     let filled = rows(s);
@@ -1957,7 +1957,7 @@ fn search_folders(ui: &mut Ui, s: &State, b: Rect) {
             ui.c.fill_rect(rr, t.s(0x26292b));
         }
         let pick = Rect::new(rr.x + 4.0, rr.y, 22.0, rr.h);
-        let hint = if i < filled.len() { "Choose another folder for this row" } else { "Add a folder to the browser" };
+        let hint = if i < filled.len() { "Elegir otra carpeta para esta fila" } else { "Añadir carpeta al explorador" };
         let hov = ui.hit(pick, Action::Settings(SAct::FolderPick(i)), hint);
         let icon = Rect::new(pick.x + 4.0, pick.y + 2.0, 13.0, 13.0);
         crate::icons::draw(ui.c, crate::icons::Icon::Folder, icon, if hov { t.glyph } else { t.text_dim });
@@ -2010,7 +2010,7 @@ fn folders(ui: &mut Ui, list: &[(String, &'static str, bool, bool)], b: Rect) {
     let f = Font::new(13);
     let lh = ui.c.line_height(f);
     if list.is_empty() {
-        ui.c.text(f, b.x + 8.0, (b.y + 2.0 + 10.5 - lh / 2.0).round(), t.text_dim, "(no folders)");
+        ui.c.text(f, b.x + 8.0, (b.y + 2.0 + 10.5 - lh / 2.0).round(), t.text_dim, "(sin carpetas)");
     }
     for (i, (path, tag, on, added)) in list.iter().enumerate() {
         let rr = Rect::new(b.x + 2.0, b.y + 2.0 + i as f32 * 21.0, b.w - 4.0, 21.0);
@@ -2028,7 +2028,7 @@ fn folders(ui: &mut Ui, list: &[(String, &'static str, bool, bool)], b: Rect) {
         ui.c.text_right(f, right, ty, t.text_dim, tag);
         if *added {
             let xr = Rect::new(rr.right() - 21.0, rr.y + 2.0, 17.0, 17.0);
-            let hov = ui.hit(xr, Action::Settings(SAct::Plug(Plug::Remove(i))), "Remove this folder");
+            let hov = ui.hit(xr, Action::Settings(SAct::Plug(Plug::Remove(i))), "Eliminar esta carpeta");
             ui.c.icon(&os_ui::tabler::X, xr.inset(2.0), if hov { t.glyph } else { t.text_dim });
         }
     }
@@ -2038,7 +2038,7 @@ fn folders(ui: &mut Ui, list: &[(String, &'static str, bool, bool)], b: Rect) {
 fn prefer(ui: &mut Ui, cur: Prefer, x0: f32, y: f32, ty: f32) {
     let t = ui.t;
     let f = LABEL;
-    let lw = ui.c.text(f, x0, ty, t.text, "Preferred format");
+    let lw = ui.c.text(f, x0, ty, t.text, "Formato preferido");
     let lemon = super::lemon(ui);
     let mut x = x0 + lw + 12.0;
     for p in [Prefer::Vst3, Prefer::Clap, Prefer::Vst2] {
@@ -2095,7 +2095,7 @@ fn table(ui: &mut Ui, s: &State, area: Rect) {
     let scroll = n > TABLE_ROWS;
     let rw = b.w - 4.0 - if scroll { 10.0 } else { 0.0 };
     if n == 0 {
-        let msg = if d.find.is_empty() { "(no plugins)" } else { "(no plugin matches)" };
+        let msg = if d.find.is_empty() { "(sin complementos)" } else { "(sin coincidencias)" };
         ui.c.text(f, x0 + 8.0, ry0 + 1.0, t.text_dim, msg);
     }
     for (vi, row) in d.rows.iter().enumerate().skip(d.top).take(TABLE_ROWS) {
@@ -2158,7 +2158,7 @@ fn table(ui: &mut Ui, s: &State, area: Rect) {
     let tx = fr.x + 23.0;
     let ty = (fr.cy() - lh / 2.0).round();
     if d.find.is_empty() && !d.finding {
-        ui.c.text(f, tx, ty, t.text_dim, "Find");
+        ui.c.text(f, tx, ty, t.text_dim, "Buscar");
     } else {
         ui.c.text_clip(f, tx, ty, fr.w - 30.0, t.text, &d.find);
         if d.finding {
