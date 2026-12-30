@@ -59,8 +59,8 @@ const C: (f32, f32) = (490.4, 488.1);
 const R: f32 = 476.5;
 // The logo's fills: the rind and the slices from the lower right round to the upper left, and the line of the record's
 // gradient (lower right to upper left), the same in every logo.
-const LEMON: u32 = 0xffe066;
-const SLICE_FILLS: [u32; 4] = [0xffe066, 0xffe88a, 0xffeda3, 0xfff1b8];
+const LEMON: u32 = 0x00000000;
+const SLICE_FILLS: [u32; 4] = [0x00000000; 4];
 const RECORD_FROM: (f32, f32) = (857.748, 789.317);
 const RECORD_TO: (f32, f32) = (147.545, 158.696);
 
@@ -82,13 +82,13 @@ struct Face {
 
 /// `assets/logo/logo-colored-lemon.svg`: the shimmer seen through the record's two windows.
 const FACE: Face = Face {
-    label: LEMON,
-    under: (logo::SHIMMER, 0xffffff),
+    label: 0x00000000,
+    under: (logo::SHIMMER, 0x00000000),
     record: logo::RECORD,
-    edge: 0x2d2d2d,
-    stops: [(0.0, 0x2d2d2d), (0.387, 0x171717), (0.8914, 0x000000)],
+    edge: 0x34414b,
+    stops: [(0.0, 0x202833), (0.387, 0x111820), (0.8914, 0x080b10)],
     over: None,
-    center: 0x000000,
+    center: 0x00000000,
 };
 
 /// `assets/logo/logo-colored-lemon-nightly.svg`: a moon with its craters rising over the wedge's edge, a night sky for
@@ -359,6 +359,7 @@ struct Parts {
     rind: Path,
     rind_edge: Path,
     slices: [Path; 4],
+    brand: Path,
 }
 
 impl Parts {
@@ -382,6 +383,7 @@ impl Parts {
             rind_edge: outline(&rind, 1.0)?,
             rind,
             slices: [p(s1)?, p(s2)?, p(s3)?, p(s4)?],
+            brand: p(logo::BRAND_MARK)?,
         })
     }
 }
@@ -541,6 +543,7 @@ impl Painter {
             // The rind's outline, as in the logo.
             fill(px, &p.rind_edge, LEMON, mask);
         }
+        fill(px, &p.brand, 0x38d98b, None);
         let at = (((DISC.0 - DISC.2 / 2.0) * s).round() as i32, ((DISC.1 + DISC.2 / 2.0 + CAPTION_GAP) * s).round() as i32);
         px.draw_pixmap(at.0, at.1, self.caption.pixmap.as_ref(), &PixmapPaint::default(), Transform::identity(), None);
         &self.frame.pixmap
