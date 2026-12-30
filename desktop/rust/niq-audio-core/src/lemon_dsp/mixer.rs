@@ -6,8 +6,8 @@
 //!
 // spec: audio/mixer.md ("Fader matrix", "Equaliser", "Sends")
 
-use crate::glide::Ramp;
-use crate::level::{PanLaw, R12800, R6400, R65536, curve, knob, pan_split_law, unity_at_centre};
+use crate::lemon_dsp::glide::Ramp;
+use crate::lemon_dsp::level::{PanLaw, R12800, R6400, R65536, curve, knob, pan_split_law, unity_at_centre};
 
 /// Stored defaults of the three equaliser bands: gain (0.01 dB), frequency and width positions (0..65536).
 pub const EQ_DEFAULT: [[i32; 3]; 3] = [[0, 5777, 17500], [0, 33145, 17500], [0, 55825, 17500]];
