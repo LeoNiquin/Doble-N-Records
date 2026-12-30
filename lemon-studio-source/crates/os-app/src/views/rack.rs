@@ -62,7 +62,7 @@ pub fn base_w(s: &State) -> f32 {
 }
 
 /// Smallest width (Lemon Studio's; FL's is 4 steps, §5): four beats of the project's signature, and never under the
-/// default 16 steps, below which the title bar's right group runs into the speaker and the "Panel de instrumentos" title.
+/// default 16 steps, below which the title bar's right group runs into the speaker and the "Instrument rack" title.
 pub fn min_w(s: &State) -> f32 {
     let steps = (4 * rk::beat_steps(&s.session)).max(16);
     base_w(s) + STEP_W * (steps - 1) as f32
@@ -271,7 +271,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
         ui.c.fill_rect(body, t.window_body);
         ui.c.fill_rect(Rect::new(body.x, body.y, body.w, 1.0), t.window_title_hi);
     }
-    ui.hit(win, Action::RackArea, "Panel de instrumentos");
+    ui.hit(win, Action::RackArea, "Instrument rack");
     let bar = Rect::span(x + 1.0, x + w - 1.0, y + 1.0, y + 29.0);
     ui.hit(bar, Action::WinDrag(Win::ChannelRack), "Instrument rack - drag to move");
     title_bar(ui, s, win, c, f);
@@ -476,7 +476,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
                 ui.c.fill_rect_gradient(lb.inset(1.0), t.rack_row_box.shade(-0.04), t.rack_row_box, 2.5);
             }
             let tc = if !has { t.text_dim.shade(-0.3) } else if lhov { t.glyph } else { t.text_dim.shade(0.08) };
-            // Advanced looping's words ("Pulso") take a smaller font to fit.
+            // Advanced looping's words ("Beat") take a smaller font to fit.
             let txt = rk::loop_box_text(&s.session, i);
             let font = if rk::advanced(&s.session) { Font::new(10) } else { Font::new(13) };
             ui.c.text_center(font, lb, tc, &txt);
@@ -579,7 +579,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
     ui.c.push_clip(Rect::span(x + 236.0 + c.dx, r - 165.0, y, y + 29.0));
     // The window's name; "Instruments" where the full one does not fit before the swing knob.
     let (tf, tx) = (Font::new(17), x + 236.0 + c.dx);
-    let name = if tx + ui.c.text_width(tf, "Panel de instrumentos") <= r - 165.0 { "Panel de instrumentos" } else { "Instruments" };
+    let name = if tx + ui.c.text_width(tf, "Instrument rack") <= r - 165.0 { "Instrument rack" } else { "Instruments" };
     ui.c.text(tf, tx, y + 5.0, t.text, name);
     ui.c.pop_clip();
     // Swing knob with its halo (§7); a non-zero swing draws an orange arc.
@@ -689,7 +689,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
         }
     }
     let close = Rect::new(r - 22.0, y + 6.0, 16.0, 16.0);
-    let hov = super::close_button(ui, close, close, Action::CloseWin(Win::ChannelRack), "Cerrar");
+    let hov = super::close_button(ui, close, close, Action::CloseWin(Win::ChannelRack), "Close");
     icons::draw(ui.c, Icon::Close, close.inset(1.5), if hov { ui.t.tx(0xffffff) } else { t.glyph });
 }
 
@@ -900,7 +900,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     ui.c.fill_rect(Rect::new(r.x + 1.0, r.y + 1.0, r.w - 2.0, 26.0), t.window_title_hi.shade(-0.05));
     ui.c.text_mid(Font::new(15), r.x + 10.0, r.y + 14.0, t.text, "Advanced fill");
     let close = Rect::new(r.right() - 22.0, r.y + 6.0, 16.0, 16.0);
-    let hov = super::close_button(ui, close, close, Action::RackFill(FillHit::Close), "Cerrar");
+    let hov = super::close_button(ui, close, close, Action::RackFill(FillHit::Close), "Close");
     icons::draw(ui.c, Icon::Close, close.inset(1.5), if hov { ui.t.tx(0xffffff) } else { t.glyph });
     // Preview row: the channel.
     let name = s.session.project.channels.get(fd.row).map(|c| c.name.clone().unwrap_or_else(|| format!("Channel {}", c.index + 1))).unwrap_or_default();
@@ -946,7 +946,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     ui.c.text_center(Font::new(11), Rect::new(cx - 20.0, cy + 10.0, 40.0, 14.0), t.text_dim, &format!("{}", fd.rotate));
     // Buttons: random, reset.
     let by = r.y + 296.0;
-    for (i, (label, hit)) in [("Random", FillHit::Random), ("Restablecer", FillHit::Reset)].into_iter().enumerate() {
+    for (i, (label, hit)) in [("Random", FillHit::Random), ("Reset", FillHit::Reset)].into_iter().enumerate() {
         let br = Rect::new(r.x + 12.0 + i as f32 * 84.0, by, 76.0, 22.0);
         let hov = ui.hit(br, Action::RackFill(hit), label);
         os_ui::kit::button(ui.c, t, br, os_ui::kit::State::hover(hov));
