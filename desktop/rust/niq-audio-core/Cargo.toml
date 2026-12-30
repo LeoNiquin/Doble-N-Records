@@ -1,0 +1,9 @@
+[package]
+name = "niq-audio-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic audio analysis and gain staging primitives for NIQ STUDIO AI"
+
+[lib]
+crate-type = ["rlib", "cdylib"]

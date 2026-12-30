@@ -22,6 +22,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Test and compile NIQ Rust audio core
+        working-directory: desktop/rust
+        run: |
+          cargo test --workspace --locked
+          cargo build --workspace --release --locked
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

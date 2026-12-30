@@ -1156,5 +1156,45 @@ document.getElementById('vocalGoMixer').addEventListener('click',()=>document.ge
 #mixerWindow .empty-tracks{min-width:260px;align-self:center}
 @media(max-width:600px){#mixerWindow .track-list{min-height:390px;overflow-x:auto;overflow-y:hidden;align-items:stretch}#mixerWindow .mixer-channel{flex-basis:232px;width:232px;min-width:232px}#mixerWindow .mixer-channel-main{grid-template-columns:1fr 1fr}#mixerWindow .channel-fx-grid{grid-template-columns:1fr}#mixerWindow .master-strip{align-items:stretch;flex-direction:column;gap:8px}}
 </style>
+
+<style id="niq-mixer-console-refinement">
+/* Consola de mezcla: selección de canal y jerarquía de insertos */
+#mixerWindow .mixer-channel{
+  position:relative;align-items:stretch;min-height:150px;
+  background:linear-gradient(155deg,#25252c 0%,#1b1b21 72%);
+  border:1px solid #41414a;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+#mixerWindow .mixer-channel:hover{border-color:#766344;background:linear-gradient(155deg,#2a292d,#1c1b21)}
+#mixerWindow .mixer-channel.mixer-channel-selected{
+  border-color:#d0a65b;
+  background:linear-gradient(145deg,#30291f,#201e22 62%);
+  box-shadow:inset 3px 0 #d7ad63,0 0 0 1px #d0a65b35,0 8px 24px #0004;
+}
+#mixerWindow .mixer-channel:focus-visible{outline:2px solid #e6c27d;outline-offset:2px}
+#mixerWindow .mixer-channel-selected .mixer-channel-identity .track-name{color:#ffe0a0}
+#mixerWindow .mixer-channel-main{align-content:center;padding:8px 0}
+#mixerWindow .mixer-volume,#mixerWindow .mixer-pan{padding:9px 10px;border:1px solid #393943;border-radius:6px;background:#17171d}
+#mixerWindow .channel-fx{align-self:stretch;padding:8px 0 8px 12px}
+#mixerWindow .channel-fx[open]>summary{color:#f1d08b}
+#mixerWindow .channel-fx summary{padding:7px 8px;border:1px solid #48424a;border-radius:6px;background:#19181e}
+#mixerWindow .channel-fx-grid{align-items:start}
+#mixerWindow .vst-rack-slot{min-height:30px}
+#mixerWindow .mixer-insert-console{background:linear-gradient(135deg,#24212a,#17171d);border-color:#65543a}
+#mixerWindow .mixer-insert-heading strong{font-size:10px;letter-spacing:.13em}
+#mixerWindow .mixer-insert-controls select:focus-visible,
+#mixerWindow .mixer-insert-controls button:focus-visible{outline:2px solid #e5c17b;outline-offset:2px}
+#mixerWindow .mixer-footer{position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 22px #0004}
+@media(min-width:1100px){
+ #mixerWindow .track-list{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-content:start}
+ #mixerWindow .mixer-channel{grid-template-columns:minmax(0,1fr);gap:9px}
+ #mixerWindow .mixer-channel-head{align-items:flex-start}
+ #mixerWindow .mixer-channel-main{grid-template-columns:1fr 1fr}
+ #mixerWindow .channel-fx{border-left:0;border-top:1px solid #3e3c43;padding:10px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #mixerWindow .mixer-channel{transition:none}
+}
+</style>
+
 </body>
 </html>
