@@ -160,14 +160,14 @@ class Canvas:
         self.smooth(x - e, y - e, 2 * e, 2 * e, paint)
 
     def brand(self, channel, x, y, size):
-        """The mark and the name beside it: "Lemon Studio", and "Nightly" in lemon for the nightly."""
+        """The mark and the name beside it: "Doble N Records", and "Nightly" in lemon for the nightly."""
         self.paste(mark(channel, self.px(size)), x, y)
         tx = x + size + size * 0.33
         name_size = size * 0.72
         base = y + size * 0.5
-        self.text(tx, base, "Lemon Studio", "brand", name_size, TEXT, "lm")
+        self.text(tx, base, "Doble N Records", "brand", name_size, TEXT, "lm")
         if channel == "nightly":
-            self.text(tx + self.width("Lemon Studio ", "brand", name_size), base, "Nightly", "brand", name_size, LEMON, "lm")
+            self.text(tx + self.width("Doble N Records ", "brand", name_size), base, "Nightly", "brand", name_size, LEMON, "lm")
 
 
 # --------------------------------------------------------------------------------------------- .msi dialogs
