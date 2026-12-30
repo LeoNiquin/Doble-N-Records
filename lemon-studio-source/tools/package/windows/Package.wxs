@@ -18,8 +18,8 @@
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <?if $(Channel) = "nightly" ?>
-    <?define Name = "Lemon Studio Nightly" ?>
-    <?define Program = "LemonStudioNightly.exe" ?>
+    <?define Name = "Doble N Records Nightly" ?>
+    <?define Program = "DobleNRecordsNightly.exe" ?>
     <?define Record = "Nightly" ?>
     <?define AppId = "LemonStudio.LemonStudioNightly" ?>
     <?define UpgradeCode = "B37EF146-B0E5-4266-A040-028173A742D0" ?>
@@ -29,7 +29,7 @@
     <?define DesktopGuid = "992ED4D7-31CE-498F-AFA5-85D8B314781E" ?>
     <?define PluginsRecordGuid = "816E19F3-B57C-4BAF-960A-2D4377D9F8F8" ?>
   <?else?>
-    <?define Name = "Lemon Studio" ?>
+    <?define Name = "Doble N Records" ?>
     <?define Program = "LemonStudio.exe" ?>
     <?define Record = "Stable" ?>
     <?define AppId = "LemonStudio.LemonStudio" ?>
@@ -45,7 +45,7 @@
   <?define PluginsKey = "Software\Lemon Studio\Install\Plugins" ?>
   <?define PluginFoldersGuid = "8A9CC1C5-FB3B-4CBE-B611-ED179163E89A" ?>
 
-  <Package Name="$(Name)" Manufacturer="Lemon Studio" Version="$(MsiVersion)" UpgradeCode="$(UpgradeCode)"
+  <Package Name="$(Name)" Manufacturer="LeoNiquin Producciones" Version="$(MsiVersion)" UpgradeCode="$(UpgradeCode)"
            Scope="perUser" Language="1033" Compressed="yes">
     <SummaryInformation Description="$(Name) $(Version)" />
     <MajorUpgrade Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes"
@@ -55,8 +55,8 @@
     <Icon Id="Program.ico" SourceFile="$(Icon)" />
     <Property Id="ARPPRODUCTICON" Value="Program.ico" />
     <Property Id="ARPNOMODIFY" Value="1" />
-    <Property Id="ARPURLINFOABOUT" Value="https://getlemonstudio.app/" />
-    <Property Id="ARPHELPLINK" Value="https://getlemonstudio.app/wiki/" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/LeoNiquin/Doble-N-Records" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/LeoNiquin/Doble-N-Records#readme" />
     <Property Id="ARPCOMMENTS" Value="$(Version)" />
 
     <!-- The choices ("1" is ticked; the command line can give them). Left out, LemonChoices below
