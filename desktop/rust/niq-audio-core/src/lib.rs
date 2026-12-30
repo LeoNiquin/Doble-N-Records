@@ -195,3 +195,34 @@ pub fn apply_lemon_channel_fader(
     }
     Ok(())
 }
+
+
+#[cfg(test)]
+mod lemon_mixer_integration_tests {
+    use super::*;
+
+    #[test]
+    fn default_center_fader_preserves_stereo_audio() {
+        let mut audio = [0.25, -0.5, 0.75, 0.125];
+        apply_lemon_channel_fader(&mut audio, 12800, 0, 0, true).unwrap();
+        for (actual, expected) in audio.iter().zip([0.25, -0.5, 0.75, 0.125]) {
+            assert!((actual - expected).abs() < 1e-6);
+        }
+    }
+
+    #[test]
+    fn disabled_fader_mutes_both_channels() {
+        let mut audio = [0.25, -0.5, 0.75, 0.125];
+        apply_lemon_channel_fader(&mut audio, 12800, 0, 0, false).unwrap();
+        assert_eq!(audio, [0.0; 4]);
+    }
+
+    #[test]
+    fn fader_rejects_non_stereo_buffer() {
+        let mut audio = [0.25, -0.5, 0.75];
+        assert_eq!(
+            apply_lemon_channel_fader(&mut audio, 12800, 0, 0, true),
+            Err(AudioError::MisalignedBuffer)
+        );
+    }
+}
