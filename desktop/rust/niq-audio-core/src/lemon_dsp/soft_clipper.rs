@@ -154,13 +154,6 @@ impl Default for SoftClipper {
     }
 }
 
-impl Effect for SoftClipper {
-    fn process(&mut self, buf: &mut [f32]) {
-        for v in buf.iter_mut() {
-            *v = self.sample(*v);
-        }
-    }
-}
 
 #[cfg(test)]
 mod tests {
