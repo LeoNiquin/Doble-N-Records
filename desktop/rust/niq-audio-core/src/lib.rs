@@ -164,6 +164,9 @@ mod tests {
 }
 
 
+/// NIQ's ordered channel mixer and ten-slot insert chain.
+pub mod mixer;
+
 /// Selected Lemon Studio DSP modules reused under their original GPL-3.0-or-later notices.
 pub mod lemon_dsp {
     pub mod glide;
