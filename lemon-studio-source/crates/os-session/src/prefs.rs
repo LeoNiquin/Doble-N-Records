@@ -119,10 +119,10 @@ pub const COLORFUL_WAVEFORMS: Combo =
 
 /// General ▸ Language: how note names read (`crate::note_names`; FL asks for a restart, Lemon Studio renames at once).
 /// Spec: ui/settings-choices.md "Note names and Black notes".
-pub const NOTE_NAMES: Combo = Combo { key: "note_names", label: "Note names", choices: &["English", "Germanic", "Solfege (do, re, mi, ...)"], default: 0 };
+pub const NOTE_NAMES: Combo = Combo { key: "note_names", label: "Nombres de notas", choices: &["Español (Do, Re, Mi, Fa, Sol, La, Si)"], default: 0 };
 
 /// General ▸ Language: black keys as sharps of the key below or flats of the key above (`crate::note_names`).
-pub const BLACK_NOTES: Combo = Combo { key: "black_notes", label: "Black notes", choices: &["Sharps - #", "Flats - \u{266d}"], default: 0 };
+pub const BLACK_NOTES: Combo = Combo { key: "black_notes", label: "Alteraciones", choices: &["Sostenidos - #", "Bemoles - ♭"], default: 0 };
 
 /// File ▸ Backup: how often the project is backed up (`crate::backup`). Spec: ui/settings-choices.md "Backup files".
 pub const AUTOSAVE: Combo = Combo {
