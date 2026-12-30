@@ -120,4 +120,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Build retrigger: compile the current plugin scan and VST2/VST3 merge changes.
+# Build retrigger: restart Windows installer build after clearing the Actions queue.
