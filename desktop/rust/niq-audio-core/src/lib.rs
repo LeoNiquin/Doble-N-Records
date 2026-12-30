@@ -168,7 +168,7 @@ mod tests {
 pub mod lemon_dsp {
     pub mod glide;
     pub mod level;
-    pub mod mixer;
+    pub mod mixer;\n    pub mod soft_clipper;
 }
 
 /// Apply Lemon Studio's stereo mixer fader matrix to an interleaved stereo channel.
@@ -224,5 +224,44 @@ mod lemon_mixer_integration_tests {
             apply_lemon_channel_fader(&mut audio, 12800, 0, 0, true),
             Err(AudioError::MisalignedBuffer)
         );
+    }
+}
+
+
+/// Process an interleaved audio channel with Lemon Studio's soft-clipper curve.
+pub fn apply_lemon_soft_clipper(
+    samples: &mut [f32],
+    channels: usize,
+    threshold: i32,
+    post_gain: i32,
+) -> Result<(), AudioError> {
+    validate_layout(samples.len(), channels)?;
+    let settings = lemon_dsp::soft_clipper::Settings { v: [threshold, post_gain] };
+    let clipper = lemon_dsp::soft_clipper::SoftClipper::with_settings(&settings);
+    for sample in samples.iter_mut() {
+        *sample = clipper.sample(*sample);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod lemon_soft_clipper_integration_tests {
+    use super::*;
+
+    #[test]
+    fn default_soft_clipper_preserves_audio_below_threshold() {
+        let mut audio = [0.25, -0.5, 0.7, -0.75];
+        apply_lemon_soft_clipper(&mut audio, 2, 100, 128).unwrap();
+        assert_eq!(audio, [0.25, -0.5, 0.7, -0.75]);
+    }
+
+    #[test]
+    fn soft_clipper_limits_hot_samples_without_hard_clipping() {
+        let mut audio = [1.0, -1.0, 2.0, -2.0];
+        apply_lemon_soft_clipper(&mut audio, 2, 100, 128).unwrap();
+        assert!(audio[0] > 0.9 && audio[0] < 1.0);
+        assert_eq!(audio[0], -audio[1]);
+        assert!(audio[2] > audio[0] && audio[2] < 1.0);
+        assert_eq!(audio[2], -audio[3]);
     }
 }
