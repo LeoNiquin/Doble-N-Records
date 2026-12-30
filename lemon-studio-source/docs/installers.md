@@ -14,7 +14,7 @@ Linux launchers from being lost.
 
 | Platform | First install | Updates |
 |---|---|---|
-| Windows | `LemonStudio.msi` | The updater replaces `LemonStudio.exe` |
+| Windows | `DobleNRecords.msi` | The updater replaces `DobleNRecords.exe` |
 | Linux | `LemonStudio.AppImage` | The updater replaces the AppImage |
 | macOS | `LemonStudio.dmg`, dragged to Applications | The updater replaces `Lemon Studio.app` (from the release's zip) |
 
@@ -32,7 +32,7 @@ downloads them itself, so they carry no downloaded-from-the-internet mark.
 
 | | Program | Shortcuts and menu entries | Update downloads |
 |---|---|---|---|
-| Windows | `%LOCALAPPDATA%\Programs\Lemon Studio\LemonStudio.exe` | `Lemon Studio.lnk` in the Start menu (no folder), and on the desktop if chosen | `%LOCALAPPDATA%\Lemon Studio\Updates\<channel>` |
+| Windows | `%LOCALAPPDATA%\Programs\Doble N Records\DobleNRecords.exe` | `Doble N Records.lnk` in the Start menu (no folder), and on the desktop if chosen | `%LOCALAPPDATA%\Lemon Studio\Updates\<channel>` |
 | Windows, nightly | `%LOCALAPPDATA%\Programs\Lemon Studio Nightly\LemonStudioNightly.exe` | `Lemon Studio Nightly.lnk` | as above |
 | macOS | `/Applications/Lemon Studio.app`, or wherever the user put it | The Dock | `~/Library/Caches/Lemon Studio/Updates/<channel>` |
 | Linux | `~/Applications/LemonStudio.AppImage`, or wherever the user put it | `~/.local/share/applications/lemonstudio.desktop` | `~/.cache/Lemon Studio/Updates/<channel>` |
@@ -85,7 +85,7 @@ agree on where the plugins are.
 
 ## Windows
 
-The installer is `LemonStudio.msi`, built with WiX ([tools/package/windows](../tools/package/windows)). Every rule about
+The installer is `DobleNRecords.msi`, built with WiX ([tools/package/windows](../tools/package/windows)). Every rule about
 files, shortcuts and upgrades is written there. (A setup `.exe` that ran the `.msi` behind a window of its own was tried
 and dropped: the `.msi` is enough.)
 
@@ -151,7 +151,7 @@ the installed one refuses to install.
 ### What uninstalling does
 
 It removes the program, the shortcuts, the plugins it installed (from the recorded folders), the install record, and
-what the updater leaves next to the program (`LemonStudio.exe.old`, `.LemonStudio.exe.new`). The user folder is kept. The plugins are shared by
+what the updater leaves next to the program (`DobleNRecords.exe.old`, `.DobleNRecords.exe.new`). The user folder is kept. The plugins are shared by
 Lemon Studio and its nightly when both installed them: they stay until the last of the two is uninstalled.
 
 ### The look
@@ -263,9 +263,9 @@ To do with the installers:
 
 ## The website
 
-The download page offers, per platform, the installer: `LemonStudio.msi`, the
+The download page offers, per platform, the installer: `DobleNRecords.msi`, the
 `.dmg`, the AppImage. While the newest release is a nightly and there is no alpha yet, the nightly is the one offered.
-Until a release has installers it falls back to that release's program files (`LemonStudio.exe`, the zip). The site
+Until a release has installers it falls back to that release's program files (`DobleNRecords.exe`, the zip). The site
 finds the files by these names, so renaming one means changing the site's `scripts/fetch-github-data.mjs` too.
 
 ## Trying it
