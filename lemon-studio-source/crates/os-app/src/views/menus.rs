@@ -7,7 +7,7 @@
 //!
 //! Structure, sizes and colours follow the captured menus (spec: ui/menus.md). Product names and
 //! cloud / shop entries are not reproduced; entries with no behaviour yet are greyed out: dim, never
-//! highlighted, and they only answer "not available yet".
+//! highlighted, and they only answer "Aún no disponible".
 // spec: ui/menus.md, ui/main-window.md §3
 
 use os_ui::{Font, Rect};
@@ -193,7 +193,7 @@ pub const FILE_EXPORT_MP3: usize = 13;
 /// FILE > Export MIDI... (Shift+Ctrl+M; spec: ui/midi-files.md §10.1).
 pub const FILE_EXPORT_MIDI: usize = 14;
 /// FILE > Export zipped project...: the project and its samples in one .zip (`crate::zipped`).
-pub const EXPORT_ZIP_LABEL: &str = "Export zipped project...";
+pub const EXPORT_ZIP_LABEL: &str = "Exportar proyecto comprimido...";
 pub const FILE_EXIT: usize = 20;
 /// OPTIONS > Theme settings (flat index: header counts).
 #[cfg(test)]
@@ -201,26 +201,26 @@ pub const OPT_THEME: usize = 5;
 /// TOOLS > Set keyboard focus of all plugins to ▸ (`rack::key_focus_items`).
 pub const KEY_FOCUS_LABEL: &str = "Set keyboard focus of all plugins to";
 /// OPTIONS > Metronome (spec: ui/metronome.md §1).
-pub const METRONOME_LABEL: &str = "Metronome";
+pub const METRONOME_LABEL: &str = "Metrónomo";
 /// OPTIONS > the record options (spec: ui/recording.md §3).
-pub const PRECOUNT_LABEL: &str = "Count-in";
-pub const WAIT_LABEL: &str = "Start on input";
-pub const BLEND_LABEL: &str = "Blend recorded notes";
-pub const LOOP_LABEL: &str = "Loop record";
+pub const PRECOUNT_LABEL: &str = "Cuenta previa";
+pub const WAIT_LABEL: &str = "Iniciar al recibir señal";
+pub const BLEND_LABEL: &str = "Combinar notas grabadas";
+pub const LOOP_LABEL: &str = "Grabar en bucle";
 
 /// OPTIONS > Auto scrolling (spec: ui/auto-scrolling.md §1).
-pub const AUTOSCROLL_LABEL: &str = "Auto scrolling";
+pub const AUTOSCROLL_LABEL: &str = "Desplazamiento automático";
 /// OPTIONS > Enable groups (spec: ui/enable-groups.md §1).
-pub const GROUPS_LABEL: &str = "Grouped clips move together";
+pub const GROUPS_LABEL: &str = "Mover clips agrupados juntos";
 /// OPTIONS > Step edit (spec: ui/step-edit.md).
-pub const STEP_EDIT_LABEL: &str = "Step edit";
+pub const STEP_EDIT_LABEL: &str = "Edición por pasos";
 /// OPTIONS ▸ Switches: Multilink to controllers (spec: ui/remote-control.md §4).
-pub const MULTILINK_LABEL: &str = "Multi MIDI learn";
+pub const MULTILINK_LABEL: &str = "Aprendizaje MIDI múltiple";
 /// VIEW > Into workspace: windows partly outside the workspace move fully back in (`App::move_into_workspace`). A plain
 /// entry after "Arrange windows" (spec: ui/settings-choices.md "Advanced: Don't limit
 /// windows to screen (2026-10-16)").
-pub const INTO_WORKSPACE_LABEL: &str = "Into workspace";
-pub const ALIGN_LABEL: &str = "Align all channel editors";
+pub const INTO_WORKSPACE_LABEL: &str = "Dentro del área de trabajo";
+pub const ALIGN_LABEL: &str = "Alinear todos los editores de canal";
 /// Index of the OPTIONS menu.
 pub const OPTIONS_MENU: usize = 5;
 /// OPTIONS > Project info (the toolbar's info button).
@@ -242,145 +242,145 @@ pub const VIEW: usize = 4;
 pub const EDIT_MENU: usize = 1;
 
 const FILE: &[Item] = &[
-    it("New", "").on(),
-    it("New from template", "").sub().cmd(MenuCmd::Sub(Sub::Templates)),
-    it("Open...", "Ctrl+O").on(),
+    it("Nuevo", "").on(),
+    it("Nuevo desde plantilla", "").sub().cmd(MenuCmd::Sub(Sub::Templates)),
+    it("Abrir...", "Ctrl+O").on(),
     SEP,
-    it("Save", "Ctrl+S").on(),
-    it("Save as...", "Shift+Ctrl+S").on(),
-    it("Save new version", "Ctrl+N").on(),
-    it("Save to new project folder...", "").on().cmd(MenuCmd::SaveToNewFolder),
-    it("Save as template...", "").on().cmd(MenuCmd::SaveAsTemplate),
+    it("Guardar", "Ctrl+S").on(),
+    it("Guardar como...", "Shift+Ctrl+S").on(),
+    it("Guardar nueva versión", "Ctrl+N").on(),
+    it("Guardar en carpeta nueva...", "").on().cmd(MenuCmd::SaveToNewFolder),
+    it("Guardar como plantilla...", "").on().cmd(MenuCmd::SaveAsTemplate),
     it(DELETE_UNUSED_LABEL, "").on().cmd(MenuCmd::DeleteUnused),
     SEP,
-    it("Import", "").sub().cmd(MenuCmd::Sub(Sub::Import)),
-    it("Export audio...", "Ctrl+R").on(),
-    it("Export MP3...", "Shift+Ctrl+R").on(),
-    it("Export MIDI...", "Shift+Ctrl+M").on(),
-    it("Export all playlist track groups...", "").on().cmd(MenuCmd::ExportGroups),
+    it("Importar", "").sub().cmd(MenuCmd::Sub(Sub::Import)),
+    it("Exportar audio...", "Ctrl+R").on(),
+    it("Exportar MP3...", "Shift+Ctrl+R").on(),
+    it("Exportar MIDI...", "Shift+Ctrl+M").on(),
+    it("Exportar grupos de pistas...", "").on().cmd(MenuCmd::ExportGroups),
     it(EXPORT_ZIP_LABEL, "").on().cmd(MenuCmd::ExportZip),
     SEP,
-    it("Restore backup...", "").on().cmd(MenuCmd::RestoreBackup),
+    it("Restaurar copia...", "").on().cmd(MenuCmd::RestoreBackup),
     SEP,
-    it("Exit", "").on(),
+    it("Salir", "").on(),
 ];
 
 /// The project's undo history (spec: ui/settings-choices.md "Undo history: the four checks (2026-10-16)"): the first
 /// entry names what Ctrl+Z does next, Redo (Ctrl+Alt+Z) is there with Alternate undo mode on and a history to act on
 /// (`label_now`, `in_menu`).
-const EDIT: &[Item] = &[it("Undo", "Ctrl+Z").cmd(MenuCmd::Undo), it("Redo", "Ctrl+Alt+Z").cmd(MenuCmd::Redo)];
+const EDIT: &[Item] = &[it("Deshacer", "Ctrl+Z").cmd(MenuCmd::Undo), it("Rehacer", "Ctrl+Alt+Z").cmd(MenuCmd::Redo)];
 
 const ADD_PLUGINS: &[Item] = &[
-    it("More plugins...", "").on().cmd(MenuCmd::MorePlugins),
+    it("Más complementos...", "").on().cmd(MenuCmd::MorePlugins),
     SEP,
-    head("Channel"),
-    it("Sampler", "").on().cmd(MenuCmd::Sampler),
+    head("Canal"),
+    it("Muestreador", "").on().cmd(MenuCmd::Sampler),
     it(crate::lemon_midi_out::LEMON_MIDI_OUT, "").on().cmd(MenuCmd::MidiOut),
-    head("Misc"),
-    it("Audio clip", "").on().cmd(MenuCmd::AudioClip),
-    it("Automation clip", "").on().cmd(MenuCmd::AutomationClip),
-    it("Layer", "").on().cmd(MenuCmd::Layer),
+    head("Varios"),
+    it("Clip de audio", "").on().cmd(MenuCmd::AudioClip),
+    it("Clip de automatización", "").on().cmd(MenuCmd::AutomationClip),
+    it("Capa", "").on().cmd(MenuCmd::Layer),
     SEP,
     // The plugin menus' display mode (spec: ui/plugin-menu.md §2-3; `mark_of` puts the dot).
-    it("Categories", "").radio(true).on().cmd(MenuCmd::View(crate::plugin_db::MenuView::Categories)),
+    it("Categorías", "").radio(true).on().cmd(MenuCmd::View(crate::plugin_db::MenuView::Categories)),
     it("Simple", "").radio(false).on().cmd(MenuCmd::View(crate::plugin_db::MenuView::Simple)),
-    it("By vendor", "").radio(false).on().cmd(MenuCmd::View(crate::plugin_db::MenuView::Vendor)),
+    it("Por fabricante", "").radio(false).on().cmd(MenuCmd::View(crate::plugin_db::MenuView::Vendor)),
 ];
 const ADD_OTHER: &[Item] = &[
-    head("Other"),
-    it("Effect", "").sub().cmd(MenuCmd::Sub(Sub::Effect)),
-    it("Plugin palette", "F8").on().cmd(MenuCmd::PluginPalette),
-    it("Browse plugin library", "").cmd(MenuCmd::Jump(crate::browser::Jump::PluginDb)),
-    it("Browse all installed plugins", "").cmd(MenuCmd::Jump(crate::browser::Jump::Installed)),
-    it("Browse presets", "").cmd(MenuCmd::Jump(crate::browser::Jump::Presets)),
+    head("Otros"),
+    it("Efecto", "").sub().cmd(MenuCmd::Sub(Sub::Effect)),
+    it("Panel de complementos", "F8").on().cmd(MenuCmd::PluginPalette),
+    it("Explorar biblioteca de complementos", "").cmd(MenuCmd::Jump(crate::browser::Jump::PluginDb)),
+    it("Ver complementos instalados", "").cmd(MenuCmd::Jump(crate::browser::Jump::Installed)),
+    it("Explorar preajustes", "").cmd(MenuCmd::Jump(crate::browser::Jump::Presets)),
     SEP,
-    it("Rescan plugins (fast)", "").on().cmd(MenuCmd::Rescan),
-    it("Manage plugins", "").cmd(MenuCmd::Settings(crate::views::settings::PLUGINS)),
+    it("Buscar complementos de nuevo (rápido)", "").on().cmd(MenuCmd::Rescan),
+    it("Administrar complementos", "").cmd(MenuCmd::Settings(crate::views::settings::PLUGINS)),
     SEP,
-    it("Automation for the most recent parameter", "").cmd(MenuCmd::Params(crate::params::MenuEntry::Automation)),
+    it("Automatizar último parámetro", "").cmd(MenuCmd::Params(crate::params::MenuEntry::Automation)),
     SEP,
-    it("Pattern", "").on().cmd(MenuCmd::NewPattern),
+    it("Patrón", "").on().cmd(MenuCmd::NewPattern),
 ];
 
 /// The pattern list column is built from the project; this is its placeholder (never drawn).
 const PAT_LIST: &[Item] = &[];
 const PAT_CMDS: &[Item] = &[
-    it("New empty pattern...", "Shift+F4").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::FindFirst)),
-    it("Next empty pattern...", "F4").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::FindNext)),
+    it("Nuevo patrón vacío...", "Shift+F4").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::FindFirst)),
+    it("Siguiente patrón vacío...", "F4").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::FindNext)),
     it("Next empty pattern (unnamed)", "Ctrl+F4").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::FindNextNoName)),
     SEP,
-    it("Select in arranger", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::SelectInPlaylist)),
-    it("Rename and colour...", "F2").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Rename)),
-    it("Change color...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::ChangeColor)),
-    it("Random color", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RandomColor)),
-    it("Open in project browser", "Shift+Ctrl+P").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::OpenInBrowser)),
-    it("Set time signature...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::TimeSignature)),
-    it("Transpose...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Transpose)),
+    it("Seleccionar en organizador", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::SelectInPlaylist)),
+    it("Cambiar nombre y color...", "F2").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Rename)),
+    it("Cambiar color...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::ChangeColor)),
+    it("Color aleatorio", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RandomColor)),
+    it("Abrir en explorador del proyecto", "Shift+Ctrl+P").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::OpenInBrowser)),
+    it("Configurar compás...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::TimeSignature)),
+    it("Transportar...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Transpose)),
     SEP,
-    it("Insert one", "Shift+Ctrl+Ins").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::InsertOne)),
-    it("Clone", "Shift+Ctrl+C").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Clone)),
-    it("Delete", "Shift+Ctrl+Del").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Delete)),
+    it("Insertar uno", "Shift+Ctrl+Ins").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::InsertOne)),
+    it("Duplicar", "Shift+Ctrl+C").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Clone)),
+    it("Eliminar", "Shift+Ctrl+Del").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::Delete)),
     SEP,
-    it("Move up", "Shift+Ctrl+Up").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::MoveUp)),
-    it("Move down", "Shift+Ctrl+Down").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::MoveDown)),
+    it("Mover arriba", "Shift+Ctrl+Up").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::MoveUp)),
+    it("Mover abajo", "Shift+Ctrl+Down").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::MoveDown)),
     SEP,
-    it("Split by instrument", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::SplitByChannel)),
+    it("Separar por instrumento", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::SplitByChannel)),
     // Spec: ui/pattern-render.md.
-    it("Render to audio clip", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::QuickRender)),
-    it("Render as audio clip...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RenderAsClip)),
-    it("Render and replace...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RenderReplace)),
+    it("Convertir en clip de audio", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::QuickRender)),
+    it("Renderizar como clip de audio...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RenderAsClip)),
+    it("Renderizar y reemplazar...", "").on().cmd(MenuCmd::Pattern(crate::patterns::Cmd::RenderReplace)),
 ];
 
 const VIEW_ITEMS: &[Item] = &[
-    head("Windows"),
-    it("Arranger", "F5").on().tick().cmd(MenuCmd::Window(Win::Playlist)),
-    it("Piano roll", "F7").on().tick().cmd(MenuCmd::Window(Win::PianoRoll)),
-    it("Instrument rack", "F6").on().tick().cmd(MenuCmd::Window(Win::ChannelRack)),
-    it("Mixer", "F9").on().tick().cmd(MenuCmd::Window(Win::Mixer)),
-    it("Browser", "Alt+F8").on().tick().cmd(MenuCmd::Window(Win::Browser)),
-    it("Clip palette", "Ctrl+F8").on().cmd(MenuCmd::ClipPalette),
-    it("Plugin palette", "F8").on().cmd(MenuCmd::PluginPalette),
-    it("Tap tempo", "Ctrl+F5").tick().cmd(MenuCmd::Window(Win::Tapper)),
-    it("Touch controller", "Alt+F7").tick().cmd(MenuCmd::Window(Win::Touch)),
-    it("Script output", ""),
-    it("Toolbars", "").sub().cmd(MenuCmd::Sub(Sub::Toolbars)),
-    it("Plugin performance monitor", "").cmd(MenuCmd::Window(Win::Perf)),
-    head("Layout"),
-    it("Close all windows", "F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::All)),
-    it("Close all plugin windows", "Alt+F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::Plugins)),
-    it("Close all unfocused windows", "Ctrl+F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::Unfocused)),
+    head("Ventanas"),
+    it("Organizador", "F5").on().tick().cmd(MenuCmd::Window(Win::Playlist)),
+    it("Editor de piano", "F7").on().tick().cmd(MenuCmd::Window(Win::PianoRoll)),
+    it("Panel de instrumentos", "F6").on().tick().cmd(MenuCmd::Window(Win::ChannelRack)),
+    it("Mezclador", "F9").on().tick().cmd(MenuCmd::Window(Win::Mixer)),
+    it("Explorador", "Alt+F8").on().tick().cmd(MenuCmd::Window(Win::Browser)),
+    it("Panel de clips", "Ctrl+F8").on().cmd(MenuCmd::ClipPalette),
+    it("Panel de complementos", "F8").on().cmd(MenuCmd::PluginPalette),
+    it("Marcar tempo", "Ctrl+F5").tick().cmd(MenuCmd::Window(Win::Tapper)),
+    it("Control táctil", "Alt+F7").tick().cmd(MenuCmd::Window(Win::Touch)),
+    it("Salida de scripts", ""),
+    it("Barras de herramientas", "").sub().cmd(MenuCmd::Sub(Sub::Toolbars)),
+    it("Monitor de rendimiento de complementos", "").cmd(MenuCmd::Window(Win::Perf)),
+    head("Distribución"),
+    it("Cerrar todas las ventanas", "F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::All)),
+    it("Cerrar ventanas de complementos", "Alt+F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::Plugins)),
+    it("Cerrar ventanas sin foco", "Ctrl+F12").on().cmd(MenuCmd::CloseAll(crate::app::CloseAll::Unfocused)),
     it(ALIGN_LABEL, "Shift+F12").on().cmd(MenuCmd::AlignEditors),
     it("Arrange windows", "").sub().cmd(MenuCmd::Sub(Sub::Arrange)),
     it(INTO_WORKSPACE_LABEL, "").on().cmd(MenuCmd::IntoWorkspace),
-    it("Background", "").sub().cmd(MenuCmd::Sub(Sub::Background)),
-    head("Browser"),
-    it("Undo history", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("History"))),
-    it("Patterns", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Patterns"))),
-    it("Instruments in use", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Generators"))),
-    it("Effects in use", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Effects"))),
-    it("Remote control", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section(crate::views::browser::REMOTE_CONTROL))),
-    it("Plugin library", "Shift+F8").cmd(MenuCmd::Jump(crate::browser::Jump::PluginDb)),
+    it("Fondo", "").sub().cmd(MenuCmd::Sub(Sub::Background)),
+    head("Explorador"),
+    it("Historial de deshacer", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Historial"))),
+    it("Patrones", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Patrones"))),
+    it("Instrumentos en uso", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Generadores"))),
+    it("Efectos en uso", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section("Efectos"))),
+    it("Control remoto", "").cmd(MenuCmd::Jump(crate::browser::Jump::Section(crate::views::browser::REMOTE_CONTROL))),
+    it("Biblioteca de complementos", "Shift+F8").cmd(MenuCmd::Jump(crate::browser::Jump::PluginDb)),
 ];
 
 const OPTIONS: &[Item] = &[
-    head("System"),
-    it("MIDI settings", "F10").cmd(MenuCmd::Settings(crate::views::settings::MIDI)),
-    it("Audio settings", "").cmd(MenuCmd::Settings(crate::views::settings::AUDIO)),
-    it("General settings", "").cmd(MenuCmd::Settings(crate::views::settings::GENERAL)),
-    it("File settings", "").cmd(MenuCmd::Settings(crate::views::settings::FILE)),
-    it("Theme settings", "").cmd(MenuCmd::Settings(crate::views::settings::THEME)),
-    it("Manage plugins", "").cmd(MenuCmd::Settings(crate::views::settings::PLUGINS)),
-    head("Project"),
-    it("Project general settings", "").cmd(MenuCmd::Settings(crate::views::settings::PROJECT)),
-    it("Project info", "F11").cmd(MenuCmd::Settings(crate::views::settings::INFO)),
-    head("Info"),
-    it("Debugging log", "").cmd(MenuCmd::Settings(crate::views::settings::DEBUG)),
+    head("Sistema"),
+    it("Ajustes MIDI", "F10").cmd(MenuCmd::Settings(crate::views::settings::MIDI)),
+    it("Ajustes de audio", "").cmd(MenuCmd::Settings(crate::views::settings::AUDIO)),
+    it("Ajustes generales", "").cmd(MenuCmd::Settings(crate::views::settings::GENERAL)),
+    it("Ajustes de archivos", "").cmd(MenuCmd::Settings(crate::views::settings::FILE)),
+    it("Ajustes de apariencia", "").cmd(MenuCmd::Settings(crate::views::settings::THEME)),
+    it("Administrar complementos", "").cmd(MenuCmd::Settings(crate::views::settings::PLUGINS)),
+    head("Proyecto"),
+    it("Ajustes generales del proyecto", "").cmd(MenuCmd::Settings(crate::views::settings::PROJECT)),
+    it("Información del proyecto", "F11").cmd(MenuCmd::Settings(crate::views::settings::INFO)),
+    head("Información"),
+    it("Registro de diagnóstico", "").cmd(MenuCmd::Settings(crate::views::settings::DEBUG)),
     head("MIDI"),
-    it("Enable MIDI remote control", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::Remote)),
-    it("Enable MIDI output", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::Output)),
-    it("Enable MIDI master sync", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::MasterSync)),
-    head("Switches"),
-    it("Computer MIDI keyboard", "Ctrl+T").on().tick().cmd(MenuCmd::Typing),
+    it("Activar control remoto MIDI", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::Remote)),
+    it("Activar salida MIDI", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::Output)),
+    it("Activar sincronización MIDI maestra", "").on().tick().cmd(MenuCmd::Midi(crate::midi_cfg::Switch::MasterSync)),
+    head("Interruptores"),
+    it("Teclado MIDI del ordenador", "Ctrl+T").on().tick().cmd(MenuCmd::Typing),
     it(METRONOME_LABEL, "Ctrl+M").on().tick().cmd(MenuCmd::Metronome),
     it(PRECOUNT_LABEL, "Ctrl+P").on().tick().cmd(MenuCmd::Record(crate::record::Opt::Precount)),
     it(WAIT_LABEL, "Ctrl+I").on().tick().cmd(MenuCmd::Record(crate::record::Opt::Wait)),
@@ -393,39 +393,39 @@ const OPTIONS: &[Item] = &[
 ];
 
 const TOOLS_A: &[Item] = &[
-    it("Browser find...", "Ctrl+F").cmd(MenuCmd::Jump(crate::browser::Jump::Find)),
+    it("Buscar en el explorador...", "Ctrl+F").cmd(MenuCmd::Jump(crate::browser::Jump::Find)),
     it(ONE_CLICK_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::OneClick)),
-    it("Chord progression tool...", "").on().cmd(MenuCmd::Chords),
-    it("Control builder", ""),
-    head("Clipboard"),
+    it("Herramienta de progresión de acordes...", "").on().cmd(MenuCmd::Chords),
+    it("Constructor de controles", ""),
+    head("Portapapeles"),
     it(SAVE_AUDIO_CLIP_LABEL, "").on().cmd(MenuCmd::SaveAudioClip),
     it(SAVE_MIDI_CLIP_LABEL, "").on().cmd(MenuCmd::SaveMidiClip),
-    head("MIDI capture"),
+    head("Captura MIDI"),
     it(DUMP_LOG_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::DumpLog)),
     it(CLEAR_LOG_LABEL, "").on().cmd(MenuCmd::ClearLog),
     head(LOGGER_HEAD),
     it(LOGGER_ON_LABEL, "").on().tick().cmd(MenuCmd::AudioLog),
     it(LOGGER_SETTINGS_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::AudioLog)),
     it(LOGGER_DUMP_LABEL, "").on().cmd(MenuCmd::DumpAudioLog),
-    head("Recent parameters"),
-    it("Most recent", "").sub().cmd(MenuCmd::Params(crate::params::MenuEntry::Last)),
-    it("Second most recent", "").sub().cmd(MenuCmd::Params(crate::params::MenuEntry::NextToLast)),
+    head("Parámetros recientes"),
+    it("Más reciente", "").sub().cmd(MenuCmd::Params(crate::params::MenuEntry::Last)),
+    it("Segundo más reciente", "").sub().cmd(MenuCmd::Params(crate::params::MenuEntry::NextToLast)),
 ];
 const TOOLS_B: &[Item] = &[
-    head("Project clean-up"),
-    it("Stop sound", "Ctrl+H").on().cmd(MenuCmd::StopSound),
-    it("Cancel recording", "").on().cmd(MenuCmd::CancelRecording),
+    head("Limpieza del proyecto"),
+    it("Detener sonido", "Ctrl+H").on().cmd(MenuCmd::StopSound),
+    it("Cancelar grabación", "").on().cmd(MenuCmd::CancelRecording),
     SEP,
-    it("Set up for live performance", "").on().cmd(MenuCmd::PrepPerformance),
+    it("Preparar para directo", "").on().cmd(MenuCmd::PrepPerformance),
     it(crate::lemon_midi_out::PREP_LABEL, "").on().cmd(MenuCmd::PrepMidiExport),
-    it("Select unused instruments", "").on().cmd(MenuCmd::SelectUnused),
-    it("Remove unused audio clips", "").on().cmd(MenuCmd::PurgeClips),
+    it("Seleccionar instrumentos sin usar", "").on().cmd(MenuCmd::SelectUnused),
+    it("Eliminar clips de audio sin usar", "").on().cmd(MenuCmd::PurgeClips),
     it(crate::mixer::AUTO_BYPASS_ALL_LABEL, "").on().cmd(MenuCmd::AutoBypassAll),
     it(CLIPS_ALL_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::ClipsAll)),
     it(CLIPS_SEL_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::ClipsSel)),
-    it("Lock all tracks to their clips", "").on().cmd(MenuCmd::LockClips(true)),
-    it("Unlock all tracks from their clips", "").on().cmd(MenuCmd::LockClips(false)),
-    it("Reset empty tracks", "").on().cmd(MenuCmd::ResetEmptyTracks),
+    it("Bloquear pistas a sus clips", "").on().cmd(MenuCmd::LockClips(true)),
+    it("Desbloquear pistas de sus clips", "").on().cmd(MenuCmd::LockClips(false)),
+    it("Restablecer pistas vacías", "").on().cmd(MenuCmd::ResetEmptyTracks),
     it(REMOVE_TESLAS_LABEL, "").on().cmd(MenuCmd::RemoveTeslas),
     it(DELETE_UNUSED_LABEL, "").on().cmd(MenuCmd::DeleteUnused),
     it(EDITORS_LABEL, "").sub().cmd(MenuCmd::Sub(Sub::Editors)),
@@ -434,29 +434,29 @@ const TOOLS_B: &[Item] = &[
 ];
 
 const HELP: &[Item] = &[
-    it("Help index", "").on().cmd(MenuCmd::Web(crate::help_links::HELP_INDEX_URL)),
-    it("Tutorials", "").sub().cmd(MenuCmd::Sub(Sub::Tutorials)),
-    it("Keyboard shortcuts", "").on().cmd(MenuCmd::Web(crate::help_links::SHORTCUTS_URL)),
-    head("Support"),
-    it("Troubleshooting", "").on().cmd(MenuCmd::Web(crate::help_links::TROUBLESHOOTING_URL)),
-    it("Report a bug", "").on().cmd(MenuCmd::Web(crate::help_links::REPORT_BUG_URL)),
-    it("Diagnostics", "").on().cmd(MenuCmd::Diagnostics),
-    it("What's new", "").on().cmd(MenuCmd::Web(crate::help_links::WHATS_NEW_URL)),
-    it("Check for updates", "").on().cmd(MenuCmd::CheckUpdates),
+    it("Índice de ayuda", "").on().cmd(MenuCmd::Web(crate::help_links::HELP_INDEX_URL)),
+    it("Tutoriales", "").sub().cmd(MenuCmd::Sub(Sub::Tutorials)),
+    it("Atajos de teclado", "").on().cmd(MenuCmd::Web(crate::help_links::SHORTCUTS_URL)),
+    head("Soporte"),
+    it("Solución de problemas", "").on().cmd(MenuCmd::Web(crate::help_links::TROUBLESHOOTING_URL)),
+    it("Informar de un error", "").on().cmd(MenuCmd::Web(crate::help_links::REPORT_BUG_URL)),
+    it("Diagnóstico", "").on().cmd(MenuCmd::Diagnostics),
+    it("Novedades", "").on().cmd(MenuCmd::Web(crate::help_links::WHATS_NEW_URL)),
+    it("Buscar actualizaciones", "").on().cmd(MenuCmd::CheckUpdates),
     SEP,
-    it("Lemon Studio website", "").on().cmd(MenuCmd::Web(crate::help_links::WEBSITE_URL)),
-    it("About...", "").cmd(MenuCmd::Settings(crate::views::settings::ABOUT)),
+    it("Sitio web de Doble N Records", "").on().cmd(MenuCmd::Web(crate::help_links::WEBSITE_URL)),
+    it("Acerca de...", "").cmd(MenuCmd::Settings(crate::views::settings::ABOUT)),
 ];
 
 pub const MENUS: &[Menu] = &[
-    Menu { title: "FILE", cols: &[(216.0, FILE)] },
-    Menu { title: "EDIT", cols: &[(121.0, EDIT)] },
-    Menu { title: "ADD", cols: &[(176.0, ADD_PLUGINS), (239.0, ADD_OTHER)] },
-    Menu { title: "PATTERNS", cols: &[(80.0, PAT_LIST), (243.0, PAT_CMDS)] },
-    Menu { title: "VIEW", cols: &[(244.0, VIEW_ITEMS)] },
-    Menu { title: "OPTIONS", cols: &[(217.0, OPTIONS)] },
-    Menu { title: "TOOLS", cols: &[(212.0, TOOLS_A), (247.0, TOOLS_B)] },
-    Menu { title: "HELP", cols: &[(207.0, HELP)] },
+    Menu { title: "ARCHIVO", cols: &[(216.0, FILE)] },
+    Menu { title: "EDICIÓN", cols: &[(121.0, EDIT)] },
+    Menu { title: "AÑADIR", cols: &[(176.0, ADD_PLUGINS), (239.0, ADD_OTHER)] },
+    Menu { title: "PATRONES", cols: &[(80.0, PAT_LIST), (243.0, PAT_CMDS)] },
+    Menu { title: "VER", cols: &[(244.0, VIEW_ITEMS)] },
+    Menu { title: "OPCIONES", cols: &[(217.0, OPTIONS)] },
+    Menu { title: "HERRAMIENTAS", cols: &[(212.0, TOOLS_A), (247.0, TOOLS_B)] },
+    Menu { title: "AYUDA", cols: &[(207.0, HELP)] },
 ];
 
 /// Flat item `i` of `menu` (columns in order; the pattern list column has no items).
@@ -507,7 +507,7 @@ pub fn works(menu: usize, item: &Item) -> bool {
 /// "Miscellaneous: seven more checks, Default template and Startup project").
 pub fn label_of(menu: usize, item: &Item) -> std::borrow::Cow<'static, str> {
     match (menu, item.label) {
-        (0, "New") => format!("New ({})", crate::templates::name()).into(),
+        (0, "Nuevo") => format!("New ({})", crate::templates::name()).into(),
         (_, l) => l.into(),
     }
 }
@@ -522,17 +522,17 @@ pub fn shortcut_now(item: &Item) -> &'static str {
 /// ui/settings-choices.md "Undo history: the four checks (2026-10-16)").
 pub fn label_now(s: &State, menu: usize, item: &Item) -> std::borrow::Cow<'static, str> {
     match (menu, item.label) {
-        (EDIT_MENU, "Undo") => crate::history::edit_label(&s.session, false).into(),
-        (EDIT_MENU, "Redo") => crate::history::edit_label(&s.session, true).into(),
+        (EDIT_MENU, "Deshacer") => crate::history::edit_label(&s.session, false).into(),
+        (EDIT_MENU, "Rehacer") => crate::history::edit_label(&s.session, true).into(),
         (TOOLS_MENU, LOGGER_HEAD) => format!("{LOGGER_HEAD} (memory used: {}MB)", crate::audio_log::memory_mb()).into(),
         _ => label_of(menu, item),
     }
 }
 
 /// Whether an entry is in its menu now: EDIT's Redo only with Alternate undo mode on and a history to act on (spec:
-/// ui/menus.md "EDIT": only Undo while the history is empty).
+/// ui/menus.md "EDICIÓN": only Undo while the history is empty).
 pub fn in_menu(s: &State, menu: usize, item: &Item) -> bool {
-    !(menu == EDIT_MENU && item.label == "Redo") || crate::history::redo_shown(&s.session)
+    !(menu == EDIT_MENU && item.label == "Rehacer") || crate::history::redo_shown(&s.session)
 }
 
 /// Whether an entry can be chosen now: it works (`works`), EDIT's have a step to act on, the project file rows
@@ -540,7 +540,7 @@ pub fn in_menu(s: &State, menu: usize, item: &Item) -> bool {
 /// clipboard to browser audio.
 pub fn active(s: &State, menu: usize, item: &Item) -> bool {
     works(menu, item)
-        && (menu != EDIT_MENU || crate::history::edit_enabled(&s.session, item.label == "Redo"))
+        && (menu != EDIT_MENU || crate::history::edit_enabled(&s.session, item.label == "Rehacer"))
         && (s.session.path.is_some() || !needs_file(menu, item.label))
         && (!matches!(item.cmd, MenuCmd::SaveMidiClip) || !s.piano.clipboard.is_empty())
         && (!matches!(item.cmd, MenuCmd::SaveAudioClip) || crate::audio_clipboard::has_audio())
@@ -559,7 +559,7 @@ pub const DELETE_UNUSED_LABEL: &str = "Clean up and save";
 /// saved has no backups of its own; "untitled" ones may be any other's).
 pub fn needs_file(menu: usize, label: &str) -> bool {
     match menu {
-        0 => matches!(label, "Save to new project folder..." | DELETE_UNUSED_LABEL | "Restore backup..."),
+        0 => matches!(label, "Guardar en carpeta nueva..." | DELETE_UNUSED_LABEL | "Restaurar copia..."),
         TOOLS_MENU => label == DELETE_UNUSED_LABEL,
         _ => false,
     }
@@ -592,7 +592,7 @@ pub const CLEAR_LOG_LABEL: &str = "Clear log";
 /// TOOLS > Retro audio capture (spec: ui/audio-logger.md); its header shows the memory the capture takes.
 pub const LOGGER_HEAD: &str = "Retro audio capture";
 pub const LOGGER_ON_LABEL: &str = "Enabled";
-pub const LOGGER_SETTINGS_LABEL: &str = "Settings";
+pub const LOGGER_SETTINGS_LABEL: &str = "Ajustes";
 pub const LOGGER_DUMP_LABEL: &str = "Open capture in audio editor";
 pub const EDITORS_LABEL: &str = "Set all plugin windows to";
 pub const DECLICK_LABEL: &str = "Change click removal of selected channels to";
@@ -630,7 +630,7 @@ pub fn sub_items(cmd: MenuCmd) -> Option<fn(&State) -> Vec<crate::playlist::PIte
         Sub::Arrange => crate::arrange::items,
         // spec: ui/menu-submenus.md §3
         Sub::Background => crate::wallpaper::items,
-        // spec: ui/menus.md "HELP"
+        // spec: ui/menus.md "AYUDA"
         Sub::Tutorials => |_| crate::help_links::tutorial_items(),
     })
 }
@@ -721,7 +721,7 @@ pub struct BarRow {
     pub pick: Option<(usize, usize)>,
 }
 
-/// A menu of the native menu bar: its title ("File") and rows; columns follow one another, a separator between them.
+/// A menu of the native menu bar: its title ("Archivo") and rows; columns follow one another, a separator between them.
 #[derive(Clone, PartialEq)]
 pub struct BarMenu {
     pub title: String,
@@ -774,7 +774,7 @@ pub fn bar_model(s: &State) -> Vec<BarMenu> {
         .collect()
 }
 
-/// A menu's title as a native menu bar writes it: "FILE" is "File".
+/// A menu's title as a native menu bar writes it: "ARCHIVO" is "Archivo".
 pub fn bar_title(title: &str) -> String {
     title.chars().enumerate().map(|(i, c)| if i == 0 { c } else { c.to_ascii_lowercase() }).collect()
 }
@@ -1081,23 +1081,23 @@ mod tests {
     #[test]
     fn indices() {
         let l = |i| item_at(0, i).map(|it| it.label);
-        assert_eq!(l(FILE_NEW), Some("New"));
-        assert_eq!(l(FILE_OPEN), Some("Open..."));
-        assert_eq!(l(FILE_SAVE), Some("Save"));
-        assert_eq!(l(FILE_SAVE_AS), Some("Save as..."));
-        assert_eq!(l(FILE_EXPORT), Some("Export audio..."));
-        assert_eq!(l(FILE_EXPORT_MP3), Some("Export MP3..."));
-        assert_eq!(l(FILE_EXPORT_MIDI), Some("Export MIDI..."));
-        assert_eq!(l(FILE_SAVE_VERSION), Some("Save new version"));
-        assert_eq!(item_at(OPTIONS_MENU, OPT_INFO).map(|it| it.label), Some("Project info"));
-        assert_eq!(item_at(HELP_MENU, HELP_ABOUT).map(|it| it.label), Some("About..."));
-        assert_eq!(MENUS[ADD_MENU].title, "ADD");
-        assert_eq!(MENUS[TOOLS_MENU].title, "TOOLS");
-        assert_eq!(l(FILE_EXIT), Some("Exit"));
-        assert_eq!(MENUS[PATTERNS].title, "PATTERNS");
-        assert_eq!(MENUS[VIEW].title, "VIEW");
-        assert_eq!(MENUS[OPTIONS_MENU].title, "OPTIONS");
-        assert_eq!(item_at(OPTIONS_MENU, OPT_THEME).map(|it| it.label), Some("Theme settings"));
+        assert_eq!(l(FILE_NEW), Some("Nuevo"));
+        assert_eq!(l(FILE_OPEN), Some("Abrir..."));
+        assert_eq!(l(FILE_SAVE), Some("Guardar"));
+        assert_eq!(l(FILE_SAVE_AS), Some("Guardar como..."));
+        assert_eq!(l(FILE_EXPORT), Some("Exportar audio..."));
+        assert_eq!(l(FILE_EXPORT_MP3), Some("Exportar MP3..."));
+        assert_eq!(l(FILE_EXPORT_MIDI), Some("Exportar MIDI..."));
+        assert_eq!(l(FILE_SAVE_VERSION), Some("Guardar nueva versión"));
+        assert_eq!(item_at(OPTIONS_MENU, OPT_INFO).map(|it| it.label), Some("Información del proyecto"));
+        assert_eq!(item_at(HELP_MENU, HELP_ABOUT).map(|it| it.label), Some("Acerca de..."));
+        assert_eq!(MENUS[ADD_MENU].title, "AÑADIR");
+        assert_eq!(MENUS[TOOLS_MENU].title, "HERRAMIENTAS");
+        assert_eq!(l(FILE_EXIT), Some("Salir"));
+        assert_eq!(MENUS[PATTERNS].title, "PATRONES");
+        assert_eq!(MENUS[VIEW].title, "VER");
+        assert_eq!(MENUS[OPTIONS_MENU].title, "OPCIONES");
+        assert_eq!(item_at(OPTIONS_MENU, OPT_THEME).map(|it| it.label), Some("Ajustes de apariencia"));
     }
 
     /// The native menu bar (macOS) is the dropdowns: every entry in order, greyed out and ticked alike, choosing one
@@ -1107,7 +1107,7 @@ mod tests {
     fn bar_model_follows_the_dropdowns() {
         let mut app = crate::app::App::new(None);
         let bar = bar_model(&app.state);
-        assert_eq!(bar.iter().map(|m| m.title.as_str()).collect::<Vec<_>>(), ["File", "Edit", "Add", "Patterns", "View", "Options", "Tools", "Help"]);
+        assert_eq!(bar.iter().map(|m| m.title.as_str()).collect::<Vec<_>>(), ["Archivo", "Editar", "Añadir", "Patrones", "Ver", "Opciones", "Herramientas", "Ayuda"]);
         for (mi, m) in MENUS.iter().enumerate() {
             let items: Vec<&Item> = m.cols.iter().flat_map(|(_, items)| items.iter()).collect();
             let rows: Vec<&BarRow> = bar[mi].rows.iter().filter(|r| r.pick.is_none_or(|(_, i)| i < PATTERN_PICK)).collect();
@@ -1122,26 +1122,26 @@ mod tests {
             let want: Vec<(&str, bool)> = want.iter().map(|(l, w)| (l.as_str(), *w)).collect();
             assert_eq!(named, want, "{}", m.title);
         }
-        let save = bar[0].rows.iter().find(|r| r.label == "Save").unwrap();
+        let save = bar[0].rows.iter().find(|r| r.label == "Guardar").unwrap();
         assert_eq!((save.shortcut, save.pick), ("Ctrl+S", Some((0, FILE_SAVE))));
-        let playlist = bar[VIEW].rows.iter().find(|r| r.label == "Arranger").unwrap();
+        let playlist = bar[VIEW].rows.iter().find(|r| r.label == "Organizador").unwrap();
         assert_eq!(pick(VIEW, playlist.pick.unwrap().1), Action::ToggleWin(Win::Playlist));
         assert_eq!(playlist.mark, Mark::Check(app.state.shown(Win::Playlist)));
         // Patterns in use head PATTERNS, the current one marked.
-        assert_eq!(bar[PATTERNS].rows[0].label, "New empty pattern...", "a new project uses no pattern yet");
+        assert_eq!(bar[PATTERNS].rows[0].label, "Nuevo patrón vacío...", "a new project uses no pattern yet");
         app.state.session.project.get_mut().patterns.iter_mut().find(|p| p.number == 1).expect("pattern 1").name = Some("Intro".into());
         let first = bar_model(&app.state)[PATTERNS].rows[0].clone();
         assert_eq!((first.label.as_str(), first.mark, first.pick), ("Intro", Mark::Radio(true), Some((PATTERNS, PATTERN_PICK + 1))));
         // Live state: hiding the playlist unticks it.
         app.state.hide(Win::Playlist);
-        let playlist = bar_model(&app.state)[VIEW].rows.iter().find(|r| r.label == "Arranger").unwrap().clone();
+        let playlist = bar_model(&app.state)[VIEW].rows.iter().find(|r| r.label == "Organizador").unwrap().clone();
         assert_eq!(playlist.mark, Mark::Check(false));
         let declick = bar[TOOLS_MENU].rows.iter().find(|r| r.label == DECLICK_LABEL).unwrap();
         assert_eq!((declick.enabled, declick.pick), (false, None), "no native submenus yet");
     }
 
     /// Every entry that works says what it does (`MenuCmd`), but for those dispatched by their place (FILE's first
-    /// entries): none falls through to "not available yet", whatever its label.
+    /// entries): none falls through to "Aún no disponible", whatever its label.
     #[test]
     fn working_entries_have_their_command() {
         let by_place = [(0, FILE_NEW), (0, FILE_OPEN), (0, FILE_SAVE), (0, FILE_SAVE_AS), (0, FILE_SAVE_VERSION), (0, FILE_EXPORT), (0, FILE_EXPORT_MP3), (0, FILE_EXPORT_MIDI), (0, FILE_EXIT)];
@@ -1169,15 +1169,15 @@ mod tests {
                 }
             }
         }
-        assert_eq!(built, ["New from template", "Import", "Effect", "Toolbars", "Arrange windows", "Background", ONE_CLICK_LABEL, DUMP_LOG_LABEL, LOGGER_SETTINGS_LABEL, CLIPS_ALL_LABEL, CLIPS_SEL_LABEL, EDITORS_LABEL, KEY_FOCUS_LABEL, DECLICK_LABEL, "Tutorials"]);
+        assert_eq!(built, ["Nuevo desde plantilla", "Importar", "Efecto", "Barras de herramientas", "Arrange windows", "Fondo", ONE_CLICK_LABEL, DUMP_LOG_LABEL, LOGGER_SETTINGS_LABEL, CLIPS_ALL_LABEL, CLIPS_SEL_LABEL, EDITORS_LABEL, KEY_FOCUS_LABEL, DECLICK_LABEL, "Tutoriales"]);
         let labels = |menu, label| submenu(menu, label).unwrap()(&app.state).iter().map(|p| p.label.to_string()).collect::<Vec<_>>();
         let modes = ["Fade out only", "Transient", "Transient (tail continues)", "Standard (tail continues)", "Smooth (tail continues)", "Crossfade (tail continues)"];
         assert_eq!(labels(TOOLS_MENU, DECLICK_LABEL), modes, "the six declick modes in order (spec: audio/declick.md)");
-        assert_eq!(labels(TOOLS_MENU, EDITORS_LABEL), ["Attached", "Detached"]);
+        assert_eq!(labels(TOOLS_MENU, EDITORS_LABEL), ["Acoplado", "Separado"]);
         // ADD > Effect: the effect plugin menu as a submenu (spec: ui/plugin-menu.md §1-2).
-        let fx = submenu(ADD_MENU, "Effect").unwrap()(&app.state);
+        let fx = submenu(ADD_MENU, "Efecto").unwrap()(&app.state);
         assert_eq!(fx, crate::plugin_menu::items(&app.state, crate::plugin_menu::Target::Fx(None), true));
-        assert_eq!(labels(TOOLS_MENU, KEY_FOCUS_LABEL), ["Enabled", "Disabled"]);
+        assert_eq!(labels(TOOLS_MENU, KEY_FOCUS_LABEL), ["Enabled", "Desactivado"]);
     }
 
     /// ADD's Categories / Simple / By vendor are the plugin menus' display mode: the dot follows it, a pick sets it as
@@ -1189,19 +1189,19 @@ mod tests {
         let index = |label: &str| MENUS[ADD_MENU].cols.iter().flat_map(|(_, items)| items.iter()).position(|it| it.label == label).unwrap();
         let radios = |app: &crate::app::App| {
             let add = &bar_model(&app.state)[ADD_MENU];
-            ["Categories", "Simple", "By vendor"].map(|l| add.rows.iter().find(|r| r.label == l).map(|r| (r.enabled, r.mark)).unwrap())
+            ["Categorías", "Simple", "Por fabricante"].map(|l| add.rows.iter().find(|r| r.label == l).map(|r| (r.enabled, r.mark)).unwrap())
         };
         assert_eq!(app.state.plugdb.prefs.menu_view, MenuView::Categories);
         assert_eq!(radios(&app), [(true, Mark::Radio(true)), (true, Mark::Radio(false)), (true, Mark::Radio(false))]);
-        app.menu_item(ADD_MENU, index("By vendor"));
+        app.menu_item(ADD_MENU, index("Por fabricante"));
         assert_eq!(app.state.plugdb.prefs.menu_view, MenuView::Vendor);
         assert_eq!(radios(&app), [(true, Mark::Radio(false)), (true, Mark::Radio(false)), (true, Mark::Radio(true))]);
         // The plugin menus show the same choice; their own radio changes ADD's.
         let footer = crate::plugin_menu::items(&app.state, crate::plugin_menu::Target::All, false);
-        assert_eq!(footer.iter().find(|i| i.label == "By vendor").map(|i| i.mark), Some(crate::playlist::Mark::Radio(true)));
+        assert_eq!(footer.iter().find(|i| i.label == "Por fabricante").map(|i| i.mark), Some(crate::playlist::Mark::Radio(true)));
         crate::plugin_menu::run(&mut app, crate::plugin_menu::PlugCmd::View(MenuView::Simple));
         assert_eq!(radios(&app)[1], (true, Mark::Radio(true)));
-        app.menu_item(ADD_MENU, index("Categories"));
+        app.menu_item(ADD_MENU, index("Categorías"));
         assert_eq!(app.state.plugdb.prefs.menu_view, MenuView::Categories);
     }
 }
@@ -1238,32 +1238,32 @@ pub fn toolbar_items(s: &State) -> Vec<crate::playlist::PItem> {
     let o = s.toolbar;
     let switch = |label: &'static str, sw: Switch, on: bool| PItem::new(label, Cmd::Toolbar(sw)).mark(Mark::Check(on));
     let mut items = vec![
-        PItem::head("Toolbars"),
-        switch("Edit", Switch::Edit, s.bar.editing),
-        switch("Separators", Switch::Separators, o.separators),
-        switch("Flat buttons", Switch::Flat, o.flat),
-        switch("Show detected MIDI chords near the status bar", Switch::Chords, o.chords),
+        PItem::head("Barras de herramientas"),
+        switch("Editar", Switch::Edit, s.bar.editing),
+        switch("Separadores", Switch::Separators, o.separators),
+        switch("Botones planos", Switch::Flat, o.flat),
+        switch("Mostrar acordes MIDI detectados en la barra de estado", Switch::Chords, o.chords),
         PItem::sep(),
-        switch("Status bar", Switch::HintBar, o.hint_bar),
+        switch("Barra de estado", Switch::HintBar, o.hint_bar),
         // A command: always the dim mark (§1).
-        switch("Hide", Switch::Hide, false).key("Ctrl+F11"),
+        switch("Ocultar", Switch::Hide, false).key("Ctrl+F11"),
         PItem::col(),
     ];
     items.extend(preset_items(s));
     items
 }
 
-/// The toolbar presets as menu entries (spec: ui/toolbar-menu.md §8): "Presets" with the factory ones, then "User
+/// The toolbar presets as menu entries (spec: ui/toolbar-menu.md §8): "Preajustes" with the factory ones, then "User
 /// presets" with the user's when there are any; the first one with the current layout checked.
 pub fn preset_items(s: &State) -> Vec<crate::playlist::PItem> {
     use crate::playlist::{Cmd, Mark, PItem};
     use crate::toolbar::{PresetId, PRESETS};
     let factory = s.bar.layout.factory();
     let user = if factory.is_none() { s.bar.user_current().map(|p| p.name.clone()) } else { None };
-    let mut items = vec![PItem::head("Presets")];
+    let mut items = vec![PItem::head("Preajustes")];
     items.extend(PRESETS.iter().enumerate().map(|(i, p)| PItem::new(p.name, Cmd::ToolbarPreset(PresetId::Factory(i))).mark(Mark::Radio(factory == Some(i)))));
     if !s.bar.user.is_empty() {
-        items.push(PItem::head("User presets"));
+        items.push(PItem::head("Preajustes del usuario"));
         items.extend(s.bar.user.iter().map(|p| {
             let on = user.as_deref() == Some(p.name.as_str());
             PItem::new(p.name.clone(), Cmd::ToolbarPreset(PresetId::User(p.path.clone()))).mark(Mark::Radio(on))
@@ -1276,8 +1276,8 @@ pub fn preset_items(s: &State) -> Vec<crate::playlist::PItem> {
 /// layout's user preset only), then the presets.
 pub fn editor_presets_popup(s: &State, x: f32, y: f32) -> crate::playlist::Popup {
     use crate::playlist::{Cmd, PItem};
-    let mut items = vec![PItem::new("Save preset as...", Cmd::ToolbarSave)];
-    let delete = PItem::new("Delete preset", Cmd::ToolbarDelete);
+    let mut items = vec![PItem::new("Guardar preajuste como...", Cmd::ToolbarSave)];
+    let delete = PItem::new("Eliminar preajuste", Cmd::ToolbarDelete);
     items.push(if s.bar.layout.factory().is_none() && s.bar.user_current().is_some() { delete } else { delete.off() });
     items.push(PItem::sep());
     items.extend(preset_items(s));
@@ -1290,10 +1290,10 @@ pub fn clock_popup(s: &State, x: f32, y: f32) -> crate::playlist::Popup {
     use crate::playlist::{Cmd, Mark, PItem, Popup};
     let c = s.clock;
     let mode = |m: Mode| PItem::new(m.label(), Cmd::ClockMode(m)).mark(Mark::Radio(c.mode == m));
-    let mut items = vec![PItem::head("Mode"), mode(Mode::Bar), mode(Mode::Msc)];
+    let mut items = vec![PItem::head("Modo"), mode(Mode::Bar), mode(Mode::Msc)];
     items.extend((0..RATES.len()).map(|i| mode(Mode::Smpte(i))));
-    items.push(PItem::head("Middle unit"));
-    items.push(PItem::new("Step", Cmd::ClockBeat(false)).mark(Mark::Radio(!c.beat)));
-    items.push(PItem::new("Beat", Cmd::ClockBeat(true)).mark(Mark::Radio(c.beat)));
+    items.push(PItem::head("Unidad central"));
+    items.push(PItem::new("Paso", Cmd::ClockBeat(false)).mark(Mark::Radio(!c.beat)));
+    items.push(PItem::new("Pulso", Cmd::ClockBeat(true)).mark(Mark::Radio(c.beat)));
     Popup { x, y, items, sub: None, scroll: [0; 2] }
 }
