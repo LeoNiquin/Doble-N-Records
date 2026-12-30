@@ -168,7 +168,8 @@ mod tests {
 pub mod lemon_dsp {
     pub mod glide;
     pub mod level;
-    pub mod mixer;\n    pub mod soft_clipper;
+    pub mod mixer;
+    pub mod soft_clipper;
 }
 
 /// Apply Lemon Studio's stereo mixer fader matrix to an interleaved stereo channel.
