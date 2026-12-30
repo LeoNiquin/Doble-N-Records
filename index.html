@@ -280,6 +280,7 @@ body{background:#101014}
 #mixerWindow .mixer-footer span{flex:1;min-width:180px}
 @media(max-width:900px){#mixerWindow .mixer-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"channels" "inserts"}#mixerWindow .mixer-workspace>.track-list{min-height:300px;max-height:360px}#mixerWindow .mixer-insert-console{max-height:none}}
 @media(max-width:560px){#mixerWindow .mixer-workspace{padding:8px;gap:9px}#mixerWindow .mixer-workspace>.track-list{min-height:280px;max-height:315px}#mixerWindow .mixer-channel{flex-basis:158px;min-height:270px}#mixerWindow .mixer-channel-main{min-height:115px}#mixerWindow .mixer-volume{min-height:110px}#mixerWindow .mixer-volume input{height:82px}}
+#mixerWindow .mixer-visible-chain .channel-vst-item{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:8px;border:1px solid #3b3946;border-radius:8px;background:linear-gradient(110deg,#211f2a,#171720)}#mixerWindow .mixer-visible-chain .channel-vst-item span{flex:1 1 100%;min-width:0;color:#e6d8ba;font-size:10px}#mixerWindow .mixer-visible-chain .channel-vst-item button{flex:1 1 auto;min-width:35px;padding:6px 7px;font-size:9px}#mixerWindow .mixer-visible-chain .channel-vst-item button:disabled{opacity:.3;cursor:not-allowed}
 </style>
 
 </head>
@@ -592,7 +593,7 @@ function renderTracks(){
    document.getElementById('mixerFxInsert').onclick=()=>{const t=target();if(!t){fxStatus.textContent='Primero importa o graba una pista.';return}const d=defs.find(x=>x[0]===fxChoice.value);if(!d)return;t.internalFxChain??=[];const e=t.internalFxChain.find(x=>x.id===d[0]);if(e)e.enabled=true;else t.internalFxChain.push({id:d[0],enabled:true});activateInternalFx(t,d[0],d[2]);fxStatus.textContent=d[1]+' insertado y configurado en '+t.name+'.';restartMixPlayback();renderTracks()};
    document.getElementById('mixerFxApplyPreset').onclick=()=>{const t=target();if(!t){fxStatus.textContent='Primero importa o graba una pista.';return}applyNiqVocalPreset(t,fxPreset.value);t.internalFxChain=defs.filter(x=>t[x[2]]===true).map(x=>({id:x[0],enabled:true}));fxStatus.textContent='Preset '+(NIQ_VOCAL_PRESETS[fxPreset.value]?.label||'Manual')+' aplicado en '+t.name+'.';restartMixPlayback();renderTracks();if(Number(t.tuneAmount)>0)scheduleTrackAutoTune(t)};
    paintMixerFxChain();
-   if(tracks.length){if(!tracks.some(t=>String(t.id)===fxChannel.value))fxChannel.value=String(tracks[0].id);document.querySelectorAll('#mixerWindow .mixer-channel').forEach(el=>el.classList.toggle('mixer-channel-selected',el.dataset.trackId===fxChannel.value));}
+   if(tracks.length){if(!tracks.some(t=>String(t.id)===fxChannel.value))fxChannel.value=String(tracks[0].id);document.querySelectorAll('#mixerWindow .mixer-channel').forEach(el=>el.classList.toggle('mixer-channel-selected',el.dataset.trackId===fxChannel.value));paintMixerFxChain();}
    if(mixerVstWasOpen&&mixerVstSelectedId){fxChannel.value=mixerVstSelectedId;syncMixerVstPanel();}
  }
  const ready=tracks.length>0;document.getElementById('masterVolumeVal').textContent=document.getElementById('masterVolume').value+'%';playBtn.disabled=!ready;exportBtn.disabled=!ready;stopBtnMix.disabled=!isPlaying;
