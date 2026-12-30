@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: lemon-windows-build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
@@ -120,4 +120,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Build retrigger: restart Windows installer build after clearing the Actions queue.
+# Build retrigger: use a single latest run for this branch.
