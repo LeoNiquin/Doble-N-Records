@@ -938,7 +938,7 @@ impl Samples {
 }
 
 /// Number of tracks (flp playlist.md).
-pub const TRACKS: u16 = 500;
+pub const TRACKS: u16 = 10;
 
 /// Picker panel lists (§1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
