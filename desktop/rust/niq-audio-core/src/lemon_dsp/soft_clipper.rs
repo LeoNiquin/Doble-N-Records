@@ -39,7 +39,8 @@ impl Default for Settings {
 impl Settings {
     /// A saved state (8 bytes; longer ones are read from their start).
     pub fn from_state(b: &[u8]) -> Option<Settings> {
-        if b.len() < STATE_LEN { return None; }\n        Some(Settings { v: [i32::from_le_bytes(b[0..4].try_into().ok()?), i32::from_le_bytes(b[4..8].try_into().ok()?)] })
+        if b.len() < STATE_LEN { return None; }
+        Some(Settings { v: [i32::from_le_bytes(b[0..4].try_into().ok()?), i32::from_le_bytes(b[4..8].try_into().ok()?)] })
     }
 
     /// The saved state (8 bytes).
