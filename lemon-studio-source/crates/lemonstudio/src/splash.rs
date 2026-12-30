@@ -494,55 +494,8 @@ impl Painter {
         let k = DISC.2 * s * look.scale / (2.0 * R);
         let t = Transform::from_translate(cx, cy).pre_scale(k, k).pre_translate(-C.0, -C.1);
         let fill = |px: &mut Pixmap, path: &Path, c: u32, mask: Option<&Mask>| px.fill_path(path, &solid(c), FillRule::Winding, t, mask);
-        // The record half: the label and what is on it seen through its cut-outs, the record, what is on that, the
-        // spindle.
-        let face = self.face;
-        fill(px, &p.label, face.label, None);
-        fill(px, &p.under, face.under.1, None);
-        px.fill_path(&p.record, &record_paint(face), FillRule::Winding, t, None);
-        if let (Some(over), Some((_, c))) = (&p.over, face.over) {
-            fill(px, over, c, None);
-        }
-        fill(px, &p.record_edge, face.edge, None);
-        fill(px, &p.center, face.center, None);
-        // The groove light: its two wedges and the grooves inside them, on the record only, brightest along the
-        // wedges' middle.
-        if look.light > 0.001 {
-            if self.record_scale != look.scale {
-                self.record_mask.clear();
-                self.record_mask.fill_path(&p.record, FillRule::Winding, true, t);
-                self.record_scale = look.scale;
-            }
-            if let Some((fans, grooves)) = light_shapes(look.angle) {
-                let (turn, on) = (Transform::from_rotate_at(look.angle, C.0, C.1), Some(&self.record_mask));
-                px.fill_path(&fans, &light_paint(GLOW_ALPHA * look.light, turn), FillRule::Winding, t, on);
-                px.fill_path(&grooves, &light_paint(GROOVE_ALPHA * look.light, turn), FillRule::Winding, t, on);
-            }
-        }
-        // The lemon half: empty, then filled round as far as the gauge.
-        let lemon = std::iter::once((&p.rind, LEMON)).chain(p.slices.iter().zip(SLICE_FILLS));
-        if look.progress < 1.0 {
-            for (path, c) in lemon.clone() {
-                fill(px, path, mix(c, EMPTY.0, EMPTY.1), None);
-            }
-        }
-        if look.progress > 0.0 {
-            let part = look.progress < 0.999;
-            if part {
-                mask.clear();
-                let mut pb = PathBuilder::new();
-                fan(&mut pb, GAUGE_FROM, GAUGE_SWEEP * look.progress, WEDGE_R + 80.0);
-                if let Some(sector) = pb.finish() {
-                    mask.fill_path(&sector, FillRule::Winding, true, t);
-                }
-            }
-            let mask = part.then_some(&*mask);
-            for (path, c) in lemon {
-                fill(px, path, c, mask);
-            }
-            // The rind's outline, as in the logo.
-            fill(px, &p.rind_edge, LEMON, mask);
-        }
+        // Doble N Records startup mark: show only the application's own monogram,
+        // not the original Lemon Studio record/lemon artwork.
         fill(px, &p.brand, 0x38d98b, None);
         let at = (((DISC.0 - DISC.2 / 2.0) * s).round() as i32, ((DISC.1 + DISC.2 / 2.0 + CAPTION_GAP) * s).round() as i32);
         px.draw_pixmap(at.0, at.1, self.caption.pixmap.as_ref(), &PixmapPaint::default(), Transform::identity(), None);
