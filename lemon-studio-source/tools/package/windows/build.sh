@@ -14,8 +14,8 @@
 #
 #   build.sh <program.exe> <version> <stable|nightly> <plugins> <out>
 #
-# <plugins> holds VST3/ and CLAP/ (the release workflow's plugins folder). Writes <out>/LemonStudio.msi (a nightly's:
-# LemonStudioNightly.msi).
+# <plugins> holds VST3/ and CLAP/ (the release workflow's plugins folder). Writes <out>/DobleNRecords.msi (a nightly's:
+# DobleNRecordsNightly.msi).
 set -euo pipefail
 
 if [ $# -ne 5 ]; then
