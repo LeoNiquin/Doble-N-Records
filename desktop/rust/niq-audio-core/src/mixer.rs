@@ -184,6 +184,16 @@ mod tests {
     }
 
     #[test]
+    fn channel_eq_processes_audio_before_the_insert_chain() {
+        let mut channel = MixerChannel::default();
+        channel.eq.set(0, 0, 600); // +6 dB low shelf
+        let mut audio = vec![0.1_f32; 2 * 44100];
+        channel.process(&mut audio, |_, _| {}).unwrap();
+        assert!(audio[audio.len() - 2] > 0.15);
+        assert!(audio[audio.len() - 1] > 0.15);
+    }
+
+    #[test]
     fn rejects_non_stereo_audio() {
         let channel = MixerChannel::default();
         assert_eq!(channel.process(&mut [0.1], |_, _| {}), Err(MixerError::InvalidStereoBuffer));
