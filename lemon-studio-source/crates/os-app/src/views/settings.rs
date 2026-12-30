@@ -761,11 +761,10 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                 Check("High visibility", false),
                 combo("Off", 146.0, "Colorful waveforms"),
             ]),
-            gf("Language", false, vec![
-                combo("English (US) (en)", 176.0, "Language"),
-                combo("English", 176.0, "Note names"),
-                combo("Sharps - #", 96.0, "Black notes"),
-                Buttons(vec![("Update languages", 138.0)]),
+            gf("Idioma", false, vec![
+                txt("Idioma oficial de Doble N Records: Español"),
+                combo("Español (Do, Re, Mi, Fa, Sol, La, Si)", 176.0, "Nombres de notas"),
+                combo("Sostenidos - #", 96.0, "Alteraciones"),
             ]),
             gf("Input", false, vec![
                 combo("Multi-button mouse", 136.0, "Optimize for"),
