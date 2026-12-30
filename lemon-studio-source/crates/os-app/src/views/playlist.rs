@@ -194,7 +194,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
     }
 
     // Grid background and lines; rows follow the track layout (collapsed groups' members are strips, §6a).
-    ui.hit(grid, Action::PlaylistArea, "Arranger");
+    ui.hit(grid, Action::PlaylistArea, "Organizador");
     let mut visible = Vec::new();
     let mut row = g.track_at(grid.y);
     while row < TRACKS && g.y_of(row) < grid.bottom() {
@@ -324,8 +324,8 @@ pub fn ruler_rect(s: &State, grid: Rect) -> Rect {
 }
 
 /// Thickness of the overview bar (the horizontal scroll bar) and of the vertical scroll bar: 18 px, or 9 and 10 px
-/// with "Small scrollbars in editors" (FL measured 17 → 9 and about 19 → 10 px; spec: ui/settings-choices.md
-/// "Miscellaneous").
+/// with "Barras de desplazamiento pequeñas en editores" (FL measured 17 → 9 and about 19 → 10 px; spec: ui/settings-choices.md
+/// "Varios").
 fn bar_sizes() -> (f32, f32) {
     if super::small_scrollbars() { (9.0, 10.0) } else { (18.0, 18.0) }
 }
@@ -391,7 +391,7 @@ fn source_icon(s: &State, src: ClipSource, kind: PickKind) -> Icon {
 fn picker(ui: &mut Ui, s: &State, p: Rect) {
     let t = ui.t;
     ui.c.fill_rect(p, t.picker);
-    for (i, (kind, hint)) in [(PickKind::Pattern, "Patterns"), (PickKind::Audio, "Audio clips"), (PickKind::Automation, "Automation clips")].into_iter().enumerate() {
+    for (i, (kind, hint)) in [(PickKind::Pattern, "Patrones"), (PickKind::Audio, "Audio clips"), (PickKind::Automation, "Automation clips")].into_iter().enumerate() {
         let icon = kind_icon(kind);
         let cx = p.x + 23.0 + 47.0 * i as f32;
         let b = Rect::new(cx - 14.0, p.y + 11.0, 28.0, 28.0);
