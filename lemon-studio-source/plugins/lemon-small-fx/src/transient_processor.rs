@@ -67,7 +67,7 @@ const CONTROLS: [Control; 9] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    name: "Transient Processor",
+    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's transient processor";
     word: "TRANSIENT PROCESSOR",
     about: "Doble N Records transient processor",
     settings: &SETTINGS,
