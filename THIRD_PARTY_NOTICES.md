@@ -13,3 +13,13 @@ NIQ STUDIO AI is being adapted to reuse selected source code and components from
 The NIQ adaptation is intended to retain Lemon Studio's mixer, effect-slot, plugin-management and audio-engine capabilities while removing the drum/instrument workflow and Piano Roll from the product.
 
 This notice does not imply that every Lemon Studio component has already been integrated. The actual reused files and their upstream notices must be recorded as they are incorporated.
+
+### Reused source files in this revision
+
+The following files are copied from the upstream Lemon Studio repository without changing their original copyright and SPDX headers:
+
+- `desktop/rust/niq-audio-core/src/lemon_dsp/level.rs` — level curves and stereo pan laws.
+- `desktop/rust/niq-audio-core/src/lemon_dsp/glide.rs` — smoothed gain ramps.
+- `desktop/rust/niq-audio-core/src/lemon_dsp/mixer.rs` — mixer fader matrix, sends and effect-slot blend helpers.
+
+NIQ-authored integration code calls the upstream fader matrix from the NIQ audio core. The broader Lemon Studio engine, complete effect host and plugin manager are not yet integrated.
