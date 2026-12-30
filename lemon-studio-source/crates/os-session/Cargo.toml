@@ -7,12 +7,11 @@ license.workspace = true
 
 [features]
 default = [
-    "vst3", "vst2", "export-flac", "export-mp3", "export-ogg", "midi-io", "device", "fl-native", "rpc",
+    "vst3", "vst2", "export-flac", "export-mp3", "export-ogg", "device", "fl-native", "rpc",
     "stock-soft-clipper", "stock-fast-distortion", "stock-balance", "stock-stereo-enhancer",
     "stock-transient-processor", "stock-chorus", "stock-stereo-shaper", "stock-filter", "stock-flanger",
-    "stock-phaser", "stock-peak-controller", "stock-formula-controller", "stock-vocoder", "stock-limiter",
-    "stock-reverb", "stock-delay", "stock-pulp-filter", "stock-press", "stock-parametric-eq-2", "stock-drop",
-    "stock-trio", "stock-citrus", "stock-smith", "stock-slicer", "stock-drum-sampler", "stock-soundfont",
+    "stock-vocoder", "stock-limiter", "stock-reverb", "stock-delay", "stock-pulp-filter", "stock-press",
+    "stock-parametric-eq-2", "stock-drop",
 ]
 # Hosting VST 3 and VST 2 plugins (off: CLAP and the stock plugins only).
 vst3 = ["dep:os-vst3"]
