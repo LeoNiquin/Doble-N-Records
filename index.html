@@ -488,7 +488,7 @@ function activateInternalFx(t,id,key){
  defaults[id]?.();t[key]=true;t.fxBypass=false;
 }
 function renderTracks(){
- const mixerVstHostBefore=document.getElementById('mixerVstHost');const mixerVstWasOpen=!!mixerVstHostBefore?.querySelector('[id^="vst3-channel-"]');const mixerVstSelectedId=document.getElementById('mixerFxChannel')?.value||'';
+ const mixerVstHostBefore=document.getElementById('mixerVstHost');const mixerVstWasOpen=!!mixerVstHostBefore?.querySelector('[id^="vst3-channel-"]');const mixerVstSelectedId=document.getElementById('mixerFxChannel')?.value||'';if(mixerVstWasOpen&&mixerVstHostBefore)mixerVstHostBefore.innerHTML='<small>Actualizando el cargador VST3 del canal seleccionado…</small>';
  trackList.innerHTML='';
  if(!tracks.length)trackList.innerHTML='<div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div>';
  tracks.forEach(t=>{
