@@ -1067,7 +1067,7 @@ impl ApplicationHandler for Shell {
             }
             WindowEvent::HoveredFile(_) => {}
             WindowEvent::Focused(focused) => {
-                // Linux: plugin windows stay above the main window while Lemon Studio is the active application.
+                // Linux: plugin windows stay above the main window while Doble N Records is the active application.
                 #[cfg(target_os = "linux")]
                 crate::frames::main_focused(focused);
                 // The project's working time counts while the main window is in front (`project_info::WorkClock`).
@@ -1783,12 +1783,12 @@ fn attach_console() {
     }
 }
 
-/// Linux: the sound server lists Lemon Studio's audio streams by its name and icon, not as an "ALSA plug-in":
+/// Linux: the sound server lists Doble N Records's audio streams by its name and icon, not as an "ALSA plug-in":
 /// PipeWire's ALSA plugin reads `PIPEWIRE_ALSA`, PulseAudio's `PULSE_PROP`. A value the user set is kept.
 #[cfg(target_os = "linux")]
 fn name_audio_streams() {
     let names = [
-        ("PIPEWIRE_ALSA", "{ application.name = \"Lemon Studio\" node.description = \"Lemon Studio\" application.icon-name = \"lemonstudio\" }"),
+        ("PIPEWIRE_ALSA", "{ application.name = \"Doble N Records\" node.description = \"Doble N Records\" application.icon-name = \"lemonstudio\" }"),
         ("PULSE_PROP", "application.name='Doble N Records' application.icon_name=lemonstudio"),
     ];
     for (var, value) in names {
@@ -1847,7 +1847,7 @@ pub fn run() {
     if let Some(at) = &control.serve {
         control::server::serve_headless(at, level, control.token.clone(), args.first().map(std::path::PathBuf::from), control.midi);
     }
-    // Run from source: Lemon Studio's own plugins are rebuilt and installed before the plugin scan looks for them.
+    // Run from source: Doble N Records's own plugins are rebuilt and installed before the plugin scan looks for them.
     plugin_rebuild::run();
     let path = args.first().map(std::path::PathBuf::from);
     let mut builder = EventLoop::<()>::with_user_event();
