@@ -233,7 +233,7 @@ pub const TABS: [(&str, &str, u8); 11] = [
     ("Proyecto", "Proyecto actual", 1),
     ("Información", "Créditos del proyecto", 1),
     ("Diagnóstico", "Registro de diagnóstico", 2),
-    ("About", "About", 2),
+    ("Acerca de", "Acerca de", 2),
 ];
 pub const MIDI: usize = 0;
 pub const AUDIO: usize = 1;
@@ -985,9 +985,11 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
             g("", [
                 vec![
                     Gap(20.0),
-                    Big(format!("Lemon Studio {}", crate::version::staged())),
-                    txt("A digital audio workstation written in Rust."),
-                    txt("Copyright (C) 2026 ItsAlphaNeon and the Lemon Studio contributors."),
+                    Big("Estudio de Grabaciones Doble N Records".into()),
+                    txt(format!("Versión {}", crate::version::staged())),
+                    txt("Creado por: LeoNiquin Producciones."),
+                    txt("Desarrollador: LeoNiquin."),
+                    txt("Contacto: +51 914 688 926."),
                     Buttons(vec![(WEBSITE, 80.0), (WIKI, 64.0), (SOURCE_CODE, 100.0)]),
                     Gap(10.0),
                 ],
