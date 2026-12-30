@@ -163,7 +163,7 @@ const CONTROLS: [Control; 17] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    name: "Vocoder",
+    about: "Lemon Studio's vocoder",
     word: "VOCODER",
     about: "Doble N Records vocoder",
     settings: &SETTINGS,
