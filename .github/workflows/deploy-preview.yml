@@ -1,0 +1,39 @@
+name: Publish Lemon Studio visual preview
+
+on:
+  push:
+    branches: [lemon-full-source-preview]
+    paths:
+      - "preview/**"
+      - ".github/workflows/deploy-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: lemon-full-source-preview
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload preview site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
