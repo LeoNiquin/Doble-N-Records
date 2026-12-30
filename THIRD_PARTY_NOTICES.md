@@ -22,5 +22,6 @@ The following files are copied from the upstream Lemon Studio repository without
 - `desktop/rust/niq-audio-core/src/lemon_dsp/glide.rs` — smoothed gain ramps.
 - `desktop/rust/niq-audio-core/src/lemon_dsp/mixer.rs` — mixer fader matrix, sends and effect-slot blend helpers.
 - `desktop/rust/niq-audio-core/src/lemon_dsp/soft_clipper.rs` — soft-clipper curve and parameter model; state serialization is adapted for NIQ.
+- `desktop/rust/niq-audio-core/src/mixer.rs` is NIQ-authored integration code that uses the upstream Lemon fader matrix and dry/wet slot-blend primitives; it adds a ten-slot channel model and ordered processing callback.
 
 NIQ-authored integration code calls the upstream fader matrix from the NIQ audio core. The broader Lemon Studio engine, complete effect host and plugin manager are not yet integrated.
