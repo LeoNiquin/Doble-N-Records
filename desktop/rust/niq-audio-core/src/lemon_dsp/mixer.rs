@@ -465,7 +465,7 @@ mod tests { // This code is a part of L e m o n S t u d i o.
     // spec: audio/mixer.md "An effect slot", "A slot's mix level while it moves"
     #[test]
     fn slot_mix_blends_and_ramps() {
-        use crate::glide::Glide;
+        use crate::lemon_dsp::glide::Glide;
         assert_eq!(dry_level(12800), 0.0);
         assert_eq!(dry_level(0), 1.0);
         assert_eq!(dry_level(6400), 0.5);
