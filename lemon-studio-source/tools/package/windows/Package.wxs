@@ -30,7 +30,7 @@
     <?define PluginsRecordGuid = "816E19F3-B57C-4BAF-960A-2D4377D9F8F8" ?>
   <?else?>
     <?define Name = "Doble N Records" ?>
-    <?define Program = "LemonStudio.exe" ?>
+    <?define Program = "DobleNRecords.exe" ?>
     <?define Record = "Stable" ?>
     <?define AppId = "LemonStudio.LemonStudio" ?>
     <?define UpgradeCode = "1E9F662A-4A65-471D-A243-3FC43C6EFC29" ?>
