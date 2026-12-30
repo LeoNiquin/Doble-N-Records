@@ -45,7 +45,7 @@
         <Control Id="NightlyLine" Type="Text" X="24" Y="84" Width="322" Height="12" Transparent="yes" NoPrefix="yes"
                  Text="{\Lemon_Lit}A nightly build: the newest changes, and the least tested." HideCondition="WIX_UPGRADE_DETECTED" />
         <Control Id="Intro" Type="Text" X="24" Y="97" Width="322" Height="28" Transparent="yes" NoPrefix="yes"
-                 Text="{\Lemon_Dim}It installs beside Lemon Studio, for you only, with no administrator rights, and updates itself to newer nightlies." HideCondition="WIX_UPGRADE_DETECTED" />
+                 Text="{\Lemon_Dim}It installs beside Doble N Records, for you only, with no administrator rights, and updates itself to newer nightlies." HideCondition="WIX_UPGRADE_DETECTED" />
         <?else?>
         <Control Id="Intro" Type="Text" X="24" Y="84" Width="322" Height="36" Transparent="yes" NoPrefix="yes"
                  Text="{\Lemon_Dim}[ProductName] is installed for you only, in your own folders. It doesn't need administrator rights, and it updates itself." HideCondition="WIX_UPGRADE_DETECTED" />
@@ -59,7 +59,7 @@
         <Control Id="PluginsNote" Type="Text" X="38" Y="146" Width="308" Height="12" Transparent="yes" NoPrefix="yes"
                  Text="{\Lemon_Dim}[ProductName] has them built in. These are for using them in other DAWs."
                  HideCondition="WIX_UPGRADE_DETECTED OR (LEMONFOREIGNPLUGINS AND NOT LEMONPLUGINSVST3)" />
-        <!-- Lemon plugins are there already, and no install of Lemon Studio put them there (Package.wxs). -->
+        <!-- Doble N Records plugins are already there, and no Doble N Records installer put them there (Package.wxs). -->
         <Control Id="ForeignNote" Type="Text" X="38" Y="146" Width="308" Height="28" Transparent="yes" NoPrefix="yes" Hidden="yes"
                  Text="{\Lemon_Dim}Some are installed already. Ticked, these replace them, and are removed with [ProductName]."
                  ShowCondition="NOT WIX_UPGRADE_DETECTED AND LEMONFOREIGNPLUGINS AND NOT LEMONPLUGINSVST3" />
