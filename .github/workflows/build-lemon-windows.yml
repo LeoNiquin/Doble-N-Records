@@ -65,7 +65,7 @@ jobs:
           if ($machine -ne 0x014C) { throw ("El puente debe ser x86 (32 bits); arquitectura PE detectada: 0x{0:X4}" -f $machine) }
           Write-Host "Puente VST2 x86 verificado. Se incrustará en Lemon Studio.exe mediante LEMON_BRIDGE32."
 
-      - name: Build Lemon Studio desktop application
+      - name: Build Doble N Records desktop application
         working-directory: lemon-studio-source
         run: cargo build --release --locked -p lemonstudio
 
