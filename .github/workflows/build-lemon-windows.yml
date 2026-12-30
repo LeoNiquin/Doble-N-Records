@@ -1,4 +1,4 @@
-name: Build Lemon Studio for Windows
+name: Build Doble N Records for Windows
 
 on:
   workflow_dispatch:
@@ -79,25 +79,31 @@ jobs:
           cygpath -w "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
           wix extension add -g WixToolset.Util.wixext/6.0.2
 
+      - name: Prepare Doble N Records installer artwork
+        working-directory: lemon-studio-source
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python tools/package/art.py
+
       - name: Assemble Windows installer
         working-directory: lemon-studio-source
         run: |
           set -euo pipefail
           mkdir -p dist plugins/LemonStudio-Plugins-$LEMON_VERSION/VST3 plugins/LemonStudio-Plugins-$LEMON_VERSION/CLAP
-          cp target/release/lemonstudio.exe dist/LemonStudio.exe
+          cp target/release/lemonstudio.exe dist/DobleNRecords.exe
           for plugin in target/bundled/*.vst3; do cp -R "$plugin" "plugins/LemonStudio-Plugins-$LEMON_VERSION/VST3/"; done
           for plugin in target/bundled/*.clap; do cp -R "$plugin" "plugins/LemonStudio-Plugins-$LEMON_VERSION/CLAP/"; done
           cp tools/package/plugins-readme.txt "plugins/LemonStudio-Plugins-$LEMON_VERSION/README.txt"
           cp LICENSE THIRD-PARTY-NOTICES.txt "plugins/LemonStudio-Plugins-$LEMON_VERSION/"
-          bash tools/package/windows/build.sh "dist/LemonStudio.exe" "$LEMON_VERSION" "$LEMON_CHANNEL" "plugins/LemonStudio-Plugins-$LEMON_VERSION" dist
+          bash tools/package/windows/build.sh "dist/DobleNRecords.exe" "$LEMON_VERSION" "$LEMON_CHANNEL" "plugins/LemonStudio-Plugins-$LEMON_VERSION" dist
           ls -lh dist
 
       - name: Upload Windows installer and app
         uses: actions/upload-artifact@v4
         with:
-          name: NIQ-Lemon-Studio-Windows
+          name: Doble-N-Records-Windows
           path: |
-            lemon-studio-source/dist/LemonStudio.msi
-            lemon-studio-source/dist/LemonStudio.exe
+            lemon-studio-source/dist/DobleNRecords.msi
+            lemon-studio-source/dist/DobleNRecords.exe
           if-no-files-found: error
           retention-days: 30
