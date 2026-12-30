@@ -155,7 +155,7 @@ const SCALE: [(&str, f32); 17] = [
 ];
 
 /// The "C" column's marks as (label, reference y), top down: the default scale's `SCALE`, its first mark the "+3"; with
-/// `alt` ("Alternate meter scale") 0, 3 … 30 at the heights the default law puts the levels `meters::ALTERNATE` maps
+/// `alt` ("Escala alternativa de medidores") 0, 3 … 30 at the heights the default law puts the levels `meters::ALTERNATE` maps
 /// them to, with no +3 (spec: ui/settings-choices.md "Miscellaneous: seven more checks, Default template and Startup
 /// project").
 pub fn scale_marks(alt: bool, floor: f32) -> Vec<(&'static str, f32)> {
@@ -233,7 +233,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
 
     let strips = Rect::new(r.x, client.y, r.w - panel_w - 7.0, client.h);
     ui.c.fill_rect(Rect::new(r.x, client.y, r.w - panel_w, client.h), ui.t.s(0x232527));
-    ui.hit(strips, Action::MixerArea, "Mixer");
+    ui.hit(strips, Action::MixerArea, "Mezclador");
     let bottom = r.bottom();
 
     // Header row: "C" (scale) and "M" (master) on a lighter band.
