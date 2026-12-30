@@ -123,6 +123,7 @@ function startWebBridge() {
 
 function createWindow() {
   const win = new BrowserWindow({
+    frame: true,
     width: 1500, height: 940, minWidth: 1050, minHeight: 700,
     backgroundColor: "#090b12", title: "Estudio de Grabaciones Doble N Records",
     autoHideMenuBar: true,
