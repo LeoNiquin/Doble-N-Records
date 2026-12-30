@@ -1,4 +1,5 @@
 name: Build Doble N Records for Windows
+# Rebuild the full modified Lemon Studio desktop application.
 
 on:
   workflow_dispatch:
