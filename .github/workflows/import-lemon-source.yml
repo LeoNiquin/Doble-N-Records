@@ -1,5 +1,7 @@
 name: Import complete Lemon Studio source
 on:
+  push:
+    branches: [lemon-full-source-preview]
   workflow_dispatch:
 permissions:
   contents: write
