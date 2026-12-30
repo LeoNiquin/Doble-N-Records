@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101510">
+<title>NIQ STUDIO AI · Lemon Studio Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--panel:#151d18;--panel2:#1b261f;--line:#2b3b30;--green:#a5f36b;--muted:#9aab9d;--text:#edf5ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#27452b 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);background:#0b100de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#c5ff83,#4c9c42);color:#101810;display:grid;place-items:center;font-weight:950;box-shadow:0 0 24px #9ee95b55}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.15em}
+.tag{border:1px solid #4a674b;background:#1c2a1e;color:#c4f7a1;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700}
+main{max-width:1440px;margin:auto;padding:34px clamp(14px,3vw,42px) 60px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.2em;font-weight:800}.intro h1{font-size:clamp(26px,4vw,42px);line-height:1.05;margin:8px 0}.intro p{color:var(--muted);max-width:680px;margin:0}.window{border:1px solid #3b4a3d;border-radius:16px;overflow:hidden;background:#111713;box-shadow:0 25px 80px #0009}.windowbar{height:42px;display:flex;align-items:center;gap:7px;padding:0 15px;border-bottom:1px solid var(--line);background:#171f19}.dot{width:8px;height:8px;border-radius:50%;background:#627365}.windowtitle{margin-left:8px;color:#b7c8b8;font-size:11px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;background:#131a15;border-bottom:1px solid var(--line)}.tool{background:#202b22;border:1px solid #344437;color:#cbd8cb;padding:6px 10px;border-radius:6px;font-size:11px}.tool.active{background:#31502d;border-color:#8acb61;color:#e7ffdb}.transport{margin-left:auto;display:flex;align-items:center;gap:12px;color:#d6e4d4;font-variant-numeric:tabular-nums}.play{background:var(--green);color:#0c170b;border:0;border-radius:7px;padding:6px 13px;font-weight:900}
+.stage{padding:12px;background:#0d120f}.screen{width:100%;display:block;max-height:680px;object-fit:contain;object-position:top center;background:#0a0e0b;border:1px solid #28352b;border-radius:7px}.tabs{display:flex;gap:7px;flex-wrap:wrap;padding:14px 14px 0}.tab{border:1px solid #354538;background:#172019;color:#bdcbbf;padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:650}.tab[aria-selected=true]{background:#34542f;border-color:#8ed46a;color:white}.caption{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;padding:10px 16px 15px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.card{background:linear-gradient(145deg,#18221b,#111713);border:1px solid var(--line);border-radius:12px;padding:15px}.card b{display:block;margin-bottom:5px}.card p{margin:0;color:var(--muted);font-size:12px}.led{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 9px #a5f36b}.notice{margin-top:18px;padding:14px 16px;border:1px solid #5a6035;background:#202416;border-radius:10px;color:#dce8b8;font-size:12px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;color:#718174;font-size:11px}.footer a{color:#b5e994;text-decoration:none}
+@media(max-width:800px){.intro{display:block}.intro .tag{display:inline-block;margin-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.transport{margin-left:0}.caption{display:block}.caption span{display:block;margin-top:4px}}
+@media(max-width:480px){header{padding:0 12px}.grid{grid-template-columns:1fr 1fr}.stage{padding:7px}.tool{padding:5px 7px}.toolbar{gap:5px}.windowtitle{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">N</div><div>NIQ STUDIO AI<small>LEMON STUDIO · INTERFAZ DE REFERENCIA</small></div></div><span class="tag">VISTA PREVIA VISUAL</span></header>
+<main>
+<section class="intro"><div><div class="eyebrow">PROYECTO IMPORTADO · INTERFAZ ORIGINAL</div><h1>Así se ve Lemon Studio</h1><p>Vista de referencia del proyecto completo que acabamos de incorporar. Explora sus pantallas principales; todavía no es el motor de audio ejecutándose en el navegador.</p></div><span class="tag"><span class="led"></span>Fuente preservada</span></section>
+<section class="window" aria-label="Vista previa de Lemon Studio">
+<div class="windowbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="windowtitle">Lemon Studio — Digital Audio Workstation</span></div>
+<div class="toolbar"><span class="tool active">FILE</span><span class="tool">EDIT</span><span class="tool">VIEW</span><span class="tool">HELP</span><span class="tool">PATTERN 01</span><span class="tool">120.00 BPM</span><span class="tool">4/4</span><div class="transport"><span>00:00:00</span><button class="play" type="button" aria-label="Vista ilustrativa">▶</button><span>● REC</span></div></div>
+<div class="tabs" role="tablist" aria-label="Pantallas"><button class="tab" role="tab" aria-selected="true" data-view="main">Vista general</button><button class="tab" role="tab" aria-selected="false" data-view="arranger">Arranger</button><button class="tab" role="tab" aria-selected="false" data-view="mixer">Mixer</button><button class="tab" role="tab" aria-selected="false" data-view="rack">Instrument Rack</button><button class="tab" role="tab" aria-selected="false" data-view="piano">Piano Roll</button></div>
+<div class="stage"><img id="shot" class="screen" src="https://raw.githubusercontent.com/LeoNiquin/Doble-N-Records/lemon-full-source-preview/lemon-studio-source/docs/assets/screenshot.webp" alt="Captura de la interfaz original de Lemon Studio"></div>
+<div class="caption"><strong id="viewname">Vista general del proyecto</strong><span id="viewdesc">Área de trabajo principal de Lemon Studio.</span></div>
+</section>
+<section class="grid">
+<div class="card"><b>Arranger</b><p>Organización de patrones, clips de audio y automatizaciones.</p></div>
+<div class="card"><b>Mixer y routing</b><p>Canales, niveles, ruteo y cadenas de efectos por pista.</p></div>
+<div class="card"><b>Plugins</b><p>Instrumentos y efectos integrados; soporte de CLAP, VST3 y VST2.</p></div>
+<div class="card"><b>Audio y exportación</b><p>Grabación, edición Tesla, time-stretch y exportación de audio.</p></div>
+</section>
+<div class="notice">Importante: esta página solo muestra capturas reales del proyecto y una carcasa visual de navegación. Los botones de transporte son ilustrativos; no reproduce audio ni carga plugins. El código Rust original permanece completo en la carpeta <b>lemon-studio-source/</b>.</div>
+<div class="footer"><span>NIQ STUDIO AI · Preview de inspección</span><a href="https://github.com/LeoNiquin/Doble-N-Records/tree/lemon-full-source-preview/lemon-studio-source" target="_blank" rel="noreferrer">Ver código fuente importado ↗</a></div>
+</main>
+<script>
+const views={
+main:{file:"screenshot.webp",name:"Vista general del proyecto",desc:"Área de trabajo principal de Lemon Studio."},
+arranger:{file:"screenshot-arranger.webp",name:"Arranger",desc:"Patrones, clips de audio y automatización organizados en la línea de tiempo."},
+mixer:{file:"screenshot-mixer.webp",name:"Mixer",desc:"Canales, faders y ranuras de efectos de la pista seleccionada."},
+rack:{file:"screenshot-instrument-rack.webp",name:"Instrument Rack",desc:"Instrumentos y secuenciación por pasos."},
+piano:{file:"screenshot-piano-roll.webp",name:"Piano Roll",desc:"Edición de notas y controles de velocidad."}
+};
+const base="https://raw.githubusercontent.com/LeoNiquin/Doble-N-Records/lemon-full-source-preview/lemon-studio-source/docs/assets/";
+const shot=document.getElementById("shot"),name=document.getElementById("viewname"),desc=document.getElementById("viewdesc");
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ const v=views[btn.dataset.view];shot.src=base+v.file;shot.alt="Captura original: "+v.name;name.textContent=v.name;desc.textContent=v.desc;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+}));
+</script>
+</body></html>
