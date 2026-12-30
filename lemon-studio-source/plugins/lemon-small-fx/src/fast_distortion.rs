@@ -41,7 +41,7 @@ const CONTROLS: [Control; 5] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    name: "Fast Distortion",
+    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's fast distortion";
     word: "FAST DISTORTION",
     about: "Doble N Records fast distortion",
     settings: &SETTINGS,
