@@ -30,3 +30,6 @@ pub const NIGHTLY_STARS: &str = "M 762 350 Q 762 402 814 402 Q 762 402 762 454 Q
 
 /// The greyscale mark, drawn in one tint (`icons::logo`).
 pub const PATHS: &[&str] = &[RECORD, CENTER, RIND, SLICES[0], SLICES[1], SLICES[2], SLICES[3]];
+
+// Doble N Records monogram, overlaid by the startup splash.
+pub const BRAND_MARK: &str = "M 212 650 L 212 270 L 278 270 L 412 523 L 412 270 L 478 270 L 478 650 L 412 650 L 278 397 L 278 650 Z M 522 650 L 522 270 L 588 270 L 722 523 L 722 270 L 788 270 L 788 650 L 722 650 L 588 397 L 588 650 Z";
