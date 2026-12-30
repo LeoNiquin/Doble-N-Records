@@ -180,8 +180,8 @@ impl LemonSlicer {
 }
 
 impl Plugin for LemonSlicer {
-    const NAME: &'static str = "Lemon Slicer";
-    const VENDOR: &'static str = "Lemon Studio";
+    const NAME: &'static str = "Slicer";
+    const VENDOR: &'static str = "Doble N Records";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -279,7 +279,7 @@ impl Plugin for LemonSlicer {
 
 impl ClapPlugin for LemonSlicer {
     const CLAP_ID: &'static str = "org.lemonstudio.lemon-slicer";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Lemon Studio's loop slicer");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Doble N Records loop slicer");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::Instrument, ClapFeature::Sampler, ClapFeature::Stereo];
