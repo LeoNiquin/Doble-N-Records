@@ -1,0 +1,30 @@
+name: Import complete Lemon Studio source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout NIQ STUDIO AI staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: lemon-full-source-preview
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Bring the complete upstream project
+        run: |
+          git clone --depth 1 https://github.com/ItsAlphaNeon/Lemon-Studio.git /tmp/lemon-studio
+          mkdir -p lemon-studio-source
+          rsync -a --delete --exclude='.git' /tmp/lemon-studio/ lemon-studio-source/
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lemon-studio-source
+          if git diff --cached --quiet; then
+            echo "No source changes to import."
+            exit 0
+          fi
+          git commit -m "Import complete Lemon Studio source for visual adaptation"
+          git push origin lemon-full-source-preview
