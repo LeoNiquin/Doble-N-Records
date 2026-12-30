@@ -2,7 +2,7 @@
 // Reuses Lemon Studio's GPL-3.0-or-later mixer fader and slot-blend primitives.
 
 use crate::lemon_dsp::glide::Glide;
-use crate::lemon_dsp::mixer::{fader_matrix, slot_blend};
+use crate::lemon_dsp::mixer::{fader_matrix, slot_blend, TrackEq};
 
 pub const MAX_INSERTS: usize = 10;
 
@@ -14,12 +14,14 @@ pub struct InsertSlot {
     pub mix: f32,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct MixerChannel {
     pub volume: i32,
     pub pan: i32,
     pub stereo_separation: i32,
     pub enabled: bool,
+    /// Three-band channel EQ, processed before the ordered insert slots.
+    pub eq: TrackEq,
     pub inserts: Vec<InsertSlot>,
 }
 
@@ -39,6 +41,7 @@ impl Default for MixerChannel {
             pan: 0,
             stereo_separation: 0,
             enabled: true,
+            eq: TrackEq::default(),
             inserts: Vec::new(),
         }
     }
@@ -93,6 +96,8 @@ impl MixerChannel {
         if samples.len() % 2 != 0 {
             return Err(MixerError::InvalidStereoBuffer);
         }
+
+        self.eq.process(samples);
 
         for slot in &self.inserts {
             if !slot.enabled || slot.mix <= 0.0 {
