@@ -61,8 +61,8 @@ jobs:
             $global:LASTEXITCODE = 0
           }
 
-      - name: Build Windows installer and portable executable
-        run: npx electron-builder --win nsis portable --x64 --publish never
+      - name: Build Windows installer (NSIS) only
+        run: npx electron-builder --win nsis --x64 --publish never
 
       - name: Upload Windows DAW
         uses: actions/upload-artifact@v4
