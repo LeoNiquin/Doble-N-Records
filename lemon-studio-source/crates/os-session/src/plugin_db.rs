@@ -136,6 +136,8 @@ impl Prefs {
             prefs.rescan_errors = true;
             prefs.combine = true;
             prefs.save();
+            // Drop the old scan cache once so the next startup performs a complete scan of every enabled format.
+            Cache::default().save();
         }
         prefs
     }
