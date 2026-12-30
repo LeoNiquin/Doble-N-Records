@@ -2,23 +2,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // This file is part of Lemon Studio: https://github.com/ItsAlphaNeon/Lemon-Studio
 
-//! Nombres musicales oficiales en español: Do, Re, Mi, Fa, Sol, La, Si.
-//! Una tecla negra se representa como sostenido (#) o bemol (♭), según el ajuste de alteraciones.
+//! Note names, as General ▸ Language ▸ Note names and Black notes choose them: the pitch class's letter or syllable,
+//! then the octave, MIDI note 60 in octave 5 (`C5`). Germanic only renames B to H; Solfege reads Do Re Mi Fa Sol La Si.
+//! A black key is the white key below with `#` (Sharps), or the first letter of the white key above with `♭` (Flats).
 //! A change of either setting renames at once (FL asks for a restart).
 // spec: ui/settings-choices.md "Note names and Black notes"
 
 use crate::prefs; // This code is a part of L e m o n S t u d i o.
 
-/// Las siete notas naturales en español.
-const WHITE: [&str; 7] = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"];
+/// The white keys C D E F G A B in each Note names scheme (English, Germanic, Solfege).
+const WHITE: [[&str; 7]; 3] = [["C", "D", "E", "F", "G", "A", "B"], ["C", "D", "E", "F", "G", "A", "H"], ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]];
 
 /// Pitch class -> its white key, or the white key below a black one.
 const BELOW: [usize; 12] = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
 
 /// The name of `key`'s pitch class (no octave) in scheme `scheme` (index of a Note names choice), with flats or sharps.
-pub fn pitch_name(key: i32, _scheme: usize, flats: bool) -> String {
+pub fn pitch_name(key: i32, scheme: usize, flats: bool) -> String {
     let pc = key.rem_euclid(12) as usize;
-    let white = &WHITE;
+    let white = &WHITE[scheme.min(WHITE.len() - 1)];
     match (matches!(pc, 1 | 3 | 6 | 8 | 10), flats) {
         (false, _) => white[BELOW[pc]].to_string(),
         (true, false) => format!("{}#", white[BELOW[pc]]),
