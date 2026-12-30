@@ -36,7 +36,7 @@ use nih_plug::prelude::*;
 use state::State;
 
 /// The plugin's name: the one place it is spelled.
-pub const NAME: &str = "Drop";
+pub const NAME: &str = "Lemon Drop";
 
 /// The original's state (event 213's bytes) as a persisted field: a hex string.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -228,7 +228,7 @@ impl Drop for LemonDrop {
 
 impl Plugin for LemonDrop {
     const NAME: &'static str = NAME;
-    const VENDOR: &'static str = "Doble N Records";
+    const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
@@ -268,7 +268,7 @@ impl Plugin for LemonDrop {
 
 impl ClapPlugin for LemonDrop {
     const CLAP_ID: &'static str = "org.lemonstudio.lemon-drop";
-    const CLAP_DESCRIPTION: Option<&'static str> = Some("Doble N Records audio visualizer");
+    const CLAP_DESCRIPTION: Option<&'static str> = Some("Lemon Studio's audio visualizer");
     const CLAP_MANUAL_URL: Option<&'static str> = None;
     const CLAP_SUPPORT_URL: Option<&'static str> = None;
     const CLAP_FEATURES: &'static [ClapFeature] = &[ClapFeature::AudioEffect, ClapFeature::Analyzer, ClapFeature::Stereo];
