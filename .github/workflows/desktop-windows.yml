@@ -48,11 +48,18 @@ jobs:
         run: npm install
 
       - name: Apply safe dependency security updates
+        shell: pwsh
         run: |
           npm audit fix
-          if ! npm audit --audit-level=high; then
-            echo "::warning::Quedan vulnerabilidades de dependencias npm. Se conserva el informe de auditoría y se continúa con la compilación; no se aplican actualizaciones forzadas que puedan romper la DAW."
-          fi
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warning "npm audit fix dejó avisos pendientes; no se usarán actualizaciones forzadas."
+            $global:LASTEXITCODE = 0
+          }
+          npm audit --audit-level=high
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warning "Quedan vulnerabilidades npm. Se conserva el informe y se continúa con la compilación sin cambios forzados."
+            $global:LASTEXITCODE = 0
+          }
 
       - name: Build Windows installer and portable executable
         run: npx electron-builder --win nsis portable --x64 --publish never
