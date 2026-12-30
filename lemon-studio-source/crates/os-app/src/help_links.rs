@@ -18,9 +18,9 @@ pub const SOURCE_CODE_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records"
 /// HELP ▸ Tutorials ▸, as (entry, page): the wiki's pages for starting out, in the order it gives them.
 pub const TUTORIALS: [(&str, &str); 5] = [
     ("Start here", "https://github.com/LeoNiquin/Doble-N-Records"),
-    ("Set up your audio", "https://github.com/LeoNiquin/Doble-N-Recordsaudio-setup/"),
-    ("A tour of the window", "https://github.com/LeoNiquin/Doble-N-Recordstour/"),
-    ("Your first song", "https://github.com/LeoNiquin/Doble-N-Recordsfirst-song/"),
+    ("Set up your audio", "https://github.com/LeoNiquin/Doble-N-Records"),
+    ("A tour of the window", "https://github.com/LeoNiquin/Doble-N-Records"),
+    ("Your first song", "https://github.com/LeoNiquin/Doble-N-Records"),
     ("Command-line rendering", "https://github.com/LeoNiquin/Doble-N-Records"),
 ];
 
@@ -168,7 +168,7 @@ mod tests {
         for a in crate::plugins::builtin().iter().chain(&crate::plugins::builtin_effects()) {
             assert_ne!(super::plugin_page(&a.desc.name), super::PLUGINS_URL, "{}", a.desc.name);
         }
-        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://github.com/LeoNiquin/Doble-N-Recordsplugins/tools/lemon-container/");
-        assert_eq!(super::plugin_page("Not a plugin"), super::PLUGINS_URL);
+        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://github.com/LeoNiquin/Doble-N-Records");
+        assert_eq!(super::plugin_page("Not a plugin"), "https://github.com/LeoNiquin/Doble-N-Records");
     }
 }
