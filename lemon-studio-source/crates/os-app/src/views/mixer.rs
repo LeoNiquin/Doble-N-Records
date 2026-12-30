@@ -774,6 +774,22 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
     let mut g = Glyph::new();
     g.ring(sx, by - 117.0, 6.0, 1.6).rect(sx - 0.7, by - 121.0, 1.4, 4.5).rect(sx - 0.7, by - 117.7, 3.5, 1.4);
     ui.c.glyph(clk, &g);
+    // Interruptor general de efectos por canal: conmuta los plugins cargados sin afectar otros canales.
+    let fx_slots = track.map_or([false; 10], |m| std::array::from_fn(|i| m.slots[i].is_some()));
+    let fx_on = track.is_some_and(|m| m.slots.iter().enumerate().any(|(i, slot)| slot.is_some() && m.slot_on[i]));
+    let has_fx = fx_slots.iter().any(|present| *present);
+    let fx_button = Rect::new(sx - 9.0, by - 84.0, 18.0, 18.0);
+    let fx_hint = if fx_on { "Efectos del canal activados — pulsar para poner en bypass" } else { "Efectos del canal en bypass — pulsar para activar" };
+    if has_fx {
+        let hov = ui.hit(fx_button, Action::Mix(MHit::FxEnable(n)), fx_hint);
+        let face = if fx_on { ui.t.led(0xa0dd48) } else if hov { ui.t.tx(0xffffff) } else { ui.t.s(0x778187) };
+        ui.c.fill_circle(sx, by - 75.0, 7.0, ui.t.s(0x111517));
+        ui.c.fill_circle(sx, by - 75.0, 5.0, face);
+        ui.c.stroke_circle(sx, by - 75.0, 7.5, 1.0, ui.t.s(0x586267));
+    } else {
+        ui.off(fx_button, "Sin efectos cargados en este canal");
+        ui.c.fill_circle(sx, by - 75.0, 5.0, ui.t.s(0x444b4f));
+    }
     let hint = if armed { format!("Record to: {}", crate::track_rec_ui::armed_file(s, n)) } else { "Preparar grabación en disco".into() };
     let arm = Rect::new(sx - 7.0, by - 107.0, 14.0, 14.0);
     let hov = ui.hit(arm, Action::Mix(MHit::Arm(n)), hint);
