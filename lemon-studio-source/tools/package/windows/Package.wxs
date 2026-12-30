@@ -54,7 +54,7 @@
 
     <Icon Id="Program.ico" SourceFile="$(Icon)" />
     <Property Id="ARPPRODUCTICON" Value="Program.ico" />
-    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPCONTACT" Value="LeoNiquin Producciones" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/LeoNiquin/Doble-N-Records" />
     <Property Id="ARPHELPLINK" Value="https://github.com/LeoNiquin/Doble-N-Records#readme" />
     <Property Id="ARPCOMMENTS" Value="$(Version)" />
