@@ -64,12 +64,12 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "The Lemon Studio contributors"
+      VALUE "CompanyName", "LeoNiquin Producciones"
       VALUE "FileDescription", "{name}"
       VALUE "FileVersion", "{text}"
-      VALUE "InternalName", "lemonstudio"
-      VALUE "LegalCopyright", "Copyright (C) 2026 ItsAlphaNeon and the Lemon Studio contributors. GPL-3.0-or-later."
-      VALUE "OriginalFilename", "lemonstudio.exe"
+      VALUE "InternalName", "DobleNRecords"
+      VALUE "LegalCopyright", "Doble N Records branding and original modifications Copyright (C) 2026 LeoNiquin Producciones. Contains Lemon Studio code Copyright (C) 2026 ItsAlphaNeon and contributors; GPL-3.0-or-later."
+      VALUE "OriginalFilename", "DobleNRecords.exe"
       VALUE "ProductName", "{name}"
       VALUE "ProductVersion", "{text}"
     END
@@ -107,7 +107,7 @@ fn main() {
     };
     let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     let out = out_dir.join("lemonstudio.res");
-    let (ico, name) = if nightly { ("../os-app/assets/lemonstudio-nightly.ico", "Lemon Studio Nightly") } else { ("../os-app/assets/lemonstudio.ico", "Lemon Studio") };
+    let (ico, name) = if nightly { ("../os-app/assets/lemonstudio-nightly.ico", "Doble N Records Nightly") } else { ("../os-app/assets/lemonstudio.ico", "Doble N Records") };
     let ico = std::path::absolute(ico).expect("icon path");
     let script = out_dir.join("lemonstudio.rc");
     std::fs::write(&script, resource_script(&ico, &version, name)).expect("resource script");
