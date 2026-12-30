@@ -105,12 +105,17 @@ jobs:
           bash tools/package/windows/build.sh "dist/DobleNRecords.exe" "$LEMON_VERSION" "$LEMON_CHANNEL" "plugins/LemonStudio-Plugins-$LEMON_VERSION" dist
           ls -lh dist
 
-      - name: Upload Windows installer and app
+      - name: Verify Windows installer
+        shell: pwsh
+        run: |
+          $installer = "$env:GITHUB_WORKSPACE\lemon-studio-source\dist\DobleNRecords.msi"
+          if (!(Test-Path $installer)) { throw "No se generó el instalador MSI de Lemon Studio modificado." }
+          Write-Host "Instalador MSI verificado: $installer"
+
+      - name: Upload installable Windows package only
         uses: actions/upload-artifact@v4
         with:
-          name: Doble-N-Records-Windows
-          path: |
-            lemon-studio-source/dist/DobleNRecords.msi
-            lemon-studio-source/dist/DobleNRecords.exe
+          name: Lemon-Studio-Modificado-Windows-Installer
+          path: lemon-studio-source/dist/DobleNRecords.msi
           if-no-files-found: error
           retention-days: 30
