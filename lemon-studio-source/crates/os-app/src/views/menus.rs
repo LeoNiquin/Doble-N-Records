@@ -444,7 +444,7 @@ const HELP: &[Item] = &[
     it("Novedades", "").on().cmd(MenuCmd::Web(crate::help_links::WHATS_NEW_URL)),
     it("Buscar actualizaciones", "").on().cmd(MenuCmd::CheckUpdates),
     SEP,
-    it("Sitio web de Doble N Records", "").on().cmd(MenuCmd::Web(crate::help_links::WEBSITE_URL)),
+    it("Repositorio de Doble N Records", "").on().cmd(MenuCmd::Web(crate::help_links::WEBSITE_URL)),
     it("Acerca de...", "").cmd(MenuCmd::Settings(crate::views::settings::ABOUT)),
 ];
 

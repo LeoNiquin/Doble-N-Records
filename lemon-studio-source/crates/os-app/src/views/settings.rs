@@ -300,17 +300,13 @@ pub const LIVE: &[&str] = &[
     ASSOCIATE_CHECK,
     SHOW_ASIO_PANEL,
     CHECK_UPDATES,
-    WEBSITE,
-    WIKI,
     SOURCE_CODE,
 ];
 
 /// About: checks the build's channel for a newer build (`App::check_updates_now`, as HELP ▸ Check for updates).
 pub const CHECK_UPDATES: &str = "Buscar actualizaciones";
 /// About: open the project's pages (`crate::help_links`).
-pub const WEBSITE: &str = "Sitio web";
-pub const WIKI: &str = "Wiki";
-pub const SOURCE_CODE: &str = "Código fuente";
+pub const SOURCE_CODE: &str = "Repositorio";
 
 /// About: which build this is and how it is kept up to date (`crate::update`).
 fn update_lines() -> Vec<Row> {
@@ -990,7 +986,7 @@ pub fn page(tab: usize, s: &State) -> Vec<Group> {
                     txt("Creado por: LeoNiquin Producciones."),
                     txt("Desarrollador: LeoNiquin."),
                     txt("Contacto: +51 914 688 926."),
-                    Buttons(vec![(WEBSITE, 80.0), (WIKI, 64.0), (SOURCE_CODE, 100.0)]),
+                    Buttons(vec![(SOURCE_CODE, 110.0)]),
                     Gap(10.0),
                 ],
                 update_lines(),

@@ -7,25 +7,25 @@
 //! out on GitHub: the releases (the site has no changelog of its own and links to them too), bug reports and the
 //! source code. Diagnostics writes a report instead (`crate::diagnostics`).
 
-pub const WEBSITE_URL: &str = "https://getlemonstudio.app/";
-pub const HELP_INDEX_URL: &str = "https://getlemonstudio.app/wiki/";
-pub const SHORTCUTS_URL: &str = "https://getlemonstudio.app/wiki/reference/keyboard-shortcuts/";
-pub const TROUBLESHOOTING_URL: &str = "https://getlemonstudio.app/wiki/reference/troubleshooting/";
-pub const WHATS_NEW_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio/releases";
-pub const REPORT_BUG_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio/issues/new/choose";
-pub const SOURCE_CODE_URL: &str = "https://github.com/ItsAlphaNeon/Lemon-Studio";
+pub const WEBSITE_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records";
+pub const HELP_INDEX_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records";
+pub const SHORTCUTS_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records";
+pub const TROUBLESHOOTING_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records/issues";
+pub const WHATS_NEW_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records/releases";
+pub const REPORT_BUG_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records/issues/new/choose";
+pub const SOURCE_CODE_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records";
 
 /// HELP ▸ Tutorials ▸, as (entry, page): the wiki's pages for starting out, in the order it gives them.
 pub const TUTORIALS: [(&str, &str); 5] = [
-    ("Start here", "https://getlemonstudio.app/wiki/getting-started/"),
-    ("Set up your audio", "https://getlemonstudio.app/wiki/getting-started/audio-setup/"),
-    ("A tour of the window", "https://getlemonstudio.app/wiki/getting-started/tour/"),
-    ("Your first song", "https://getlemonstudio.app/wiki/getting-started/first-song/"),
-    ("Command-line rendering", "https://getlemonstudio.app/wiki/reference/command-line-rendering/"),
+    ("Start here", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/"),
+    ("Set up your audio", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/audio-setup/"),
+    ("A tour of the window", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/tour/"),
+    ("Your first song", "https://github.com/LeoNiquin/Doble-N-Recordsgetting-started/first-song/"),
+    ("Command-line rendering", "https://github.com/LeoNiquin/Doble-N-Recordsreference/command-line-rendering/"),
 ];
 
 /// The wiki's overview of Lemon Studio's own plugins.
-pub const PLUGINS_URL: &str = "https://getlemonstudio.app/wiki/plugins/";
+pub const PLUGINS_URL: &str = "https://github.com/LeoNiquin/Doble-N-Records";
 
 /// The wiki's page on each of Lemon Studio's own plugins that can sit in a mixer slot, as (plugin, page under
 /// `PLUGINS_URL`).
@@ -111,7 +111,7 @@ mod tests {
             ("Troubleshooting", super::TROUBLESHOOTING_URL),
             ("Report a bug", super::REPORT_BUG_URL),
             ("What's new", super::WHATS_NEW_URL),
-            ("Lemon Studio website", super::WEBSITE_URL),
+            ("Doble N Records repository", super::WEBSITE_URL),
         ] {
             assert!(works(HELP_MENU, item_at(HELP_MENU, at(label)).unwrap()));
             app.menu_item(HELP_MENU, at(label));
@@ -121,10 +121,10 @@ mod tests {
 
     /// Help goes to the website: the wiki is what Help index, the tutorials and a plugin's Help open.
     #[test]
-    fn help_goes_to_the_website() {
+    fn help_links_use_doble_n_repository() {
         let pages = [super::HELP_INDEX_URL, super::SHORTCUTS_URL, super::TROUBLESHOOTING_URL, super::PLUGINS_URL];
         for url in pages.into_iter().chain(super::TUTORIALS.map(|(_, url)| url)) {
-            assert!(url.starts_with("https://getlemonstudio.app/wiki/"), "{url}");
+            assert!(url.starts_with("https://github.com/LeoNiquin/Doble-N-Records"), "{url}");
         }
     }
 
@@ -171,7 +171,7 @@ mod tests {
         for a in crate::plugins::builtin().iter().chain(&crate::plugins::builtin_effects()) {
             assert_ne!(super::plugin_page(&a.desc.name), super::PLUGINS_URL, "{}", a.desc.name);
         }
-        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://getlemonstudio.app/wiki/plugins/tools/lemon-container/");
+        assert_eq!(super::plugin_page(crate::container::CONTAINER), "https://github.com/LeoNiquin/Doble-N-Recordsplugins/tools/lemon-container/");
         assert_eq!(super::plugin_page("Not a plugin"), super::PLUGINS_URL);
     }
 }
