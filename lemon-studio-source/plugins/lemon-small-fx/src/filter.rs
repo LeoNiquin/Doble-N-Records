@@ -56,7 +56,7 @@ const CONTROLS: [Control; 7] = [
 const RESPONSE: Rect = Rect::new(12.0, 129.0, 301.0, 66.0);
 
 pub const SPEC: &Spec = &Spec {
-    name: "Filter",
+    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's filter";
     word: "FILTER",
     about: "Doble N Records filter",
     settings: &SETTINGS,
