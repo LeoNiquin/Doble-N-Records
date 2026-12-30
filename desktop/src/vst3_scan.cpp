@@ -28,23 +28,51 @@ std::string escapeJson(const std::string& value) {
     return out;
 }
 
-void addBundlesUnder(const fs::path& root, std::set<std::string>& paths) {
+void addBundlesUnder(const fs::path& root, std::set<std::string>& paths,
+                    std::vector<std::string>& warnings) {
     std::error_code ec;
-    if (!fs::exists(root, ec) || !fs::is_directory(root, ec)) return;
+    const auto status = fs::status(root, ec);
+    if (ec) {
+        warnings.push_back("No se puede acceder a la carpeta '" + root.string() +
+                           "'. Windows informó: " + ec.message());
+        return;
+    }
+    if (!fs::exists(status)) {
+        warnings.push_back("La carpeta no existe: " + root.string());
+        return;
+    }
+    if (!fs::is_directory(status)) {
+        warnings.push_back("La ruta seleccionada no es una carpeta: " + root.string());
+        return;
+    }
     std::string rootExt = root.extension().string();
     std::transform(rootExt.begin(), rootExt.end(), rootExt.begin(),
                    [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
     if (rootExt == ".vst3") { paths.insert(root.string()); return; }
-    fs::recursive_directory_iterator it(root, fs::directory_options::skip_permission_denied, ec), end;
+
+    fs::recursive_directory_iterator it(root, fs::directory_options::none, ec), end;
+    if (ec) {
+        warnings.push_back("Sin permiso para leer '" + root.string() +
+                           "': " + ec.message());
+        return;
+    }
     for (; it != end; it.increment(ec)) {
-        if (ec) { ec.clear(); continue; }
+        if (ec) {
+            warnings.push_back("No se pudo leer una subcarpeta de '" + root.string() +
+                               "': " + ec.message());
+            ec.clear();
+            continue;
+        }
         const auto p = it->path();
         std::string ext = p.extension().string();
         std::transform(ext.begin(), ext.end(), ext.begin(),
                        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
         if (ext == ".vst3") {
             paths.insert(p.string());
-            if (it->is_directory(ec)) it.disable_recursion_pending();
+            std::error_code typeError;
+            if (it->is_directory(typeError)) it.disable_recursion_pending();
+            if (typeError) warnings.push_back("No se pudo comprobar '" + p.string() +
+                                              "': " + typeError.message());
         }
     }
 }
@@ -54,6 +82,7 @@ int main(int argc, char** argv) {
     using VST3::Hosting::Module;
     std::cout << "{\"type\":\"scan-start\"}\n";
     std::set<std::string> paths;
+    std::vector<std::string> warnings;
     for (const auto& path : Module::getModulePaths()) paths.insert(path);
 
     const char* roots[] = {
@@ -66,12 +95,14 @@ int main(int argc, char** argv) {
     for (const char* root : roots) {
         if (!root || !*root) continue;
         fs::path base(root);
-        addBundlesUnder(base / "VST3", paths);
-        addBundlesUnder(base / "Common" / "VST3", paths);
-        addBundlesUnder(base / "Programs" / "Common" / "VST3", paths);
+        addBundlesUnder(base / "VST3", paths, warnings);
+        addBundlesUnder(base / "Common" / "VST3", paths, warnings);
+        addBundlesUnder(base / "Programs" / "Common" / "VST3", paths, warnings);
     }
 
-    for (int i = 1; i < argc; ++i) addBundlesUnder(fs::path(argv[i]), paths);
+    for (int i = 1; i < argc; ++i) addBundlesUnder(fs::path(argv[i]), paths, warnings);
+    for (const auto& warning : warnings)
+        std::cout << "{\"type\":\"scan-warning\",\"message\":\"" << escapeJson(warning) << "\"}\n";
 
     std::size_t modulesSeen = 0;
     std::size_t effectsFound = 0;
