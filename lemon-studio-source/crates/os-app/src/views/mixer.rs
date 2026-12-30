@@ -155,7 +155,7 @@ const SCALE: [(&str, f32); 17] = [
 ];
 
 /// The "C" column's marks as (label, reference y), top down: the default scale's `SCALE`, its first mark the "+3"; with
-/// `alt` ("Escala alternativa de medidores") 0, 3 … 30 at the heights the default law puts the levels `meters::ALTERNATE` maps
+/// `alt` ("Alternate meter scale") 0, 3 … 30 at the heights the default law puts the levels `meters::ALTERNATE` maps
 /// them to, with no +3 (spec: ui/settings-choices.md "Miscellaneous: seven more checks, Default template and Startup
 /// project").
 pub fn scale_marks(alt: bool, floor: f32) -> Vec<(&'static str, f32)> {
@@ -233,7 +233,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
 
     let strips = Rect::new(r.x, client.y, r.w - panel_w - 7.0, client.h);
     ui.c.fill_rect(Rect::new(r.x, client.y, r.w - panel_w, client.h), ui.t.s(0x232527));
-    ui.hit(strips, Action::MixerArea, "Mezclador");
+    ui.hit(strips, Action::MixerArea, "Mixer");
     let bottom = r.bottom();
 
     // Header row: "C" (scale) and "M" (master) on a lighter band.
@@ -328,7 +328,7 @@ pub fn paint(ui: &mut Ui, s: &State, r: Rect, f: &FrameInfo) {
     let px = area.x + docks.widths[1] - s.mixer_scroll + 14.0;
     let pb = Rect::new(px - 9.0, ly.y(HANDLE_0DB) - 9.0, 18.0, 18.0);
     if px < area.right() + 10.0 {
-        let hov = ui.hit(pb, Action::Mix(MHit::Add), "Añadir más pistas");
+        let hov = ui.hit(pb, Action::Mix(MHit::Add), "Add more tracks");
         if hov && lemon {
             ui.c.fill_rrect(pb, lk::r_btn(ui.t), ui.t.button_hi);
         } else if hov {
@@ -407,7 +407,7 @@ fn cables(ui: &mut Ui, s: &State, strips: Rect, docks: &Docks, bottom: f32) {
 fn title_tools(ui: &mut Ui, s: &State, r: Rect) {
     let y = r.y + 11.5;
     let ob = Rect::new(r.x + 3.0, y - 9.0, 16.0, 18.0);
-    let hov = ui.hit(ob, Action::Mix(MHit::Options), "Opciones del mezclador");
+    let hov = ui.hit(ob, Action::Mix(MHit::Options), "Mixer options");
     let ink = ui.hover_ink(hov, ob, ui.t.tx(0xc4ccd0), ui.t.tx(0xffffff));
     chevron(ui, r.x + 11.0, y, true, ink);
     // View buttons (multi-touch, waveforms, extra properties, track inspector). Multi-touch and the inspector are not
@@ -418,17 +418,17 @@ fn title_tools(ui: &mut Ui, s: &State, r: Rect) {
     let bg = ui.t.window_title;
     let dim = |c: Color| c.mix(bg, f32::from(crate::app::OFF_VEIL) / 255.0);
     let b = Rect::new(r.x + 37.0 - 9.0, y - 9.0, 18.0, 18.0);
-    ui.off(b, "Control multitáctil");
+    ui.off(b, "Multi-touch control");
     icons::draw(ui.c, Icon::Touch, b.inset(1.0), dim(ui.t.tx(0xc4ccd0)));
     let b = Rect::new(r.x + 61.0 - 9.0, y - 9.0, 18.0, 18.0);
-    let hov = ui.hit(b, Action::Mix(MHit::Waveforms), "Ver formas de onda (Alt+W)");
+    let hov = ui.hit(b, Action::Mix(MHit::Waveforms), "View waveforms (Alt+W)");
     let on = s.mixer.waveforms;
     let ink = if on { ui.t.tx(0xffffff) } else { ui.hover_ink(hov, b, dim(ui.t.tx(0xc4ccd0)).mix(ui.t.tx(0xc4ccd0), 0.5), ui.t.tx(0xffffff)) };
     icons::draw(ui.c, Icon::Plug, b.inset(1.0), ink);
     let (ix, px) = if super::lemon(ui) { (10.0, 16.0) } else { (0.0, 0.0) };
     let extra = Rect::new(r.x + 76.0, y - 9.0, 16.0, 18.0);
-    let hov = ui.hit(extra, Action::Mix(MHit::Extra), "Ver propiedades adicionales de volumen y estéreo");
-    ui.off(Rect::new(r.x + 92.0 + ix, y - 9.0, 15.0, 18.0), "Inspector de pista");
+    let hov = ui.hit(extra, Action::Mix(MHit::Extra), "View extra volume / stereo properties");
+    ui.off(Rect::new(r.x + 92.0 + ix, y - 9.0, 15.0, 18.0), "Track inspector");
     // Bow-tie (stereo) in blue, layout square in orange, then "+" and the view combo.
     let mut g = Glyph::new();
     let cx = r.x + 85.0;
@@ -442,14 +442,14 @@ fn title_tools(ui: &mut Ui, s: &State, r: Rect) {
     ui.c.glyph(dim(ui.t.h(0xf3b234)), &g);
     ui.c.fill_rect(Rect::new(r.x + 101.5 + ix, y - 4.5, 2.0, 9.0), dim(Color::rgb(0xd03a2a)));
     let pb = Rect::new(r.x + 109.0 + px, y - 8.0, 16.0, 16.0);
-    let hov = ui.hit(pb, Action::Mix(MHit::AddAfter), "Añadir pista después de la seleccionada");
+    let hov = ui.hit(pb, Action::Mix(MHit::AddAfter), "Add a new track after the selected track");
     let ink = ui.hover_ink(hov, pb, ui.t.tx(0xc4ccd0), ui.t.tx(0xffffff));
     icons::draw(ui.c, Icon::Plus, Rect::new(r.x + 110.0 + px, y - 7.0, 14.0, 14.0), ink);
     // The combo shows the current layout's name; its hit rect is at least 50 px and grows with a longer name.
     let label = mx::LAYOUTS.get(usize::from(s.mixer.layout)).copied().unwrap_or("Wide");
     let lw = (ui.c.text_width(Font::new(17), label) + 8.0).max(50.0);
     let lb = Rect::new(r.x + 130.0 + px, r.y + 2.0, lw, 20.0);
-    let hov = ui.hit(lb, Action::Mix(MHit::Layout), "Diseño del mezclador");
+    let hov = ui.hit(lb, Action::Mix(MHit::Layout), "Mixer layout");
     let ink = ui.hover_ink(hov, lb, ui.t.tx(0xb8c4cb), ui.t.tx(0xffffff));
     ui.c.text(Font::new(17), r.x + 134.0 + px, r.y + 2.0, ink, label);
 }
@@ -465,7 +465,7 @@ fn shade(c: Color, k: f32) -> Color {
 }
 
 /// One meter bar (spec: ui/mixer.md §9, measured from FL): the colour depends on the height, not on the level: green up
-/// to "Amarillo desde", yellow-orange up to "Rojo desde", red above; each zone is a slight vertical gradient. The outer
+/// to "Yellow from", yellow-orange up to "Red from", red above; each zone is a slight vertical gradient. The outer
 /// columns are darker, the next ones a touch lighter; a 1 px dark cap sits on the top and the peak-hold line is a
 /// 1 px orange line. `ys` maps a level to y; `bottom` is the bar's foot.
 #[allow(clippy::too_many_arguments)]
@@ -655,7 +655,7 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
     }
 
     // Name, rotated, reading upward from the bottom of the meter.
-    let name = track.and_then(|m| m.name.clone()).unwrap_or_else(|| if n == 0 { "Maestro".into() } else { format!("Bus {n}") });
+    let name = track.and_then(|m| m.name.clone()).unwrap_or_else(|| if n == 0 { "Master".into() } else { format!("Bus {n}") });
     let name_c = track
         .and_then(|m| m.color)
         .map(super::rgb)
@@ -692,7 +692,7 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
     }
 
     let enabled = track.is_none_or(|m| m.enabled);
-    ui.hit(Rect::new(kx - 7.0, ly.y(LED_Y) - 7.0, 14.0, 14.0), Action::Mix(MHit::Led(n)), "Silenciar / Solo");
+    ui.hit(Rect::new(kx - 7.0, ly.y(LED_Y) - 7.0, 14.0, 14.0), Action::Mix(MHit::Led(n)), "Mute / solo");
     if track.is_some_and(|m| m.mute_lock) {
         // The mute lock (spec: ui/mixer-selection.md §4): a padlock in the LED's place, green on, grey muted.
         let col = if enabled { ui.t.led(0xa0dd48) } else { ui.t.s(0x7f868a) };
@@ -713,13 +713,13 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
         let top = ly.y(TRACK_Y0);
         let (sep_y, swap_y, ring_y) = (top + SEP_Y - TRACK_Y0, top + SWAP_Y - TRACK_Y0, top + RING_Y - TRACK_Y0);
         let pr = Rect::new(sx - 8.0, sep_y - 8.0, 16.0, 16.0);
-        let hp = ui.hit(pr, Action::Mix(MHit::Polarity(n)), "Invertir polaridad");
+        let hp = ui.hit(pr, Action::Mix(MHit::Polarity(n)), "Reverse polarity");
         let mut g = Glyph::new();
         g.polygon(&[(sx - 5.0, sep_y - 1.5), (sx, sep_y - 6.0), (sx + 5.0, sep_y - 1.5)]);
         g.polygon(&[(sx - 5.0, sep_y + 1.5), (sx, sep_y + 6.0), (sx + 5.0, sep_y + 1.5)]);
         ui.c.glyph(if pol { ui.t.h(0xf3b234) } else if hp { ui.t.tx(0xffffff) } else { ui.t.tx(0xb7c3ca) }, &g);
         let wr = Rect::new(sx - 8.0, swap_y - 8.0, 16.0, 16.0);
-        let hw = ui.hit(wr, Action::Mix(MHit::Swap(n)), "Intercambiar canales izquierdo y derecho");
+        let hw = ui.hit(wr, Action::Mix(MHit::Swap(n)), "Swap left & right channels");
         let mut g = Glyph::new();
         g.polygon(&[(sx - 1.0, swap_y - 6.0), (sx - 7.0, swap_y), (sx - 1.0, swap_y + 6.0)]);
         g.polygon(&[(sx + 1.5, swap_y - 6.0), (sx + 7.5, swap_y), (sx + 1.5, swap_y + 6.0)]);
@@ -751,7 +751,7 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
             ui.c.fill_rect(Rect::new(mx - 1.0, hy, 2.0, track_y1 - hy), ui.t.a(0x8ec63a));
         }
     }
-    let hov = ui.hit(Rect::new(mx - 9.0, ly.y(TRACK_Y0) - 5.0, 18.0, track_y1 - ly.y(TRACK_Y0) + 10.0), Action::Fader(n), mx::level_text("Volumen", f64::from(v)));
+    let hov = ui.hit(Rect::new(mx - 9.0, ly.y(TRACK_Y0) - 5.0, 18.0, track_y1 - ly.y(TRACK_Y0) + 10.0), Action::Fader(n), mx::level_text("Volume", f64::from(v)));
     fader_handle(ui, mx, hy, selected, hov);
 
     // Input pin: not available yet, greyed out. The latency clock under it sets the track latency (right click); the
@@ -764,7 +764,7 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
     g.polygon(&[(sx - 2.5, by - 138.0), (sx + 2.5, by - 138.0), (sx, by - 133.0)]);
     ui.c.glyph(pin_c, &g);
     ui.c.fill_rect(Rect::new(sx - 1.0, by - 145.0, 2.0, 9.0), if master { ui.t.h(0x7a3c08) } else { ui.t.s(0x23272a) });
-    ui.off(Rect::new(sx - 8.0, by - 148.0, 16.0, 18.0), "Entrada de audio de la pista");
+    ui.off(Rect::new(sx - 8.0, by - 148.0, 16.0, 18.0), "Track audio input");
     ui.veil(Rect::new(sx - 9.0, by - 149.0, 18.0, 20.0), body);
     // Orange on the master and on a track with a latency setting (spec: ui/mixer.md §4).
     let lat = track.map_or(0.0, |m| m.latency_out);
@@ -774,7 +774,7 @@ fn strip(ui: &mut Ui, s: &State, n: u16, left: f32, w: f32, bottom: f32, f: &Fra
     let mut g = Glyph::new();
     g.ring(sx, by - 117.0, 6.0, 1.6).rect(sx - 0.7, by - 121.0, 1.4, 4.5).rect(sx - 0.7, by - 117.7, 3.5, 1.4);
     ui.c.glyph(clk, &g);
-    let hint = if armed { format!("Record to: {}", crate::track_rec_ui::armed_file(s, n)) } else { "Preparar grabación en disco".into() };
+    let hint = if armed { format!("Record to: {}", crate::track_rec_ui::armed_file(s, n)) } else { "Arm disk recording".into() };
     let arm = Rect::new(sx - 7.0, by - 107.0, 14.0, 14.0);
     let hov = ui.hit(arm, Action::Mix(MHit::Arm(n)), hint);
     if armed {
@@ -929,10 +929,10 @@ fn slot_panel(ui: &mut Ui, s: &State, r: Rect) {
     let (text, any) = mx::input_label(&s.session, n);
     let combo = Rect::new(r.x + 27.0, r.y + 28.0, 159.0, 23.0);
     if any {
-        let hov = ui.hit(combo, Action::Mix(MHit::Input), "Fuente de entrada de audio");
+        let hov = ui.hit(combo, Action::Mix(MHit::Input), "Audio input source");
         os_ui::kit::combo(ui.c, ui.t, combo, &text, Font::new(17), os_ui::kit::State::hover(hov));
     } else {
-        off_combo(ui, combo, "Fuente de entrada de audio", &text, input_bg);
+        off_combo(ui, combo, "Audio input source", &text, input_bg);
     }
     let clock = Rect::new(r.x + 192.0, r.y + 29.0, 21.0, 21.0);
     let lat = mx::track(&s.session, n).map_or(0.0, |m| m.latency_in);
@@ -1053,7 +1053,7 @@ fn slot_panel(ui: &mut Ui, s: &State, r: Rect) {
     }
     let ly = eq.bottom() + 8.0;
     if knobs {
-        ui.c.text(Font::new(17), r.x + 4.0, ly, ui.t.tx(0xa9b2b7), "Ecualizador");
+        ui.c.text(Font::new(17), r.x + 4.0, ly, ui.t.tx(0xa9b2b7), "Equalizer");
     }
     for row in 0..2 {
         if !knobs {
@@ -1095,7 +1095,7 @@ fn slot_panel(ui: &mut Ui, s: &State, r: Rect) {
     g.erase(false).polygon(&[(r.x + 11.0, b - 20.5), (r.x + 16.0, b - 20.5), (r.x + 21.0, b - 16.0), (r.x + 16.0, b - 11.5), (r.x + 11.0, b - 11.5)]);
     ui.c.glyph(ui.t.tx(0xc4ccd0), &g);
     let out = Rect::new(r.x + 26.0, b - 28.0, 189.0, 24.0);
-    let hov = ui.hit(out, Action::Mix(MHit::Output), "Destino de salida de audio");
+    let hov = ui.hit(out, Action::Mix(MHit::Output), "Audio output target");
     os_ui::kit::combo(ui.c, ui.t, out, &mx::output_label(&s.session, n), Font::new(17), os_ui::kit::State::hover(hov));
 }
 

@@ -62,7 +62,7 @@ pub fn base_w(s: &State) -> f32 {
 }
 
 /// Smallest width (Lemon Studio's; FL's is 4 steps, §5): four beats of the project's signature, and never under the
-/// default 16 steps, below which the title bar's right group runs into the speaker and the "Panel de instrumentos" title.
+/// default 16 steps, below which the title bar's right group runs into the speaker and the "Instrument rack" title.
 pub fn min_w(s: &State) -> f32 {
     let steps = (4 * rk::beat_steps(&s.session)).max(16);
     base_w(s) + STEP_W * (steps - 1) as f32
@@ -271,7 +271,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
         ui.c.fill_rect(body, t.window_body);
         ui.c.fill_rect(Rect::new(body.x, body.y, body.w, 1.0), t.window_title_hi);
     }
-    ui.hit(win, Action::RackArea, "Panel de instrumentos");
+    ui.hit(win, Action::RackArea, "Instrument rack");
     let bar = Rect::span(x + 1.0, x + w - 1.0, y + 1.0, y + 29.0);
     ui.hit(bar, Action::WinDrag(Win::ChannelRack), "Instrument rack - drag to move");
     title_bar(ui, s, win, c, f);
@@ -415,7 +415,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
         // Activity / select slot (§8, §16).
         let slot = Rect::span(x + c.slot_x, x + c.slot_x + 6.0, ry + 2.0, ry + 24.0);
         let sel_hit = Rect::span(x + c.slot_x - 4.0, x + c.slot_x + 10.0, ry, ry + 26.0);
-        ui.hit(sel_hit, Action::RackSelect(i), "Seleccionar (arriba/abajo)");
+        ui.hit(sel_hit, Action::RackSelect(i), "Select (Up/Down)");
         ui.live(Live::Sounding, slot);
         let sounding = f.playing && !f.paused && f.sounding.iter().any(|&(n, _)| n == ch.index) && ch.enabled;
         if lemon {
@@ -476,7 +476,7 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
                 ui.c.fill_rect_gradient(lb.inset(1.0), t.rack_row_box.shade(-0.04), t.rack_row_box, 2.5);
             }
             let tc = if !has { t.text_dim.shade(-0.3) } else if lhov { t.glyph } else { t.text_dim.shade(0.08) };
-            // Advanced looping's words ("Pulso") take a smaller font to fit.
+            // Advanced looping's words ("Beat") take a smaller font to fit.
             let txt = rk::loop_box_text(&s.session, i);
             let font = if rk::advanced(&s.session) { Font::new(10) } else { Font::new(13) };
             ui.c.text_center(font, lb, tc, &txt);
@@ -524,9 +524,9 @@ pub fn paint(ui: &mut Ui, s: &State, f: &FrameInfo) {
 
     // Resize zones: right edge, bottom edge, corner (§5).
     let (r, b) = (win.right(), win.bottom());
-    ui.hit(Rect::span(r - 3.0, r + 4.0, y + 29.0, b - 8.0), Action::RackResize(EDGE_RIGHT), "Arrastrar para cambiar tamaño");
-    ui.hit(Rect::span(x, r - 8.0, b - 3.0, b + 4.0), Action::RackResize(EDGE_BOTTOM), "Arrastrar para cambiar tamaño");
-    ui.hit(Rect::span(r - 10.0, r + 4.0, b - 10.0, b + 4.0), Action::RackResize(EDGE_RIGHT | EDGE_BOTTOM), "Arrastrar para cambiar tamaño");
+    ui.hit(Rect::span(r - 3.0, r + 4.0, y + 29.0, b - 8.0), Action::RackResize(EDGE_RIGHT), "Drag to resize");
+    ui.hit(Rect::span(x, r - 8.0, b - 3.0, b + 4.0), Action::RackResize(EDGE_BOTTOM), "Drag to resize");
+    ui.hit(Rect::span(r - 10.0, r + 4.0, b - 10.0, b + 4.0), Action::RackResize(EDGE_RIGHT | EDGE_BOTTOM), "Drag to resize");
 
     graph_editor(ui, s, sx, first_step, steps_shown);
 }
@@ -536,7 +536,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
     let t = ui.t;
     let lemon = super::lemon(ui);
     let (x, y, r) = (win.x, win.y, win.right());
-    let ohov = ui.hit(Rect::new(x + 8.0, y + 6.0, 16.0, 17.0), Action::RackOptions, "Opciones del canal");
+    let ohov = ui.hit(Rect::new(x + 8.0, y + 6.0, 16.0, 17.0), Action::RackOptions, "Channel options");
     ui.c.fill_polygon(&[(x + 14.0, y + 10.5), (x + 18.5, y + 14.0), (x + 14.0, y + 17.5)], if ohov { ui.t.tx(0xffffff) } else { ui.t.tx(0xc2c8cc) });
     // Loop starter: not available yet, greyed out.
     let sw = Rect::new(x + 34.0, y + 6.0, 16.0, 16.0);
@@ -555,9 +555,9 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
         ui.c.fill_rect(Rect::span(cf.x, cf.right(), cf.y + 1.0 + cf.h / 2.0, cf.bottom()), ui.t.s(0x1b1c1d));
     }
     let label = match rk::filter(&s.session.project) {
-        rk::Filter::All => "Todos".to_string(),
-        rk::Filter::Group(g) => rk::groups(&s.session.project).get(g).map_or("Todos".to_string(), |g| g.name.clone()),
-        rk::Filter::Unsorted => "Sin ordenar".to_string(),
+        rk::Filter::All => "All".to_string(),
+        rk::Filter::Group(g) => rk::groups(&s.session.project).get(g).map_or("All".to_string(), |g| g.name.clone()),
+        rk::Filter::Unsorted => "Unsorted".to_string(),
     };
     let lf = Font::new(17);
     let label = shorten(ui, lf, &label, combo.w - 18.0);
@@ -577,9 +577,9 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
     let sc = if pat_playing { ui.t.h(0xffa53a) } else if shov { ui.t.tx(0xffffff) } else { t.glyph };
     icons::draw(ui.c, Icon::Speaker, Rect::new(x + 215.0 + c.dx, y + 7.0, 15.0, 15.0), sc);
     ui.c.push_clip(Rect::span(x + 236.0 + c.dx, r - 165.0, y, y + 29.0));
-    // The window's name; "Instrumentos" where the full one does not fit before the swing knob.
+    // The window's name; "Instruments" where the full one does not fit before the swing knob.
     let (tf, tx) = (Font::new(17), x + 236.0 + c.dx);
-    let name = if tx + ui.c.text_width(tf, "Panel de instrumentos") <= r - 165.0 { "Panel de instrumentos" } else { "Instrumentos" };
+    let name = if tx + ui.c.text_width(tf, "Instrument rack") <= r - 165.0 { "Instrument rack" } else { "Instruments" };
     ui.c.text(tf, tx, y + 5.0, t.text, name);
     ui.c.pop_clip();
     // Swing knob with its halo (§7); a non-zero swing draws an orange arc.
@@ -596,7 +596,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
     super::ball_knob(ui, kx, y + 14.5, 9.0, swing);
     // Pattern length box (§7): "···" = Auto, else the length in steps.
     let bx = Rect::span(r - 132.0, r - 100.0, y + 4.0, y + 26.0);
-    let bhov = ui.hit(bx, Action::RackLen, "Duración del patrón");
+    let bhov = ui.hit(bx, Action::RackLen, "Pattern length");
     if lemon {
         lk::small_box(ui.c, t, bx, ui.t.s(0x35393b), bhov);
     } else {
@@ -615,7 +615,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
     spin_mark(ui, r - 104.0, y + 15.0, ui.t.s(0x6f7476));
     // Loop mode (§7, §15): green outline when on.
     let lr = Rect::new(r - 90.5, y + 5.0, 19.0, 19.0);
-    let lhov = ui.hit(lr, Action::RackLoop, "Modo de bucle");
+    let lhov = ui.hit(lr, Action::RackLoop, "Loop mode");
     let green = ui.t.a(0x8fd14a);
     if lemon {
         // Lemon: toggles are lit rounded squares with dark glyphs.
@@ -689,7 +689,7 @@ fn title_bar(ui: &mut Ui, s: &State, win: Rect, c: Cols, f: &FrameInfo) {
         }
     }
     let close = Rect::new(r - 22.0, y + 6.0, 16.0, 16.0);
-    let hov = super::close_button(ui, close, close, Action::CloseWin(Win::ChannelRack), "Cerrar");
+    let hov = super::close_button(ui, close, close, Action::CloseWin(Win::ChannelRack), "Close");
     icons::draw(ui.c, Icon::Close, close.inset(1.5), if hov { ui.t.tx(0xffffff) } else { t.glyph });
 }
 
@@ -763,7 +763,7 @@ fn graph_editor(ui: &mut Ui, s: &State, sx: f32, first: u32, shown: u32) {
     ui.c.pop_clip();
     let hint = match ch {
         Some(_) => format!("Step parameters: {} - click / drag to set (left or right button)", tab.label()),
-        None => "Parámetros de paso".into(),
+        None => "Step parameters".into(),
     };
     ui.hit(bars, Action::RackGraphArea, hint);
     // Tab row.
@@ -866,7 +866,7 @@ fn spin_mark(ui: &mut Ui, x: f32, cy: f32, c: Color) {
 fn add_button(ui: &mut Ui, x: f32, w: f32, bottom: f32) {
     let t = ui.t;
     let area = Rect::span(x + 2.0, x + w, bottom - 26.0, bottom - 5.0);
-    let hov = ui.hit(area, Action::RackAdd, "Añadir canal");
+    let hov = ui.hit(area, Action::RackAdd, "Add a channel");
     let (cx, cy) = ((x + w / 2.0 + 1.5).round() + 0.5, bottom - 15.5);
     let c = if hov { ui.t.h(0xffc63b) } else { ui.t.tx(0xd4dade) };
     let lemon = super::lemon(ui);
@@ -883,7 +883,7 @@ fn add_button(ui: &mut Ui, x: f32, w: f32, bottom: f32) {
 }
 
 pub fn insert_name(track: u16) -> String {
-    if track == 0 { "Maestro".into() } else { format!("Bus {track}") }
+    if track == 0 { "Master".into() } else { format!("Bus {track}") }
 }
 
 /// The Advanced fill dialog (§22), drawn above everything while open.
@@ -898,13 +898,13 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     let font = Font::new(14);
     // Title bar.
     ui.c.fill_rect(Rect::new(r.x + 1.0, r.y + 1.0, r.w - 2.0, 26.0), t.window_title_hi.shade(-0.05));
-    ui.c.text_mid(Font::new(15), r.x + 10.0, r.y + 14.0, t.text, "Relleno avanzado");
+    ui.c.text_mid(Font::new(15), r.x + 10.0, r.y + 14.0, t.text, "Advanced fill");
     let close = Rect::new(r.right() - 22.0, r.y + 6.0, 16.0, 16.0);
-    let hov = super::close_button(ui, close, close, Action::RackFill(FillHit::Close), "Cerrar");
+    let hov = super::close_button(ui, close, close, Action::RackFill(FillHit::Close), "Close");
     icons::draw(ui.c, Icon::Close, close.inset(1.5), if hov { ui.t.tx(0xffffff) } else { t.glyph });
     // Preview row: the channel.
     let name = s.session.project.channels.get(fd.row).map(|c| c.name.clone().unwrap_or_else(|| format!("Channel {}", c.index + 1))).unwrap_or_default();
-    ui.c.text(font, r.x + 12.0, r.y + 34.0, t.text_dim, "Vista previa");
+    ui.c.text(font, r.x + 12.0, r.y + 34.0, t.text_dim, "Preview");
     ui.c.fill_polygon(&[(r.x + 70.0, r.y + 38.0), (r.x + 75.0, r.y + 42.0), (r.x + 70.0, r.y + 46.0)], t.glyph);
     ui.c.text_clip(font, r.x + 82.0, r.y + 34.0, r.w - 94.0, t.text, &name);
     // Ring of steps.
@@ -937,7 +937,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
         }
     }
     // Centre: rotation.
-    for (d, label, dx) in [(-1, "Girar a la izquierda", -22.0), (1, "Girar a la derecha", 6.0)] {
+    for (d, label, dx) in [(-1, "Rotate left", -22.0), (1, "Rotate right", 6.0)] {
         let br = Rect::new(cx + dx, cy - 8.0, 16.0, 16.0);
         let hov = ui.hit(br, Action::RackFill(FillHit::Rotate(d)), label);
         let dir = if d < 0 { os_ui::kit::Dir::Left } else { os_ui::kit::Dir::Right };
@@ -946,7 +946,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     ui.c.text_center(Font::new(11), Rect::new(cx - 20.0, cy + 10.0, 40.0, 14.0), t.text_dim, &format!("{}", fd.rotate));
     // Buttons: random, reset.
     let by = r.y + 296.0;
-    for (i, (label, hit)) in [("Aleatorio", FillHit::Random), ("Restablecer", FillHit::Reset)].into_iter().enumerate() {
+    for (i, (label, hit)) in [("Random", FillHit::Random), ("Reset", FillHit::Reset)].into_iter().enumerate() {
         let br = Rect::new(r.x + 12.0 + i as f32 * 84.0, by, 76.0, 22.0);
         let hov = ui.hit(br, Action::RackFill(hit), label);
         os_ui::kit::button(ui.c, t, br, os_ui::kit::State::hover(hov));
@@ -955,12 +955,12 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     // Sequence group.
     let gy = r.y + 330.0;
     ui.c.fill_rect(Rect::new(r.x + 8.0, gy, r.w - 16.0, 18.0), t.menu_pop_head);
-    ui.c.text(Font::new(12), r.x + 12.0, gy + 2.0, t.menu_pop_head_text, "Secuencia");
+    ui.c.text(Font::new(12), r.x + 12.0, gy + 2.0, t.menu_pop_head_text, "Sequence");
     let rows: [(&str, String, Option<FillHit>, Option<(FillHit, FillHit)>); 3] = [
-        ("Tipo de relleno", fd.kind.label().to_string(), Some(FillHit::Type), None),
-        ("Longitud de secuencia", fd.len.to_string(), None, Some((FillHit::Len(-1), FillHit::Len(1)))),
+        ("Fill type", fd.kind.label().to_string(), Some(FillHit::Type), None),
+        ("Sequence length", fd.len.to_string(), None, Some((FillHit::Len(-1), FillHit::Len(1)))),
         (
-            if fd.kind == FillType::Euclid { "Cantidad de pasos" } else { "Intervalo" },
+            if fd.kind == FillType::Euclid { "Step count" } else { "Interval" },
             if fd.kind == FillType::Manual { "---".into() } else { fd.amount.to_string() },
             None,
             (fd.kind != FillType::Manual).then_some((FillHit::Amount(-1), FillHit::Amount(1))),
@@ -971,7 +971,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
         ui.c.text(font, r.x + 14.0, ry + 2.0, t.text_dim, label);
         let vb = Rect::new(r.x + 140.0, ry, 90.0, 21.0);
         let hov = match click {
-            Some(h) => ui.hit(vb, Action::RackFill(h), "Clic para cambiar"),
+            Some(h) => ui.hit(vb, Action::RackFill(h), "Click to change"),
             None => false,
         };
         os_ui::kit::sunken(ui.c, t, vb, if hov { t.tempo_box.shade(0.08) } else { t.tempo_box });
@@ -979,7 +979,7 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
         if let Some((dn, up)) = arrows {
             for (j, h) in [dn, up].into_iter().enumerate() {
                 let ar = Rect::new(vb.right() + 4.0 + j as f32 * 18.0, ry + 2.0, 16.0, 17.0);
-                let hov = ui.hit(ar, Action::RackFill(h), if j == 0 { "Menos" } else { "Más" });
+                let hov = ui.hit(ar, Action::RackFill(h), if j == 0 { "Less" } else { "More" });
                 let dir = if j == 0 { os_ui::kit::Dir::Left } else { os_ui::kit::Dir::Right };
                 os_ui::kit::arrow_button(ui.c, t, ar, dir, os_ui::kit::State::hover(hov));
             }
@@ -989,5 +989,5 @@ pub fn paint_fill(ui: &mut Ui, s: &State) {
     let ar = Rect::new(r.right() - 92.0, r.bottom() - 32.0, 80.0, 24.0);
     let hov = ui.hit(ar, Action::RackFill(FillHit::Accept), "Write the sequence to the channel's steps (Enter)");
     os_ui::kit::button(ui.c, t, ar, os_ui::kit::State::hover(hov));
-    ui.c.text_center(font, ar, t.text, "Aceptar");
+    ui.c.text_center(font, ar, t.text, "Accept");
 }
