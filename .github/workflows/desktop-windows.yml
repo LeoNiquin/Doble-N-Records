@@ -48,7 +48,7 @@ jobs:
         run: npm install
 
       - name: Build Windows installer and portable executable
-        run: npx electron-builder --win nsis portable --x64
+        run: npx electron-builder --win nsis portable --x64 --publish never
 
       - name: Upload Windows DAW
         uses: actions/upload-artifact@v4
