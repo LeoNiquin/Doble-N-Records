@@ -32,7 +32,6 @@ async function scanPlugins(folderPath = "") {
     const rows = stdout.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
     const plugins = rows.filter(row => row.type === "plugin");
     const warnings = rows.filter(row => row.type === "scan-warning").map(row => row.message).filter(Boolean);
-    approvedPlugins.clear();
     for (const plugin of plugins) approvedPlugins.add(plugin.path + "|" + plugin.classId);
     return { ok: true, plugins, warnings, summary: rows.find(row => row.type === "scan-complete") || {} };
   } catch (error) {
