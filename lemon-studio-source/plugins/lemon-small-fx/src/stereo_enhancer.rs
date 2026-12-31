@@ -47,6 +47,7 @@ const CONTROLS: [Control; 6] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Stereo Enhancer",
     word: "STEREO ENHANCER",
     about: "Doble N Records stereo enhancer",
     settings: &SETTINGS,
