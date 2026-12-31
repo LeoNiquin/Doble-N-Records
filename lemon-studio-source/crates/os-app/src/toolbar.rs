@@ -315,8 +315,17 @@ impl Layout {
     }
 
     /// The layout kept in `settings.txt`; the classic one when there is none or it cannot be read.
+    /// Caption controls stay at the far right, including layouts saved by earlier builds.
     pub fn load() -> Layout {
-        crate::settings_file::get(KEY).and_then(|v| Layout::parse(&v)).unwrap_or_else(Layout::classic)
+        let mut layout = crate::settings_file::get(KEY).and_then(|v| Layout::parse(&v)).unwrap_or_else(Layout::classic);
+        for row in &mut layout.rows {
+            row.retain(|p| *p != Panel::Caption);
+        }
+        if layout.rows.is_empty() {
+            layout.rows.push(Vec::new());
+        }
+        layout.rows[0].push(Panel::Caption);
+        layout
     }
 
     /// Keeps the layout for the next start.
