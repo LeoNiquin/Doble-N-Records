@@ -306,6 +306,12 @@ impl Module {
                         }
                     }
                 }
+                // Waves' WaveShell is a container module, not a usable effect itself. Keep the
+                // individual Waves classes returned by the same factory, but never list the
+                // WaveShell wrapper as a plugin in the browser or plugin manager.
+                if name.to_ascii_lowercase().contains("waveshell") {
+                    continue;
+                }
                 let features: Vec<String> = subcats.split('|').filter(|s| !s.is_empty()).map(str::to_owned).collect();
                 m.plugins.push(Descriptor {
                     format: os_host::Format::Vst3,
