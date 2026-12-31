@@ -60,6 +60,10 @@ async function testPlugin(request) {
   }
 }
 
+ipcMain.handle("niq-window:minimize", event => { const win = BrowserWindow.fromWebContents(event.sender); if (win && !win.isDestroyed()) win.minimize(); return true; });
+ipcMain.handle("niq-window:toggle-maximize", event => { const win = BrowserWindow.fromWebContents(event.sender); if (!win || win.isDestroyed()) return false; if (win.isMaximized()) win.unmaximize(); else win.maximize(); return win.isMaximized(); });
+ipcMain.handle("niq-window:close", event => { const win = BrowserWindow.fromWebContents(event.sender); if (win && !win.isDestroyed()) win.close(); return true; });
+
 ipcMain.handle("niq-vst3:scan", (_event, folderPath) => scanPlugins(folderPath));
 ipcMain.handle("niq-vst3:choose-folder", async () => {
   const result = await dialog.showOpenDialog({ properties: ["openDirectory"], title: "Elige la carpeta donde están tus plugins VST3" });
@@ -123,7 +127,7 @@ function startWebBridge() {
 
 function createWindow() {
   const win = new BrowserWindow({
-    frame: true,
+    frame: false,
     width: 1500, height: 940, minWidth: 1050, minHeight: 700,
     backgroundColor: "#090b12", title: "Estudio de Grabaciones Doble N Records",
     autoHideMenuBar: true,
