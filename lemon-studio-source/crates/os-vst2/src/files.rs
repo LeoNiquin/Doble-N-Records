@@ -54,6 +54,21 @@ pub fn standard_dirs() -> Vec<PathBuf> {
         if v.is_empty() {
             v.extend(first);
         }
+        // Waves installs its VST2 shell DLLs in versioned folders outside the
+        // usual VSTPlugins locations. Include both 64-bit and 32-bit roots so
+        // the existing PE/bridge checks can decide which modules are loadable.
+        for root in [program_files, program_files_x86].into_iter().flatten() {
+            let waves = root.join("Waves");
+            if let Ok(entries) = std::fs::read_dir(&waves) {
+                let mut shells: Vec<PathBuf> = entries.flatten().map(|e| e.path())
+                    .filter(|p| p.is_dir() && p.file_name().is_some_and(|n| {
+                        n.to_string_lossy().to_ascii_lowercase().starts_with("waveshells v")
+                    }))
+                    .collect();
+                shells.sort();
+                v.extend(shells);
+            }
+        }
     }
     #[cfg(target_os = "macos")]
     {
