@@ -34,6 +34,7 @@ const CONTROLS: [Control; 2] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Soft Clipper",
     word: "SOFT CLIPPER",
     about: "Doble N Records soft clipper",
     settings: &SETTINGS,
