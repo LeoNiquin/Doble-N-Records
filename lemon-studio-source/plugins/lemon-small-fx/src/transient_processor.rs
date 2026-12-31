@@ -67,6 +67,7 @@ const CONTROLS: [Control; 9] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Transient Processor",
     word: "TRANSIENT PROCESSOR",
     about: "Doble N Records transient processor",
     settings: &SETTINGS,
