@@ -100,7 +100,6 @@ const CONTROLS: [Control; 12] = [
 pub const SPEC: &Spec = &Spec {
     about: "Lemon Studio's peak controller",
     word: "PEAK CONTROLLER",
-    about: "Doble N Records peak controller",
     settings: &SETTINGS,
     version: None,
     any_version: false,
