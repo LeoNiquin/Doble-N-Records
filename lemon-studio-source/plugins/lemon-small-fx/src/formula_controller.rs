@@ -68,7 +68,6 @@ const CONTROLS: [Control; 4] = [
 pub const SPEC: &Spec = &Spec {
     about: "Lemon Studio's formula controller",
     word: "FORMULA CONTROLLER",
-    about: "Doble N Records formula controller",
     settings: &SETTINGS,
     version: Some(VERSION),
     any_version: false,
