@@ -165,7 +165,6 @@ const CONTROLS: [Control; 17] = [
 pub const SPEC: &Spec = &Spec {
     about: "Lemon Studio's vocoder",
     word: "VOCODER",
-    about: "Doble N Records vocoder",
     settings: &SETTINGS,
     version: None,
     any_version: false,
