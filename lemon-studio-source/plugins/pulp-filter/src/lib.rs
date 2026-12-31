@@ -195,7 +195,7 @@ impl PulpFilter {
 }
 
 impl Plugin for PulpFilter {
-    const NAME: &'static str = "Pulp Filter";
+    const NAME: &'static str = "Lemon Pulp Filter";
     const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
