@@ -487,7 +487,7 @@ impl Tesla {
 }
 
 impl Plugin for Tesla {
-    const NAME: &'static str = "Tesla";
+    const NAME: &'static str = "Lemon Tesla";
     const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
