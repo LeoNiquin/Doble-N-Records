@@ -609,7 +609,7 @@ pub fn sweep(
             });
         }
     });
-    Cache { version: 5, files: results.into_inner().unwrap_or_default().into_iter().flatten().collect() }
+    Cache { version: 6, files: results.into_inner().unwrap_or_default().into_iter().flatten().collect() }
 }
 
 /// What changed between two scans (§4 "Results").
