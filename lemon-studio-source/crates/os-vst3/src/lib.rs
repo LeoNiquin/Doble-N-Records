@@ -306,7 +306,7 @@ impl Module {
                     continue;
                 }
                 let category = if f3_ok {
-                    from_utf16(&cw.category)
+                    c_arr(&cw.category)
                 } else if f2_ok {
                     c_arr(&c2.category)
                 } else {
