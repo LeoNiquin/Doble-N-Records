@@ -80,7 +80,6 @@ const CONTROLS: [Control; 7] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's stereo shaper";
     word: "STEREO SHAPER",
     about: "Doble N Records stereo shaper",
     settings: &SETTINGS,
