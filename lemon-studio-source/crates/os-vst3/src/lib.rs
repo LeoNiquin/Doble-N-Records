@@ -278,33 +278,43 @@ impl Module {
             let f2 = factory.cast::<dyn IPluginFactory2>();
             let f3 = factory.cast::<dyn IPluginFactory3>();
             for i in 0..factory.count_classes() {
+                // Some shell factories (including Waves WaveShell) expose complete class
+                // metadata through Factory2/Factory3 even when the legacy Factory call fails
+                // or returns an empty category. Query every supported metadata interface
+                // before deciding whether this class is an audio plug-in.
                 let mut ci: PClassInfo = std::mem::zeroed();
-                if factory.get_class_info(i, &mut ci) != kResultOk || c_arr(&ci.category) != "Audio Module Class" {
+                let base_ok = factory.get_class_info(i, &mut ci) == kResultOk;
+                let mut c2: PClassInfo2 = std::mem::zeroed();
+                let f2_ok = f2.as_ref().is_some_and(|f| f.get_class_info2(i, &mut c2) == kResultOk);
+                let mut cw: PClassInfoW = std::mem::zeroed();
+                let f3_ok = f3.as_ref().is_some_and(|f| f.get_class_info_unicode(i, &mut cw) == kResultOk);
+
+                let category = if base_ok { c_arr(&ci.category) } else { String::new() };
+                let category = if category.is_empty() && f2_ok { c_arr(&c2.category) } else { category };
+                let category = if category.is_empty() && f3_ok { c_arr(&cw.category) } else { category };
+                if category != "Audio Module Class" || (!base_ok && !f2_ok && !f3_ok) {
                     continue;
                 }
-                let (mut name, mut vendor, mut version, mut subcats) = (c_arr(&ci.name), fvendor.clone(), String::new(), String::new());
-                if let Some(f2) = &f2 {
-                    let mut c2: PClassInfo2 = std::mem::zeroed();
-                    if f2.get_class_info2(i, &mut c2) == kResultOk {
-                        subcats = c_arr(&c2.subcategories);
-                        version = c_arr(&c2.version);
-                        if c2.vendor[0] != 0 {
-                            vendor = c_arr(&c2.vendor);
-                        }
-                    }
+
+                let cid = if base_ok { ci.cid } else if f2_ok { c2.cid } else { cw.cid };
+                let mut name = if base_ok { c_arr(&ci.name) } else { String::new() };
+                let mut vendor = fvendor.clone();
+                let mut version = String::new();
+                let mut subcats = String::new();
+                if f2_ok {
+                    if name.is_empty() { name = c_arr(&c2.name); }
+                    subcats = c_arr(&c2.subcategories);
+                    version = c_arr(&c2.version);
+                    if c2.vendor[0] != 0 { vendor = c_arr(&c2.vendor); }
                 }
-                if let Some(f3) = &f3 {
-                    let mut cw: PClassInfoW = std::mem::zeroed();
-                    if f3.get_class_info_unicode(i, &mut cw) == kResultOk {
-                        let n = from_utf16(&cw.name);
-                        if !n.is_empty() {
-                            name = n;
-                        }
-                        let v = from_utf16(&cw.vendor);
-                        if !v.is_empty() {
-                            vendor = v;
-                        }
-                    }
+                if f3_ok {
+                    let n = from_utf16(&cw.name);
+                    if !n.is_empty() { name = n; }
+                    let v = from_utf16(&cw.vendor);
+                    if !v.is_empty() { vendor = v; }
+                    let ver = from_utf16(&cw.version);
+                    if !ver.is_empty() { version = ver; }
+                    if subcats.is_empty() { subcats = c_arr(&cw.subcategories); }
                 }
                 // Waves' WaveShell is a container module, not a usable effect itself. Keep the
                 // individual Waves classes returned by the same factory, but never list the
@@ -315,7 +325,7 @@ impl Module {
                 let features: Vec<String> = subcats.split('|').filter(|s| !s.is_empty()).map(str::to_owned).collect();
                 m.plugins.push(Descriptor {
                     format: os_host::Format::Vst3,
-                    id: fuid_string(&ci.cid),
+                    id: fuid_string(&cid),
                     name,
                     vendor,
                     version,
@@ -323,7 +333,7 @@ impl Module {
                     features,
                     path: path.to_path_buf(),
                 });
-                m.classes.push(ci.cid);
+                m.classes.push(cid);
             }
             m.factory = Some(factory);
             Ok(Arc::new(m))
