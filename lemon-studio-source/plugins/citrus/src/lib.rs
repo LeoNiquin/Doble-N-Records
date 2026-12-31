@@ -312,7 +312,7 @@ impl CitrusPlugin {
 }
 
 impl Plugin for CitrusPlugin {
-    const NAME: &'static str = "Citrus";
+    const NAME: &'static str = "Lemon Citrus";
     const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
