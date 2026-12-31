@@ -34,7 +34,6 @@ const CONTROLS: [Control; 2] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's soft clipper";
     word: "SOFT CLIPPER",
     about: "Doble N Records soft clipper",
     settings: &SETTINGS,
