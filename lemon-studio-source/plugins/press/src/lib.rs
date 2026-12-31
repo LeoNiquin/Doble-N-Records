@@ -177,7 +177,7 @@ impl Press {
 }
 
 impl Plugin for Press {
-    const NAME: &'static str = "Lemon Press";
+    const NAME: &'static str = "Press";
     const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
