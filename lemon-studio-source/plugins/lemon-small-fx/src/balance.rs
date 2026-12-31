@@ -35,7 +35,6 @@ const CONTROLS: [Control; 2] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's balance";
     word: "BALANCE",
     about: "Doble N Records balance",
     settings: &SETTINGS,
