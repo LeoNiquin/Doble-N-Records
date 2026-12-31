@@ -305,23 +305,22 @@ impl Module {
                 if !base_ok && !f2_ok && !f3_ok {
                     continue;
                 }
-                let category = if f3_ok {
-                    c_arr(&cw.category)
-                } else if f2_ok {
-                    c_arr(&c2.category)
+                // Some multi-plug-in shells expose different category metadata through
+                // Factory1/2/3. Select a successful Audio Module Class record rather
+                // than letting a newer but non-audio wrapper record hide the real class.
+                let (cid, name) = if f3_ok && c_arr(&cw.category) == "Audio Module Class" {
+                    (cw.cid, from_utf16(&cw.name))
+                } else if f2_ok && c_arr(&c2.category) == "Audio Module Class" {
+                    (c2.cid, c_arr(&c2.name))
+                } else if base_ok && c_arr(&ci.category) == "Audio Module Class" {
+                    (ci.cid, c_arr(&ci.name))
                 } else {
-                    c_arr(&ci.category)
-                };
-                if category != "Audio Module Class" {
                     continue;
-                }
-
-                let cid = if f3_ok { cw.cid } else if f2_ok { c2.cid } else { ci.cid };
+                };
                 if !seen_classes.insert((m.path.clone(), cid.data)) {
                     continue;
                 }
-                // Use the real class name from the same metadata record that supplied its CID.
-                let mut name = if f3_ok { from_utf16(&cw.name) } else if f2_ok { c_arr(&c2.name) } else { c_arr(&ci.name) };
+                // Keep the name paired with the metadata record that supplied its CID.
                 let mut vendor = fvendor.clone();
                 let mut version = String::new();
                 let mut subcats = String::new();
