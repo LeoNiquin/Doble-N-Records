@@ -317,15 +317,8 @@ impl Layout {
     /// The layout kept in `settings.txt`; the classic one when there is none or it cannot be read.
     /// Caption controls stay at the far right, including layouts saved by earlier builds.
     pub fn load() -> Layout {
-        let mut layout = crate::settings_file::get(KEY).and_then(|v| Layout::parse(&v)).unwrap_or_else(Layout::classic);
-        for row in &mut layout.rows {
-            row.retain(|p| *p != Panel::Caption);
-        }
-        if layout.rows.is_empty() {
-            layout.rows.push(Vec::new());
-        }
-        layout.rows[0].push(Panel::Caption);
-        layout
+        let layout = crate::settings_file::get(KEY).and_then(|v| Layout::parse(&v)).unwrap_or_else(Layout::classic);
+        caption_right(layout)
     }
 
     /// Keeps the layout for the next start.
@@ -351,6 +344,18 @@ impl Layout {
     pub fn factory(&self) -> Option<usize> {
         PRESETS.iter().position(|p| p.layout() == *self)
     }
+}
+
+/// Moves the window caption controls to the end of the first toolbar row.
+fn caption_right(mut layout: Layout) -> Layout {
+    for row in &mut layout.rows {
+        row.retain(|p| *p != Panel::Caption);
+    }
+    if layout.rows.is_empty() {
+        layout.rows.push(Vec::new());
+    }
+    layout.rows[0].push(Panel::Caption);
+    layout
 }
 
 /// A panel as laid out: its row, its index in the row, its left edge and width (band px).
@@ -662,6 +667,17 @@ mod tests {
             }
         }
         assert_eq!((Panel::at_home(100.0, 20.0), Panel::at_home(837.0, 75.0), Panel::at_home(4.0, 78.0)), (Some(Panel::Hint), Some(Panel::Pattern), Some(Panel::Menu)));
+    }
+
+    #[test]
+    fn loaded_layout_keeps_caption_controls_at_the_far_right() {
+        let layout = Layout {
+            rows: vec![vec![Caption, Hint, Transport], vec![Menu, Caption, Tools]],
+            logo: false,
+        };
+        let layout = caption_right(layout);
+        assert_eq!(layout.rows[0], vec![Hint, Transport, Caption]);
+        assert_eq!(layout.rows[1], vec![Menu, Tools]);
     }
 
     #[test]
