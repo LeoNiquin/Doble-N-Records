@@ -35,6 +35,7 @@ const CONTROLS: [Control; 2] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Balance",
     word: "BALANCE",
     about: "Doble N Records balance",
     settings: &SETTINGS,
