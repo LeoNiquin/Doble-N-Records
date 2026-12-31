@@ -170,20 +170,15 @@ fn unsupported(path: &Path, format: Format) -> Option<String> {
     }
 }
 
-/// Invalidates only the cached Waves V15 WaveShell result after the host's WaveShell enumeration fix.
-/// Other Waves versions and all unrelated plugin scan results remain cached.
-fn refresh_waveshell15_cache(mut old: Cache) -> Cache {
-    if old.version < 3 {
+/// Invalidates cached Waves WaveShell results after the host's shell-enumeration fix.
+/// Every Waves version is rescanned so individual Waves classes replace any previously cached wrapper entry.
+/// Unrelated plugin scan results remain cached.
+fn refresh_waveshell_cache(mut old: Cache) -> Cache {
+    if old.version < 4 {
         old.files.retain(|file| {
-            if file.format != Format::Vst3.as_str() {
-                return true;
-            }
-            let path = file.path.to_ascii_lowercase();
-            let is_waveshell = path.contains("waveshell");
-            let is_v15 = path.contains("waveshells v15") || path.contains("15.0") || path.contains("vst3 15") || path.contains("waveshell15");
-            !(is_waveshell && is_v15)
+            file.format != Format::Vst3.as_str() || !file.path.to_ascii_lowercase().contains("waveshell")
         });
-        old.version = 3;
+        old.version = 4;
     }
     old
 }
@@ -240,7 +235,7 @@ pub fn start(prefs: &db::Prefs, old: Cache, mode: Mode) -> Sweep {
                 let _ = tx.send(Msg::Progress { done, total, file });
                 os_host::wake();
             };
-            let old = refresh_waveshell15_cache(forget_now_loadable(old));
+            let old = refresh_waveshell_cache(forget_now_loadable(old));
             let cache = db::sweep(&found, &old, mode, rescan_errors, WORKERS, &scan_file, &progress);
             let _ = tx.send(Msg::Done(cache));
             os_host::wake();
