@@ -80,6 +80,7 @@ const CONTROLS: [Control; 7] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Stereo Shaper",
     word: "STEREO SHAPER",
     about: "Doble N Records stereo shaper",
     settings: &SETTINGS,
