@@ -62,7 +62,6 @@ const CONTROLS: [Control; 12] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's chorus";
     word: "CHORUS",
     about: "Doble N Records chorus",
     settings: &SETTINGS,
