@@ -171,14 +171,14 @@ fn unsupported(path: &Path, format: Format) -> Option<String> {
 }
 
 /// Invalidates cached Waves WaveShell results after the host's shell-enumeration fix.
-/// Every Waves version is rescanned so individual Waves classes replace any previously cached wrapper entry.
+/// Every Waves version is rescanned so the improved VST3 factory enumeration can replace stale scan results.
 /// Unrelated plugin scan results remain cached.
 fn refresh_waveshell_cache(mut old: Cache) -> Cache {
-    if old.version < 4 {
+    if old.version < 5 {
         old.files.retain(|file| {
             file.format != Format::Vst3.as_str() || !file.path.to_ascii_lowercase().contains("waveshell")
         });
-        old.version = 4;
+        old.version = 5;
     }
     old
 }
