@@ -422,8 +422,8 @@ use Panel::*;
 pub const PRESETS: [Preset; 8] = [
     Preset {
         name: "Classic",
-        rows: &[&[Caption, Hint, Transport, Recording, Time, Monitor, Cpu, Utilities], &[Menu, Volume, Pitch, SongPos, Modes, Snap, Pattern, Windows, Tools]],
-        logo: true,
+        rows: &[&[Hint, Transport, Recording, Time, Monitor, Cpu, Utilities, Flex, Caption], &[Menu, Volume, Pitch, SongPos, Modes, Snap, Pattern, Windows, Tools]],
+        logo: false,
     },
     Preset {
         name: "Hint first",
