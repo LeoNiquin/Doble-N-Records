@@ -497,7 +497,7 @@ impl Library for LazyLibrary {
 
     fn create(self: Arc<Self>, id: &str) -> Result<SharedPlugin, String> {
         let real = self.real.get_or_init(|| load_file(&self.path, self.format)).clone()?;
-        if !real.plugins().iter().any(|d| d.id == id) {
+        if !real.plugins().iter().any(|d| d.id.eq_ignore_ascii_case(id)) {
             return Err(format!("{} no longer offers this plugin: scan for plugins again", self.path.display()));
         }
         real.create(id)
