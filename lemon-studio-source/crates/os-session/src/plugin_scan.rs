@@ -170,18 +170,18 @@ fn unsupported(path: &Path, format: Format) -> Option<String> {
     }
 }
 
-/// Invalidates cached Waves WaveShell results after the host's shell-enumeration fix.
-/// Every Waves version is rescanned so the corrected VST3 factory enumeration can replace stale WaveShell wrapper entries.
-/// Unrelated plugin scan results remain cached.
+/// Invalidates cached Waves WaveShell results after shell-enumeration changes.
+/// Both VST2 and VST3 caches must be rebuilt: each format enumerates individual
+/// Waves effects from its own WaveShell module. Unrelated plugin scan results remain cached.
 fn refresh_waveshell_cache(mut old: Cache) -> Cache {
-    // Version 7 invalidates every cached WaveShell enumeration, including caches
-    // already refreshed by version 6. The VST3 class list and IDs must be read
-    // again together so the menu and lazy loader use the same individual classes.
-    if old.version < 7 {
+    // Version 8 also removes stale VST2 WaveShell records. Rescan both formats so
+    // each cached class ID and display name comes from the same current module.
+    if old.version < 8 {
         old.files.retain(|file| {
-            file.format != Format::Vst3.as_str() || !file.path.to_ascii_lowercase().contains("waveshell")
+            let waveshell = file.path.to_ascii_lowercase().contains("waveshell");
+            !waveshell || (file.format != Format::Vst2.as_str() && file.format != Format::Vst3.as_str())
         });
-        old.version = 7;
+        old.version = 8;
     }
     old
 }
@@ -252,12 +252,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn waveshell_cache_is_invalidated_through_version_seven() {
-        let waves = db::FileScan {
+    fn waveshell_cache_is_invalidated_for_vst2_and_vst3() {
+        let waves_vst3 = db::FileScan {
             path: r"C:\\Program Files\\Waves\\WaveShells V15\\WaveShell-VST3 15.vst3".into(),
             format: Format::Vst3.as_str().into(),
             size: 10,
             modified: 20,
+            status: Status::Ok,
+            error: String::new(),
+            plugins: Vec::new(),
+        };
+        let waves_vst2 = db::FileScan {
+            path: r"C:\\Program Files\\Waves\\WaveShells V15\\WaveShell-VST2 15.4.dll".into(),
+            format: Format::Vst2.as_str().into(),
+            size: 12,
+            modified: 22,
             status: Status::Ok,
             error: String::new(),
             plugins: Vec::new(),
@@ -271,11 +280,11 @@ mod tests {
             error: String::new(),
             plugins: Vec::new(),
         };
-        let old = Cache { version: 6, files: vec![waves, other.clone()] };
+        let old = Cache { version: 7, files: vec![waves_vst3, waves_vst2, other.clone()] };
         let refreshed = refresh_waveshell_cache(old);
-        assert_eq!(refreshed.version, 7);
+        assert_eq!(refreshed.version, 8);
         assert_eq!(refreshed.files, vec![other]);
-        // A version-7 cache is left intact on subsequent scans.
+        // A version-8 cache is left intact on subsequent scans.
         assert_eq!(refresh_waveshell_cache(refreshed.clone()), refreshed);
     }
 
