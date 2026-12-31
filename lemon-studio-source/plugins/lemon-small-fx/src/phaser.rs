@@ -67,6 +67,7 @@ const CONTROLS: [Control; dsp::PARAMS] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Phaser",
     word: "PHASER",
     about: "Doble N Records phaser",
     settings: &SETTINGS,
