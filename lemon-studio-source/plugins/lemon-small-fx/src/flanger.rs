@@ -70,6 +70,7 @@ const CONTROLS: [Control; dsp::PARAMS] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Flanger",
     word: "FLANGER",
     about: "Doble N Records flanger",
     settings: &SETTINGS,
