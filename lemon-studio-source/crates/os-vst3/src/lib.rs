@@ -17,6 +17,7 @@ pub mod preset;
 
 use std::ffi::c_char;
 use std::path::{Path, PathBuf};
+use std::collections::HashSet;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Arc;
 use std::time::Instant;
@@ -287,11 +288,13 @@ impl Module {
             m.url = c_arr(&finfo.url);
             let f2 = factory.cast::<dyn IPluginFactory2>();
             let f3 = factory.cast::<dyn IPluginFactory3>();
+            // A WaveShell module contains many classes at one filesystem path. The class ID,
+            // not the module path alone, distinguishes each individual plug-in.
+            let mut seen_classes: std::collections::HashSet<(PathBuf, [u8; 16])> = std::collections::HashSet::new();
             for i in 0..factory.count_classes() {
-                // Some shell factories (including Waves WaveShell) expose complete class
-                // metadata through Factory2/Factory3 even when the legacy Factory call fails
-                // or returns an empty category. Query every supported metadata interface
-                // before deciding whether this class is an audio plug-in.
+                // Query every supported metadata interface for every factory class. Prefer the
+                // newest successful record as one coherent source for category, CID and name:
+                // WaveShell's legacy record may describe the wrapper while Factory3 names an effect.
                 let mut ci: PClassInfo = std::mem::zeroed();
                 let base_ok = factory.get_class_info(i, &mut ci) == kResultOk;
                 let mut c2: PClassInfo2 = std::mem::zeroed();
@@ -299,30 +302,35 @@ impl Module {
                 let mut cw: PClassInfoW = std::mem::zeroed();
                 let f3_ok = f3.as_ref().is_some_and(|f| f.get_class_info_unicode(i, &mut cw) == kResultOk);
 
-                let category = if base_ok { c_arr(&ci.category) } else { String::new() };
-                let category = if category.is_empty() && f2_ok { c_arr(&c2.category) } else { category };
-                let category = if category.is_empty() && f3_ok { c_arr(&cw.category) } else { category };
-                if category != "Audio Module Class" || (!base_ok && !f2_ok && !f3_ok) {
+                if !base_ok && !f2_ok && !f3_ok {
+                    continue;
+                }
+                let category = if f3_ok {
+                    from_utf16(&cw.category)
+                } else if f2_ok {
+                    c_arr(&c2.category)
+                } else {
+                    c_arr(&ci.category)
+                };
+                if category != "Audio Module Class" {
                     continue;
                 }
 
-                // Keep the class ID paired with the metadata source that supplied the display name.
-                // Factory3's Unicode record is authoritative for shell plug-ins: the legacy record
-                // can describe the WaveShell wrapper while the Unicode record names an individual effect.
                 let cid = if f3_ok { cw.cid } else if f2_ok { c2.cid } else { ci.cid };
-                let mut name = if base_ok { c_arr(&ci.name) } else { String::new() };
+                if !seen_classes.insert((m.path.clone(), cid.data)) {
+                    continue;
+                }
+                // Use the real class name from the same metadata record that supplied its CID.
+                let mut name = if f3_ok { from_utf16(&cw.name) } else if f2_ok { c_arr(&c2.name) } else { c_arr(&ci.name) };
                 let mut vendor = fvendor.clone();
                 let mut version = String::new();
                 let mut subcats = String::new();
                 if f2_ok {
-                    if name.is_empty() { name = c_arr(&c2.name); }
                     subcats = c_arr(&c2.subcategories);
                     version = c_arr(&c2.version);
                     if c2.vendor[0] != 0 { vendor = c_arr(&c2.vendor); }
                 }
                 if f3_ok {
-                    let n = from_utf16(&cw.name);
-                    if !n.is_empty() { name = n; }
                     let v = from_utf16(&cw.vendor);
                     if !v.is_empty() { vendor = v; }
                     let ver = from_utf16(&cw.version);
