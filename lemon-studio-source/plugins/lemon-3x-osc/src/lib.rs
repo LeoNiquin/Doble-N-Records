@@ -193,7 +193,7 @@ impl LemonTrio {
 }
 
 impl Plugin for LemonTrio {
-    const NAME: &'static str = "Trio";
+    const NAME: &'static str = "Lemon Trio";
     const VENDOR: &'static str = "Doble N Records";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
