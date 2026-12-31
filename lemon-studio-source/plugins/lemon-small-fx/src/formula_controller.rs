@@ -66,6 +66,7 @@ const CONTROLS: [Control; 4] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Formula Controller",
     about: "Lemon Studio's formula controller",
     word: "FORMULA CONTROLLER",
     settings: &SETTINGS,
