@@ -174,11 +174,14 @@ fn unsupported(path: &Path, format: Format) -> Option<String> {
 /// Every Waves version is rescanned so the corrected VST3 factory enumeration can replace stale WaveShell wrapper entries.
 /// Unrelated plugin scan results remain cached.
 fn refresh_waveshell_cache(mut old: Cache) -> Cache {
-    if old.version < 6 {
+    // Version 7 invalidates every cached WaveShell enumeration, including caches
+    // already refreshed by version 6. The VST3 class list and IDs must be read
+    // again together so the menu and lazy loader use the same individual classes.
+    if old.version < 7 {
         old.files.retain(|file| {
             file.format != Format::Vst3.as_str() || !file.path.to_ascii_lowercase().contains("waveshell")
         });
-        old.version = 6;
+        old.version = 7;
     }
     old
 }
@@ -247,6 +250,34 @@ pub fn start(prefs: &db::Prefs, old: Cache, mode: Mode) -> Sweep {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn waveshell_cache_is_invalidated_through_version_seven() {
+        let waves = db::FileScan {
+            path: r"C:\\Program Files\\Waves\\WaveShells V15\\WaveShell-VST3 15.vst3".into(),
+            format: Format::Vst3.as_str().into(),
+            size: 10,
+            modified: 20,
+            status: Status::Ok,
+            error: String::new(),
+            plugins: Vec::new(),
+        };
+        let other = db::FileScan {
+            path: r"C:\\VST3\\Other.vst3".into(),
+            format: Format::Vst3.as_str().into(),
+            size: 30,
+            modified: 40,
+            status: Status::Ok,
+            error: String::new(),
+            plugins: Vec::new(),
+        };
+        let old = Cache { version: 6, files: vec![waves, other.clone()] };
+        let refreshed = refresh_waveshell_cache(old);
+        assert_eq!(refreshed.version, 7);
+        assert_eq!(refreshed.files, vec![other]);
+        // A version-7 cache is left intact on subsequent scans.
+        assert_eq!(refresh_waveshell_cache(refreshed.clone()), refreshed);
+    }
 
     #[test]
     fn scanner_lines_parse() {
