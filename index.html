@@ -285,7 +285,7 @@ body{background:#101014}
 #mixerWindow .mixer-visible-chain .channel-vst-item{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:8px;border:1px solid #3b3946;border-radius:8px;background:linear-gradient(110deg,#211f2a,#171720)}#mixerWindow .mixer-visible-chain .channel-vst-item span{flex:1 1 100%;min-width:0;color:#e6d8ba;font-size:10px}#mixerWindow .mixer-visible-chain .channel-vst-item button{flex:1 1 auto;min-width:35px;padding:6px 7px;font-size:9px}#mixerWindow .mixer-visible-chain .channel-vst-item button:disabled{opacity:.3;cursor:not-allowed}
 </style>
 
-<style id="niq-fixed-mixer-brand">#mixerWindow .mixer-footer .mixer-fixed-brand{display:flex;flex-direction:column;justify-content:center;gap:3px;flex:0 0 auto;min-width:180px;padding:3px 14px 3px 2px;border-right:1px solid #49414d}#mixerWindow .mixer-footer .mixer-fixed-brand strong{font:800 11px "Space Grotesk",sans-serif;letter-spacing:.16em;color:#e8bd68;text-shadow:0 0 14px #e8bd6830}#mixerWindow .mixer-footer .mixer-fixed-brand small{font-size:9px;letter-spacing:.04em;color:#b7ad9c}@media(max-width:560px){#mixerWindow .mixer-footer .mixer-fixed-brand{flex-basis:100%;border-right:0;border-bottom:1px solid #393540;padding:2px 0 9px}}</style>\n</head>
+<style id="niq-fixed-mixer-brand">#mixerWindow .mixer-footer .mixer-fixed-brand{display:flex;flex-direction:column;justify-content:center;gap:3px;flex:0 0 auto;min-width:180px;padding:3px 14px 3px 2px;border-right:1px solid #49414d}#mixerWindow .mixer-footer .mixer-fixed-brand strong{font:800 11px "Space Grotesk",sans-serif;letter-spacing:.16em;color:#e8bd68;text-shadow:0 0 14px #e8bd6830}#mixerWindow .mixer-footer .mixer-fixed-brand span{font-size:8px;font-weight:700;letter-spacing:.2em;color:#a99b82}#mixerWindow .mixer-footer .mixer-fixed-brand small{font-size:9px;letter-spacing:.04em;color:#b7ad9c}@media(max-width:560px){#mixerWindow .mixer-footer .mixer-fixed-brand{flex-basis:100%;border-right:0;border-bottom:1px solid #393540;padding:2px 0 9px}}</style>\n</head>
 <body>
 <main class="shell" id="inicio">
   <header class="top">
@@ -364,7 +364,7 @@ body{background:#101014}
       <div class="mixer-visible-chain" id="mixerFxChainList" aria-live="polite"><small>La lista de efectos insertados aparecerá aquí.</small></div>
     </div>
     <div class="track-list" id="trackList"><div class="empty-tracks">Tus canales aparecerán aquí al grabar o importar audio.</div></div>\n    </div>
-    <div class="mixer-footer"><div class="mixer-fixed-brand"><strong>DOBLE N RECORDS</strong><small>by LeoNiquin Producciones</small></div><button class="studio-action studio-action-primary" type="button" id="playMix" disabled>▶ REPRODUCIR MEZCLA</button><button class="studio-action" type="button" id="stopMix" disabled>■ DETENER</button><span id="editorStatus">El audio se procesa localmente en este dispositivo.</span></div>
+    <div class="mixer-footer"><div class="mixer-fixed-brand"><strong>DOBLE N RECORDS</strong><span>SALA VIRTUAL</span><small>by LeoNiquin Producciones</small></div><button class="studio-action studio-action-primary" type="button" id="playMix" disabled>▶ REPRODUCIR MEZCLA</button><button class="studio-action" type="button" id="stopMix" disabled>■ DETENER</button><span id="editorStatus">El audio se procesa localmente en este dispositivo.</span></div>
   </section>
   <div class="engine-compat" hidden aria-hidden="true">
     <input id="reverbTime" type="range" min="5" max="60" value="22"><output id="reverbTimeVal">2.2 s</output>
