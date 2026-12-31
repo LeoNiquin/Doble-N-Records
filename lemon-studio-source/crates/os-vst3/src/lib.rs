@@ -87,12 +87,22 @@ pub fn standard_dirs() -> Vec<PathBuf> {
         if let Some(c) = std::env::var_os("COMMONPROGRAMFILES") {
             v.push(PathBuf::from(c).join("VST3"));
         }
-        // Waves keeps versioned VST3 WaveShell backups outside Common Files\\VST3.
-        // Search the installed Waves 11 and 15 backup folders as well.
-        if let Some(p) = std::env::var_os("ProgramFiles(x86)") {
-            let waves = PathBuf::from(p).join("Waves");
-            v.push(waves.join("WaveShells V11"));
-            v.push(waves.join("WaveShells V15"));
+        // Waves stores versioned WaveShell modules outside the standard VST3 folder.
+        // Discover every installed WaveShells V* folder under both Program Files roots
+        // instead of hard-coding a few Waves releases.
+        for key in ["ProgramFiles", "ProgramFiles(x86)"] {
+            if let Some(root) = std::env::var_os(key) {
+                let waves = PathBuf::from(root).join("Waves");
+                if let Ok(entries) = std::fs::read_dir(&waves) {
+                    let mut shells: Vec<PathBuf> = entries.flatten().map(|e| e.path())
+                        .filter(|p| p.is_dir() && p.file_name().is_some_and(|n| {
+                            n.to_string_lossy().to_ascii_lowercase().starts_with("waveshells v")
+                        }))
+                        .collect();
+                    shells.sort();
+                    v.extend(shells);
+                }
+            }
         }
     }
     #[cfg(target_os = "macos")]
