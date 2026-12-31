@@ -62,6 +62,7 @@ const CONTROLS: [Control; 12] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Chorus",
     word: "CHORUS",
     about: "Doble N Records chorus",
     settings: &SETTINGS,
