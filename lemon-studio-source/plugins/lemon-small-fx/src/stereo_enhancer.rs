@@ -47,7 +47,6 @@ const CONTROLS: [Control; 6] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's stereo enhancer";
     word: "STEREO ENHANCER",
     about: "Doble N Records stereo enhancer",
     settings: &SETTINGS,
