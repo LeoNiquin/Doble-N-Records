@@ -41,6 +41,7 @@ const CONTROLS: [Control; 5] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
+    name: "Lemon Fast Distortion",
     word: "FAST DISTORTION",
     about: "Doble N Records fast distortion",
     settings: &SETTINGS,
