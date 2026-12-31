@@ -128,7 +128,7 @@ fn write_json<T: Serialize>(name: &str, v: &T) {
 
 impl Prefs {
     pub fn load() -> Prefs {
-        let mut prefs = read_json(PREFS_FILE).unwrap_or_default();
+        let mut prefs: Prefs = read_json(PREFS_FILE).unwrap_or_default();
         // Version 2 enables retrying failed plugin scans and grouping matching VST2/VST3 copies.
         // Migrate existing user settings once; the user can still change either checkbox afterwards.
         if prefs.version < 2 {
