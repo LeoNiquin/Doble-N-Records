@@ -290,7 +290,7 @@ impl Module {
             let f3 = factory.cast::<dyn IPluginFactory3>();
             // A WaveShell module contains many classes at one filesystem path. The class ID,
             // not the module path alone, distinguishes each individual plug-in.
-            let mut seen_classes: std::collections::HashSet<(PathBuf, [u8; 16])> = std::collections::HashSet::new();
+            let mut seen_classes: HashSet<(PathBuf, [u8; 16])> = HashSet::new();
             for i in 0..factory.count_classes() {
                 // Query every supported metadata interface for every factory class. Prefer the
                 // newest successful record as one coherent source for category, CID and name:
