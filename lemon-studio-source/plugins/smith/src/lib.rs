@@ -292,7 +292,7 @@ impl SmithPlugin {
 }
 
 impl Plugin for SmithPlugin {
-    const NAME: &'static str = "Smith";
+    const NAME: &'static str = "Lemon Smith";
     const VENDOR: &'static str = "Lemon Studio";
     const URL: &'static str = "";
     const EMAIL: &'static str = "";
