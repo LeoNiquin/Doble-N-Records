@@ -67,7 +67,6 @@ const CONTROLS: [Control; dsp::PARAMS] = [
 ];
 
 pub const SPEC: &Spec = &Spec {
-    const CLAP_DESCRIPTION: &'static str = "Lemon Studio's phaser";
     word: "PHASER",
     about: "Doble N Records phaser",
     settings: &SETTINGS,
