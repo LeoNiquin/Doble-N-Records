@@ -306,7 +306,10 @@ impl Module {
                     continue;
                 }
 
-                let cid = if base_ok { ci.cid } else if f2_ok { c2.cid } else { cw.cid };
+                // Keep the class ID paired with the metadata source that supplied the display name.
+                // Factory3's Unicode record is authoritative for shell plug-ins: the legacy record
+                // can describe the WaveShell wrapper while the Unicode record names an individual effect.
+                let cid = if f3_ok { cw.cid } else if f2_ok { c2.cid } else { ci.cid };
                 let mut name = if base_ok { c_arr(&ci.name) } else { String::new() };
                 let mut vendor = fvendor.clone();
                 let mut version = String::new();
